@@ -284,3 +284,107 @@ footer .arrow { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+/* The recorded experiment uses the same content width as the project grid. */
+[hidden] { display: none !important; }
+.experiment {
+  margin-bottom: 22px;
+  padding: clamp(24px, 2.8vw, 39px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+  gap: clamp(30px, 5vw, 72px);
+  align-items: center;
+  background: #101117;
+  border: 1px solid #2a2936;
+  border-radius: 16px;
+}
+.experiment-copy .eyebrow { font-size: 11px; margin-bottom: 18px; }
+.experiment-copy h3 { font-size: clamp(26px, 2.2vw, 31px); }
+.experiment-copy p:not(.eyebrow) { margin-top: 16px; color: var(--body); line-height: 1.6; }
+.resources { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 18px; }
+.resources .more { color: var(--accent); }
+.resources .more:hover { color: var(--text); }
+.viewer {
+  position: relative;
+  padding: 14px 18px;
+  background: radial-gradient(ellipse at 50% 50%, #18142e 0%, #0a0a13 68%, #090a10 100%);
+  border: 1px solid #292838;
+  border-radius: 12px;
+}
+.plot { aspect-ratio: 2; position: relative; }
+.viewer.waiting .plot { margin-block: 40px 44px; }
+.viewer.waiting #viewer-status { position: absolute; bottom: 14px; left: 8px; right: 8px; }
+.plot img, .plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.view-options, .transport, .datasets { display: flex; align-items: center; }
+.view-options, .transport { justify-content: space-between; gap: 14px; }
+.viewer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: var(--body);
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 580;
+}
+.datasets { border-radius: 8px; background: #191923; padding: 3px; }
+.datasets button { border-radius: 6px; min-height: 33px; }
+.datasets button[aria-pressed="true"] { background: #353049; color: #e2d7ff; }
+.viewer button:hover { color: #fff; }
+.viewer[aria-busy] .datasets button { cursor: progress; }
+#turn { padding-right: 0; }
+#turn .arrow { width: 18px; height: 18px; }
+.transport { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--body); }
+#play { border-radius: 50%; width: 40px; padding: 0; background: #282437; color: #d3bfff; }
+#play:hover { background: #393050; }
+#play svg { fill: currentColor; width: 17px; height: 17px; }
+#play.playing .start, #play:not(.playing) .pause { display: none; }
+#step {
+  --track: linear-gradient(90deg, var(--accent) var(--progress, 100%), #363541 var(--progress, 100%));
+  appearance: none;
+  flex: 1;
+  background: transparent;
+  cursor: pointer;
+  height: 44px;
+  margin: 0;
+  min-width: 20px;
+}
+#step::-webkit-slider-runnable-track { height: 4px; background: var(--track); border-radius: 8px; }
+#step::-moz-range-track { height: 4px; background: var(--track); border-radius: 8px; }
+#step::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e7deff;
+}
+#step::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #e7deff; }
+.step-readout { text-align: right; white-space: nowrap; }
+#frame { display: inline-block; min-width: 3ch; color: var(--text); }
+#viewer-status { text-align: center; color: var(--body); font-size: 14px; }
+#viewer-status button { color: var(--accent); padding-inline: 5px; }
+@media (max-width: 1000px) {
+  .experiment { grid-template-columns: 1fr 1.1fr; gap: 24px; margin-bottom: 16px; }
+  .viewer { padding: 12px; }
+}
+@media (max-width: 920px) {
+  .experiment { grid-template-columns: 1fr; gap: 16px; }
+  .experiment-copy .eyebrow { margin-bottom: 13px; }
+  .resources { margin-top: 10px; }
+}
+@media (max-width: 520px) {
+  .viewer { padding: 10px; margin-inline: -12px; }
+  .viewer.waiting #viewer-status { bottom: 9px; }
+  .viewer.waiting .plot { margin-top: 42px; }
+  .plot { aspect-ratio: 1.55; }
+  .plot img { object-fit: contain; }
+  .experiment { padding: 22px; }
+  .experiment-copy p:not(.eyebrow) { font-size: 15px; }
+  .viewer .datasets button { padding-inline: 12px; min-height: 36px; }
+  .transport { gap: 10px; font-size: 12px; }
+  .resources { column-gap: 16px; }
+  .resources .more { font-size: 14px; }
+}

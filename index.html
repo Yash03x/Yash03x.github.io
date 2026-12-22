@@ -18,6 +18,7 @@
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="orbit.js"></script>
+  <script type="module" src="diffusion.js"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
@@ -49,7 +50,7 @@
       <div class="intro">
         <p class="eyebrow">Data scientist</p>
         <h1 id="name">Yash <br>Mailapalli<span>.</span></h1>
-        <p class="lead">I work on generative models, computer vision, and recommendation systems. I studied computer science at <strong>IIT Bombay</strong>.</p>
+        <p class="lead">I build models that generate 3D point clouds and map land cover from spectral images. I studied computer science at <strong>IIT Bombay</strong>.</p>
         <div class="actions">
           <a class="primary" href="#projects">View projects <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="social" href="https://www.linkedin.com/in/yashmailapalli/">
@@ -73,20 +74,78 @@
     </section>
     <section class="work wrap" id="projects" aria-labelledby="projects-title">
       <div class="section-header">
-        <h2 id="projects-title">Selected projects</h2>
+        <h2 id="projects-title">Machine learning</h2>
         <a class="more" href="https://github.com/Yash03x?tab=repositories">
           All repositories <svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
         </a>
       </div>
+      <article id="diffusion" class="experiment">
+        <div class="experiment-copy">
+          <p class="eyebrow">CS 726 · IIT Bombay</p>
+          <h3>3D diffusion models</h3>
+          <p>How does a cloud of random points become a helix? Replay 100 denoising steps from our trained models, starting with the same 2,048 points.</p>
+          <p>Our team tested five noise schedules. A quadratic schedule produced the closest match to the helix. A linear one worked best for the sine surface.</p>
+          <div class="resources">
+            <a class="more" href="https://github.com/Yash03x/CS726_DDPM">Source code <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="more" href="https://github.com/Yash03x/CS726_DDPM/blob/main/report.pdf">Read report <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <figure class="viewer" aria-label="Recorded diffusion samples">
+          <div class="view-options" hidden>
+            <div class="datasets" role="group" aria-label="Dataset">
+              <button type="button" data-model="helix" aria-pressed="true">Helix</button>
+              <button type="button" data-model="sine" aria-pressed="false">Sine</button>
+            </div>
+            <button type="button" id="turn" title="Rotate the point cloud" aria-controls="samples">
+              <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M16 6.4c3.5.8 6 2.5 6 4.6 0 2.8-4.5 5-10 5S2 13.8 2 11c0-2.7 4.5-5 10-5m-4 6 4 4-4 4"/>
+              </svg> Rotate
+            </button>
+          </div>
+          <div class="plot">
+            <img id="sample-cover" src="assets/helix.webp" loading="lazy" width="1000" height="500" alt="The model’s output forms a helix after 100 denoising steps.">
+            <canvas id="samples" hidden role="img" aria-label="3D point cloud"></canvas>
+          </div>
+          <div class="transport" hidden>
+            <button type="button" id="play" aria-controls="samples" aria-label="Replay denoising">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="start" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1z"/>
+                <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+              </svg>
+            </button>
+            <input id="step" type="range" min="0" max="100" value="100" aria-label="Denoising step" aria-controls="samples" aria-describedby="samples-note">
+            <span class="step-readout" aria-hidden="true">Step <span id="frame">100</span> / 100</span>
+          </div>
+          <p id="viewer-status" role="status"></p>
+          <figcaption class="sr-only" id="samples-note">The 2,048 samples start as Gaussian noise. By step 100 they form a helix or a rippled surface. Blue points have low z coordinates and pink points have high ones. The view zooms to keep all points visible.</figcaption>
+        </figure>
+      </article>
+      <div class="grid">
+        <article class="project">
+          <img loading="lazy" src="assets/spectral.webp" alt="" width="600" height="600">
+          <h3><a href="https://github.com/Yash03x/GNR602_Project">Land cover mapping <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>We reduced the Indian Pines hyperspectral data to 40 components with kernel PCA, then trained an SVM to classify pixels.</p>
+          <ul aria-label="Course and tools"><li>GNR 602</li><li>scikit-learn</li></ul>
+        </article>
+        <article class="project">
+          <img loading="lazy" src="assets/embeddings.webp" alt="" width="600" height="600">
+          <h3><a href="https://github.com/Yash03x/GNR638-Project">ArcFace <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>We compared two ResNet backbones and tested thresholds for matching 512-dimensional face embeddings.</p>
+          <ul aria-label="Course and tools"><li>GNR 638</li><li>TensorFlow</li><li>Flask</li></ul>
+        </article>
+      </div>
+    </section>
+    <section class="work wrap" aria-labelledby="side-title">
+      <div class="section-header"><h2 id="side-title">Side projects</h2></div>
       <div class="grid">
         <article class="project spyboxd">
-          <img src="assets/film.webp" alt="" width="600" height="600">
+          <img loading="lazy" src="assets/film.webp" alt="" width="600" height="600">
           <h3><a href="https://github.com/Yash03x/spyboxd">Spyboxd <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
           <p>Compare Letterboxd histories with friends and find a film nobody in the group has seen.</p>
           <ul aria-label="Built with"><li>Python</li><li>Next.js</li><li>PostgreSQL</li></ul>
         </article>
         <article class="project vox">
-          <img src="assets/wave.webp" alt="" width="600" height="600">
+          <img loading="lazy" src="assets/wave.webp" alt="" width="600" height="600">
           <h3><a href="https://github.com/Yash03x/voxrouter">VoxRouter <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
           <p>Give Claude Code or Codex a task by voice. If one hits its limit, the other takes over.</p>
           <ul aria-label="Built with"><li>Swift</li><li>macOS</li></ul>
@@ -108,8 +167,8 @@
     <section id="about" class="about wrap" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
       <div>
-        <p>At IIT Bombay, my teammates and I trained <a href="https://github.com/Yash03x/CS726_DDPM">diffusion models</a> on 3D point clouds. We tested five ways of adding noise. A quadratic schedule worked best for the helix, while a linear schedule worked best for the sine data.</p>
-        <p>I also built Spyboxd to answer a question I run into with friends. What can we watch that’s new to everyone? When ranking films, the default method gives each person’s watchlist equal weight.</p>
+        <p>One question I keep coming back to is what to measure. In our diffusion experiments, negative log-likelihood barely changed across models. Earth mover’s distance gave us a clearer answer. The simplest network we tested performed best on both datasets.</p>
+        <p>For <a href="https://github.com/Yash03x/spyboxd">Spyboxd</a>, the question was how to pick a film for a group when one friend has rated thousands of movies and another has only logged a few. I gave each person’s watchlist equal weight in the ranking.</p>
         <a class="more" href="https://www.linkedin.com/in/yashmailapalli/">Connect on LinkedIn <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
     </section>
