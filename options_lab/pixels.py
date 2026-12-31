@@ -156,7 +156,7 @@ def decide(output, previous, epsilon, rng):
     return options, starts, actions, probs
 
 
-def train(env, net, seed, steps, device):
+def train(env, net, seed, steps, device, *, checkpoint=None):
     """One online actor batch and one uniform critic minibatch per optimizer step."""
     replay = Replay(seed)
     target = deepcopy(net).requires_grad_(False)
@@ -205,6 +205,8 @@ def train(env, net, seed, steps, device):
                         skipped_resets=skipped,
                     )
                 )
+                if checkpoint is not None:
+                    checkpoint(net, seen)
         obs = nxt
         previous = options
         resetting = end | cut
@@ -214,10 +216,10 @@ def train(env, net, seed, steps, device):
 
 
 @torch.inference_mode()
-def evaluate(env, net, seed, device, cap=TEST_CAP):
+def evaluate(env, net, seed, device, cap=TEST_CAP, *, seed_base=1_000_000, probe=None):
     """Follow the first episode in every stream. Never count a reset or a second game."""
     n = env.num_envs
-    initial = 1_000_000 + n * seed
+    initial = seed_base + n * seed
     obs, _ = env.reset(seed=initial)
     rng = torch.Generator().manual_seed(2_000_000 + initial)
     previous = torch.full((n,), -1)
@@ -242,7 +244,10 @@ def evaluate(env, net, seed, device, cap=TEST_CAP):
         options, starts, actions, probs = decide(output, previous, TEST_EPS, rng)
         obs, score, end, cut, _ = env.step(actions.numpy())
         # Ask every option what it would do at exactly the same visited states.
-        expected += probs.numpy()[active].sum(axis=0, dtype=np.float64)
+        distributions = probs.numpy()[active]
+        if probe is not None:
+            probe(distributions)
+        expected += distributions.sum(axis=0, dtype=np.float64)
         for i in np.flatnonzero(active):
             row = episodes[i]
             option = options[i].item()

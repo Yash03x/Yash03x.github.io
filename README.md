@@ -50,7 +50,8 @@ With the east doorway as the original goal, the full set of eight skills average
 | [Continuous Pinball](docs/pinball.md) | Override the stopping rule of a four-option agent. | Learned stopping and choosing every move both finished 511 of 512 tests within 100 moves. Keeping the first option finished only 221 in time. |
 | [Seven arcade games](docs/arcade.md) | Learn from RAM with one policy or eight. Discourage early stopping, then force a fresh choice each step. | With a stopping margin of 0.01, eight beat one on median score in five games. Reselecting every move also improved the eight-option median in five games. |
 | [Discounting future decisions](docs/cost.md) | Include the cost of stopping in the critic’s training target. | The median skill lasted longer in six games. Median game scores improved in two. |
-| [Learning from pixels](docs/pixels.md) | Train 42 convolutional agents across all seven games with four frames as input and a replay critic. | At 65,536 training moves the two Seaquest options showed little sign of specializing in up versus down commands. |
+| [Learning from pixels](docs/pixels.md) | Train 42 convolutional agents across all seven games with four frames as input and a replay critic. | At 65,536 training moves the median favored eight options in four games, two options in two games, with one tie. |
+| [Eight times the budget](docs/horizon.md) | Follow two Seaquest skills over 524,288 training moves. | Median moves per decision rose from 1.97 to 53.55. Both skills still leaned downward on average in all three final fits. |
 | [Remove a skill](docs/sets.md) | Restrict the available options without retraining. | The busiest skill carried much of the score in Seaquest. In Asterix the mean score went up when I removed it. |
 
 The games are **Amidar, Asterix, Breakout, H.E.R.O., Ms. Pac-Man, Seaquest and Zaxxon**, drawn from [Bacon, Harb and Precup (2017)](https://cdn.aaai.org/ojs/10916/10916-13-14444-1-2-20201228.pdf) and [Harb et al. (2018)](https://cdn.aaai.org/ojs/11831/11831-13-15359-1-2-20201228.pdf). My runs are short experiments with different training budgets. Each write-up explains its inputs, controls, failure cases and reproduction commands. The [paper notes](docs/papers.md) cover the original options framework, intra-option updates and the price of making a decision.
@@ -67,6 +68,7 @@ python -m options_lab.frozen --skills 8 --keep 0 2 6 --trace
 python -m options_lab.subsets
 python -m options_lab.pinball_report
 python -m options_lab.pixels_report
+python -m options_lab.horizon_report
 python -m pytest -q
 ```
 

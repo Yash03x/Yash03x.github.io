@@ -4,6 +4,8 @@ In [Bacon, Harb and Precup (2017), Figure 9](https://cdn.aaai.org/ojs/10916/1091
 
 **No clear up/down split appeared at this budget.** Across all three Seaquest fits with two options, neither policy favored one vertical direction by even one percentage point on average. The busiest option accounted for a median 97.33% of moves, close to its 97.31% at initialization.
 
+I [followed the two policies for 524,288 moves](horizon.md) in three longer runs. The options lasted much longer. I also measured how far apart their action distributions were on the same observations.
+
 ## What changed after 65,536 moves?
 
 I trained with two and eight options in each game, using three seeds per setting. That gives **42 fits and 2,752,512 training transitions**. I scored each network at initialization and after training. I averaged eight held-out episode scores per fit, reusing the evaluation seeds and random draw schedule across checkpoints and option counts. All 672 scored episodes reached game over before the cap.
