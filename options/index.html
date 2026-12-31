@@ -27,7 +27,7 @@
     <a class="back" href="https://yash03x.github.io/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Yash Mailapalli</a>
     <nav aria-label="Project links">
       <a class="sibling" href="https://yash03x.github.io/hand-xray/">Hand X-rays</a>
-      <a href="https://github.com/Yash03x/Yash03x.github.io/tree/research/options-in-rl">View code <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a href="https://github.com/Yash03x/options-in-rl">View code <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </nav>
   </header>
   <main class="wrap" id="main">
@@ -160,7 +160,7 @@
         <p>In training, a doorway can pull the actor out of the very room it needs to explore. I tried switching off doorway skills in the goal room and at its two entrances. I call this the <strong>gated</strong> menu.</p>
         <p>With 20,000 moves to learn, it beat the unrestricted menu on median goal count at <strong>24 of 25</strong> destinations. The gate knows the goal room, so it gives the learner extra information.</p>
         <p>Choose a destination to see the result across 32 fresh seeds. Positive numbers mean the gated actor arrived more often. Try <button class="link" id="exception">the one exception</button>.</p>
-        <a class="go" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/question.md">Read the experiment design ↗</a>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/question.md">Read the experiment design ↗</a>
       </div>
       <figure class="sweep">
         <div class="row label"><h3>Bottom right room</h3><span id="square" class="hint"></span></div>
@@ -188,8 +188,8 @@
         <p>For this second experiment I let two skills learn their moves and stopping rules. Only the actor choosing between them knows which corner is the goal. A skill sees just its current square.</p>
         <p>Raise the cost of asking for a new decision. The actor sticks to a skill longer, even when that leaves it struggling to finish. At the highest cost it reaches the goal within 100 moves about 36% of the time.</p>
         <p>The arrows show the most likely move. A brighter square means the skill is more likely to stop on arrival. These maps show one training seed. The numbers below them summarize eight.</p>
-        <p>Next, I <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/transfer.md">moved the goal during training</a> and tested <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/subsets.md">all 255 nonempty combinations</a> of eight learned skills.</p>
-        <a class="go" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/papers.md">How I used the papers ↗</a>
+        <p>Next, I <a href="https://github.com/Yash03x/options-in-rl/blob/main/docs/transfer.md">moved the goal during training</a> and tested <a href="https://github.com/Yash03x/options-in-rl/blob/main/docs/subsets.md">all 255 nonempty combinations</a> of eight learned skills.</p>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/papers.md">How I used the papers ↗</a>
       </div>
       <figure class="learn">
         <div class="row label"><label for="penalty">Decision cost</label><output id="penaltyText" for="penalty"></output></div>
@@ -211,7 +211,7 @@
         <p>This actor learned eight skills from experience. I moved the goal from the doorway to the first square in the bottom right room. After 10,000 more moves, I froze its weights.</p>
         <p>With skills 0, 2 and 6 it has a <strong>59%</strong> chance of finishing in 100 moves. Try 0, 1 and 3. That’s the same number of skills, yet the chance jumps to <strong>97%</strong>.</p>
         <p>Change the stopping rule to see how often the actor has to choose. Each calculation combines every possible start outside the goal, slip, action and stopping decision over 100 moves.</p>
-        <a class="go" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/subsets.md">What happened across 100 agents? ↗</a>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/subsets.md">What happened across 100 agents? ↗</a>
       </div>
       <figure id="trainedMenu" hidden>
         <fieldset>
@@ -245,9 +245,9 @@
         <p>In Seaquest the full set averaged <strong>290 points</strong>. Keeping just the busiest skill gave 287.5. Losing it cut the score to 145.8. Try H.E.R.O. or Asterix, then look at the individual training seeds.</p>
         <p><a href="?game=Hero&amp;actor=2&amp;decision=49#games">Follow decision 49 in H.E.R.O.</a> The actor has picked skill 5 every time so far. On move 115, it explores and tries 6.</p>
         <p>Every actor learns its own skills. Skill 2 in one run can do something entirely different in another. Choose a training seed and try your own set. Each of the 255 combinations played the same eight starting seeds.</p>
-        <a class="go" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/sets.md">How I measured each skill’s use ↗</a>
-        <p>The top set beat all eight skills for 19 of 21 actors in the search. On <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/menus.md">32 fresh episodes per actor</a> that fell to 9. Try <a href="?actor=0&amp;keep=56#games">a Seaquest win that disappeared</a> and <a href="?game=Zaxxon&amp;actor=1&amp;keep=34#games">a Zaxxon win that held up</a>.</p>
-        <p>I also <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/pixels.md">trained from pixels</a> and followed <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/horizon.md">two Seaquest policies over 524,288 moves</a> to see if one would learn to go up and the other down.</p>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/sets.md">How I measured each skill’s use ↗</a>
+        <p>The top set beat all eight skills for 19 of 21 actors in the search. On <a href="https://github.com/Yash03x/options-in-rl/blob/main/docs/menus.md">32 fresh episodes per actor</a> that fell to 9. Try <a href="?actor=0&amp;keep=56#games">a Seaquest win that disappeared</a> and <a href="?game=Zaxxon&amp;actor=1&amp;keep=34#games">a Zaxxon win that held up</a>.</p>
+        <p>I also <a href="https://github.com/Yash03x/options-in-rl/blob/main/docs/pixels.md">trained from pixels</a> and followed <a href="https://github.com/Yash03x/options-in-rl/blob/main/docs/horizon.md">two Seaquest policies over 524,288 moves</a> to see if one would learn to go up and the other down.</p>
       </div>
       <figure id="scores" hidden>
         <div class="row label"><label for="game">Game</label><select id="game"></select></div>
@@ -314,7 +314,7 @@
         <p>I trained a ball to steer around four obstacles. With four options it reaches the target in 48 moves in this replay. Each ring marks a decision. Only one changes the skill in control.</p>
         <p>Drag back to move 3 to catch that switch. Then try the two-skill actor. The white dot marks the ball’s position after each move. A line joins successive positions, so bounces within a move can be hard to see.</p>
         <p>Across 512 trials, the four-option actor finished within 100 moves <strong>511 times</strong>. When I made it keep its first skill, it managed 221.</p>
-        <a class="go" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/pinball.md">Physics, policies and all 16 seeds ↗</a>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/pinball.md">Physics, policies and all 16 seeds ↗</a>
       </div>
       <figure id="pinReplay" hidden>
         <div class="row label"><label for="pinCount">Skills learned</label>
@@ -337,7 +337,7 @@
       <p>The training figures above are median arrivals across 32 seeds at the selected budget. They include exploration. The replay uses just the seed you select.</p>
       <p><strong>Learned skills</strong> is a separate experiment. It measures the first 100 moves. At a decision cost of 2, the median expected number of decisions in that window drops to 1.48. If I keep counting until the goal, it climbs to 305.80. Some runs take a very long time.</p>
       <p>In both modes the start is the upper-left cell. Touching the goal stops the run immediately. Replays end at 100 moves or when a deterministic loop repeats. The 25-cell comparison is a separate set of runs with fresh seeds.</p>
-      <p>See the <a href="https://www.sciencedirect.com/science/article/pii/S0004370299000521">original framework</a>, the <a href="https://arxiv.org/abs/1609.05140">Option-Critic paper</a> and the <a href="https://github.com/Yash03x/Yash03x.github.io/tree/research/options-in-rl">code, measurements and assumptions</a>.</p>
+      <p>See the <a href="https://www.sciencedirect.com/science/article/pii/S0004370299000521">original framework</a>, the <a href="https://arxiv.org/abs/1609.05140">Option-Critic paper</a> and the <a href="https://github.com/Yash03x/options-in-rl">code, measurements and assumptions</a>.</p>
     </details>
   </main>
   <footer class="wrap bottom">
