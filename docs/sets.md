@@ -56,3 +56,30 @@ The last command reruns all 672 test episodes plus calibration from the supplied
 python -m options_lab.arcade --methods oc --jobs 3 --save-weights tmp/weights --out tmp/calibration.json
 python -m options_lab.sets --study --jobs 2 --weights tmp/weights --out tmp/sets.json
 ```
+
+## A decision can leave the same skill in control
+
+In [the first Seaquest episode](https://yash03x.github.io/options/?actor=0&decision=7#games), the network issued 795 commands and scored 260. The selector ran seven times and chose skill 2 every time. On move 213, for instance, the actor drew 0.01854 against a stop probability of 0.02211. Skill 2 ended. It still had the highest value, so the actor started it again.
+
+In [H.E.R.O. at decision 49](https://yash03x.github.io/options/?game=Hero&actor=2&decision=49#games), the selector explored. It picked 6 over the higher-valued 5. After two moves it came back to 5. The choice of skill 4 on move 135 happened for a different reason. At that point, 4 had the highest value.
+
+I recorded [all 926 decisions](../results/launches.json) in the first search episode of each of the 21 actors. Inspect one with the Python standard library.
+
+```sh
+python -m options_lab.launches --game Seaquest --seed 0
+python -m options_lab.launches --game Hero --seed 2
+```
+
+Each row covers one launch and all its moves. An asterisk marks a switch. **Greedy** is the highest-valued available skill. **Selector** says whether the actor used that value or drew uniformly from the set. A random draw can also pick the greedy skill. The rightmost column counts points earned during that run of the skill. The display rounds probabilities and draws to five decimal places.
+
+To trace another set, install the arcade dependencies. Episode numbers start at 1. The first command below reruns the full H.E.R.O. example. The second changes both the starting episode and the available set. The last command regenerates all 21 traces from the saved weights.
+
+```sh
+python -m options_lab.sets --game Hero --seed 2 --trace 1
+python -m options_lab.sets --game Hero --seed 2 --keep 0 2 5 --trace 3
+python -m options_lab.launches --record tmp/launches.json
+```
+
+The [trace](../options_lab/arcade.py) reads the actor’s original draws. It uses no extra random numbers. I checked that tracing a later episode [leaves the evaluation unchanged](../tests/test_arcade_trace.py) and that all 21 scores [match the earlier full-set scores](../tests/test_launches.py).
+
+[What happens if I try every subset and test the winner again?](menus.md)

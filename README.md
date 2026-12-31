@@ -4,6 +4,8 @@ I trained agents that can choose a skill, follow it for several moves and decide
 
 In **Seaquest**, eight-option agents trained on RAM scored **290** on average. Keeping only the busiest option gave **287.5**. Removing that one gave **145.8**. In **H.E.R.O.**, both restrictions hurt. Those are means over three training seeds and eight new episodes per seed. I picked each agent’s busiest option on separate episodes. [See all seven games and individual runs.](docs/sets.md)
 
+[Go to decision 49 in H.E.R.O.](https://yash03x.github.io/options/?game=Hero&actor=2&decision=49#games) The actor has chosen skill 5 every time so far. On move 115 it explores, tries skill 6 and switches back two moves later. You can follow the recorded decisions of all 21 actors and [try any of their 255 sets](docs/menus.md).
+
 I built these experiments while revisiting my BTech project on options in reinforcement learning. The code and measurements here are new.
 
 [![Two actors take 13 steps across four rooms. One chooses 13 times, the other twice.](demo/preview.png)](https://yash03x.github.io/options/)
@@ -52,13 +54,22 @@ With the east doorway as the original goal, the full set of eight skills average
 | [Discounting future decisions](docs/cost.md) | Include the cost of stopping in the critic’s training target. | The median skill lasted longer in six games. Median game scores improved in two. |
 | [Learning from pixels](docs/pixels.md) | Train 42 convolutional agents across all seven games with four frames as input and a replay critic. | At 65,536 training moves the median favored eight options in four games, two options in two games, with one tie. |
 | [Eight times the budget](docs/horizon.md) | Follow two Seaquest skills over 524,288 training moves. | Median moves per decision rose from 1.97 to 53.55. Both skills still leaned downward on average in all three final fits. |
+| [All 5,355 arcade sets](docs/menus.md) | Try every combination per actor, then test the winner on 32 fresh episodes. | The top set beat all eight for 19 of 21 actors during selection and 9 on fresh episodes. |
 | [Remove a skill](docs/sets.md) | Restrict the available options without retraining. | The busiest skill carried much of the score in Seaquest. In Asterix the mean score went up when I removed it. |
 
 The games are **Amidar, Asterix, Breakout, H.E.R.O., Ms. Pac-Man, Seaquest and Zaxxon**, drawn from [Bacon, Harb and Precup (2017)](https://cdn.aaai.org/ojs/10916/10916-13-14444-1-2-20201228.pdf) and [Harb et al. (2018)](https://cdn.aaai.org/ojs/11831/11831-13-15359-1-2-20201228.pdf). My runs are short experiments with different training budgets. Each write-up explains its inputs, controls, failure cases and reproduction commands. The [paper notes](docs/papers.md) cover the original options framework, intra-option updates and the price of making a decision.
 
 ## Run it
 
-Use Python 3.12 from the repository root. `python -m options_lab.arcade_summary` prints the seven-game results from [saved episodes](results/arcade.json) using just the standard library. For the maze and Pinball, run
+Use Python 3.12 from the repository root. The first three commands read the [saved episodes](results/arcade.json), [decisions](results/launches.json) and [subset scores](results/menus.json) using only the standard library.
+
+```sh
+python -m options_lab.arcade_summary
+python -m options_lab.launches --game Seaquest --seed 0
+python -m options_lab.menus --game Hero --seed 2 --keep 0 2 5
+```
+
+For the maze, Pinball and tests, run
 
 ```sh
 python3.12 -m venv .venv
@@ -79,7 +90,8 @@ python -m pip install -r requirements-arcade.txt
 python -m options_lab.sets --game Seaquest
 python -m options_lab.sets --game Seaquest --keep 2
 python -m options_lab.sets --game Seaquest --keep 0 1 3 4 5 6 7
+python -m options_lab.sets --game Hero --seed 2 --keep 0 2 5 --trace 1
 python -m pytest -q
 ```
 
-Open [demo/index.html](demo/index.html) directly for the offline maze. With Node 18 or newer, `node tests/browser-data.cjs` checks exported data and replays. The demo uses [DM Sans](demo/dm-sans-LICENSE.txt).
+Open [demo/index.html](demo/index.html) directly for the offline maze, Pinball and arcade comparisons. With Node 18 or newer, `node tests/browser-data.cjs` checks exported data and replays. The demo uses [DM Sans](demo/dm-sans-LICENSE.txt).

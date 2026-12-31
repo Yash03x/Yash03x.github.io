@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>When do shortcuts backfire? · Yash Mailapalli</title>
-  <meta name="description" content="Give two actors different skills in a four-room maze. See how an option changes the number of moves, decisions and goals reached.">
+  <meta name="description" content="Choose skills for trained actors in a maze and seven arcade games. Test all 255 sets, compare scores on fresh episodes and replay Pinball.">
   <meta name="theme-color" content="#08090d">
   <link rel="canonical" href="https://yash03x.github.io/options/">
   <meta property="og:url" content="https://yash03x.github.io/options/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="When do shortcuts backfire?">
-  <meta property="og:description" content="Give two actors different skills in a four-room maze. See how an option changes the number of moves, decisions and goals reached.">
+  <meta property="og:description" content="Choose skills for trained actors in a maze and seven arcade games. Compare scores on fresh episodes and replay Pinball.">
   <meta property="og:image" content="https://yash03x.github.io/options/preview.png">
   <meta property="og:image:alt" content="Two agents trying to reach the same doorway with different sets of skills.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="common.css">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="data.js"></script>
-  <script defer src="engine.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="data.js?v=3"></script>
+  <script defer src="engine.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to experiment</a>
@@ -243,9 +243,11 @@
         <h2>Which of eight skills mattered?</h2>
         <p>I trained actors on seven games from the Option-Critic papers using the game’s memory as input. I counted which skill each actor used most, then tried taking it away in a fresh set of episodes.</p>
         <p>In Seaquest the full set averaged <strong>290 points</strong>. Keeping just the busiest skill gave 287.5. Losing it cut the score to 145.8. Try H.E.R.O. or Asterix, then look at the individual training seeds.</p>
-        <p>Every actor learns its own skills. Skill 2 in one run can do something entirely different in another. I numbered them from 0 to 7 in this experiment.</p>
-        <a class="go" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/sets.md">Run your own combination ↗</a>
-        <p>I also <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/pixels.md">trained from pixels</a> to see whether the two Seaquest skills would learn to move in opposite directions.</p>
+        <p><a href="?game=Hero&amp;actor=2&amp;decision=49#games">Follow decision 49 in H.E.R.O.</a> The actor has picked skill 5 every time so far. On move 115, it explores and tries 6.</p>
+        <p>Every actor learns its own skills. Skill 2 in one run can do something entirely different in another. Choose a training seed and try your own set. Each of the 255 combinations played the same eight starting seeds.</p>
+        <a class="go" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/sets.md">How I measured each skill’s use ↗</a>
+        <p>The top set beat all eight skills for 19 of 21 actors in the search. On <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/menus.md">32 fresh episodes per actor</a> that fell to 9. Try <a href="?actor=0&amp;keep=56#games">a Seaquest win that disappeared</a> and <a href="?game=Zaxxon&amp;actor=1&amp;keep=34#games">a Zaxxon win that held up</a>.</p>
+        <p>I also <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/pixels.md">trained from pixels</a> and followed <a href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/horizon.md">two Seaquest policies over 524,288 moves</a> to see if one would learn to go up and the other down.</p>
       </div>
       <figure id="scores" hidden>
         <div class="row label"><label for="game">Game</label><select id="game"></select></div>
@@ -258,7 +260,47 @@
           <div id="score-without_main" class="row game-score">Remove busiest <strong></strong></div>
           <div id="score-without_opposite" class="row game-score">Remove a different skill <strong></strong></div>
         </div>
-        <figcaption id="exposure" aria-live="polite"></figcaption>
+        <p class="hint" id="exposure" aria-live="polite"></p>
+        <div class="trained-presets" id="openActor"><button type="button" id="tryActor">Pick your own skills for seed 0</button></div>
+        <div id="arcadeMenu" hidden>
+          <details class="replicate" id="fullEpisode">
+            <summary id="decisionTitle">Episode 1 with all eight skills</summary>
+            <div class="row label">
+              <label for="launchAt">Decision</label>
+              <output for="launchAt" id="launchPosition"></output>
+            </div>
+            <input type="range" id="launchAt" min="1" max="2" value="1">
+            <div class="row" id="choiceNow"><strong id="launchSkill"></strong><span id="launchRange"></span></div>
+            <p class="hint" id="launchDetail" aria-live="polite"></p>
+            <div class="trained-presets"><button type="button" id="nextSwitch">Next switch</button></div>
+          </details>
+          <fieldset>
+            <legend>Keep at least one skill</legend>
+            <div id="gameBoxes"></div>
+          </fieldset>
+          <div class="trained-presets">
+            <button type="button" id="allArcadeSkills">All eight</button>
+            <button type="button" id="mainSkill">Busiest</button>
+            <button type="button" id="searchPick">Top set</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="summary">
+              <div><span>Your set · 8 episodes</span><strong id="yourScore"></strong></div>
+              <div><span>All eight · 8 episodes</span><strong id="fullScore"></strong></div>
+            </div>
+            <p class="hint" id="gamePaired"></p>
+            <p id="gameFresh"></p>
+          </div>
+          <details class="replicate">
+            <summary>Episode scores and Python command</summary>
+            <table id="pairedScores">
+              <thead><tr><th scope="col">Episode</th><th scope="col">Your set</th><th scope="col">All eight</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <code class="command" id="setCommand"></code>
+            <p class="hint">Add <code>--trace 1</code> to print every decision in the first episode for your set.</p>
+          </details>
+        </div>
         <details class="replicate">
           <summary>Run this comparison in Python</summary>
           <code id="gameCommand" class="command"></code>

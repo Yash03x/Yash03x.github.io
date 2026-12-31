@@ -43,16 +43,31 @@ def game_records(folder):
     """Keep the incoming action choices and trajectory numerics, with no game media."""
     pinball = json.loads((folder / "pinball-replay.json").read_text())
     sets = json.loads((folder / "sets.json").read_text())
+    menus = json.loads((folder / "menus.json").read_text())
+    lookup = {(r["game"], r["seed"]): r for r in menus["runs"]}
+    recorded = json.loads((folder / "launches.json").read_text())
+    traces = {(r["game"], r["seed"]): r["episode"] for r in recorded}
     games = {}
     for row in sets["runs"]:
         game = games.setdefault(row["game"], [])
+        menu = lookup.pop((row["game"], row["seed"]))
+        if len(menu["scores"]) != 255 or menu["scores"][-1] != row["scores"]["full"]:
+            raise ValueError("missing or mismatched arcade subset data")
         game.append(
             {
                 "seed": row["seed"],
                 "steps": row["calibration"]["usage"],
                 "scores": row["scores"],
+                "menus": [
+                    [int(x) if x.is_integer() else x for x in s] for s in menu["scores"]
+                ],
+                "masks": menu["masks"],
+                "test": menu["test"],
+                "episode": traces.pop((row["game"], row["seed"])),
             }
         )
+    if lookup or traces:
+        raise ValueError("unknown arcade fits")
     for records in games.values():
         records.sort(key=lambda r: r["seed"])
         if [r["seed"] for r in records] != [0, 1, 2]:
@@ -132,7 +147,7 @@ if __name__ == "__main__":
         "--games",
         type=Path,
         default=Path("results"),
-        help="folder with sets.json, pinball-replay.json and switch-8.npz",
+        help="folder with sets.json, menus.json, launches.json, pinball-replay.json and switch-8.npz",
     )
     parser.add_argument("--out", type=Path, default=Path("demo/data.js"))
     args = parser.parse_args()

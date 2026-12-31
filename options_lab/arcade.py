@@ -61,24 +61,41 @@ class OptionCritic(nn.Module):
         return q, logits, beta
 
 
-def select(q, beta, previous, epsilon, rng):
+def select(q, beta, previous, epsilon, rng, *, trace=None):
     """Check termination on arrival under the previous option. -1 means reset."""
     rows = torch.arange(len(previous))
-    stop = torch.rand(len(previous), generator=rng) < beta[rows, previous]
+    draw = torch.rand(len(previous), generator=rng)
+    stop = draw < beta[rows, previous]
     launch = stop | (previous == -1)
     explore = torch.rand(len(previous), generator=rng) < epsilon
     random_option = torch.randint(q.size(-1), previous.shape, generator=rng)
-    choice = torch.where(explore, random_option, q.argmax(-1))
+    greedy = q.argmax(-1)
+    choice = torch.where(explore, random_option, greedy)
+    if trace is not None and launch.item():
+        # The episode evaluator runs one environment. Recording a launch
+        # reads the original random draws without sampling any new values.
+        old = previous.item()
+        trace.append(
+            {
+                "option": choice.item(),
+                "greedy": greedy.item(),
+                "explore": explore.item(),
+                "stop_probability": beta[0, old].item() if old >= 0 else None,
+                "stop_draw": draw.item() if old >= 0 else None,
+                "moves": 0,
+                "score": 0,
+            }
+        )
     return torch.where(launch, choice, previous), launch
 
 
 @torch.no_grad()
-def act(net, ram, previous, epsilon, rng, *, reselect=False):
+def act(net, ram, previous, epsilon, rng, *, reselect=False, trace=None):
     q, logits, beta = net(ram)
     if reselect:
         # Change only the stopping rule. Preserve the random draw schedule.
         beta = torch.ones_like(beta)
-    options, launches = select(q, beta, previous, epsilon, rng)
+    options, launches = select(q, beta, previous, epsilon, rng, trace=trace)
     probs = logits[torch.arange(len(options)), options].softmax(-1)
     # One uniform draw per action, including on the single-policy control.
     u = torch.rand((len(options), 1), generator=rng)
@@ -211,10 +228,19 @@ def train(envs, net, seed, steps, margin, *, cost=False):
 
 
 @torch.inference_mode()
-def evaluate(env, net, seed, episodes, cap=TEST_CAP, *, reselect=False):
+def evaluate(
+    env, net, seed, episodes, cap=TEST_CAP, *, reselect=False, trace_episode=None
+):
     """Fresh environment and policy streams per episode. No learning."""
+    if trace_episode is not None and (
+        type(trace_episode) is not int
+        or not 1 <= trace_episode <= episodes
+        or net is None
+    ):
+        raise ValueError("trace a valid one-based episode with a trained agent")
     results = []
     for i in range(episodes):
+        trace = [] if trace_episode == i + 1 else None
         episode_seed = 1_000_000 + seed * episodes + i
         obs, _ = env.reset(seed=episode_seed)
         rng = torch.Generator().manual_seed(2_000_000 + episode_seed)
@@ -232,6 +258,7 @@ def evaluate(env, net, seed, episodes, cap=TEST_CAP, *, reselect=False):
                     TEST_EPS,
                     rng,
                     reselect=reselect,
+                    trace=trace,
                 )
                 launches += int(start)
                 switches += int(step > 1 and previous.item() != option.item())
@@ -240,6 +267,9 @@ def evaluate(env, net, seed, episodes, cap=TEST_CAP, *, reselect=False):
                 action = action.item()
             obs, reward, end, cut, _ = env.step(action)
             score += reward
+            if trace is not None:
+                trace[-1]["moves"] += 1
+                trace[-1]["score"] += reward
             if end or cut:
                 break
         row = dict(
@@ -249,7 +279,9 @@ def evaluate(env, net, seed, episodes, cap=TEST_CAP, *, reselect=False):
             terminal=bool(end),
             truncated=bool(cut or not end),
         )
-        if len(use) > 1:
+        if trace is not None:
+            row["trace"] = trace
+        if len(use) > 1 or trace is not None:
             row.update(launches=launches, switches=switches, option_steps=use)
         results.append(row)
     return results

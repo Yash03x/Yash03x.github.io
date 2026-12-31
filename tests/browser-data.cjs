@@ -125,6 +125,41 @@ for (const run of data.pinball.runs) {
 }
 console.log("Verified all seven games, 21 fits and four Pinball traces against the raw records.");
 
+const htmlIds = Array.from(load("index.html").matchAll(/\sid="([^"]+)"/g), (m) => m[1]);
+assert.equal(htmlIds.length, new Set(htmlIds).size, "repeated element ID");
+const arcadeMenu = vm.runInNewContext(load("engine.js") + "\narcadeMenu");
+const launches = result("launches");
+for (const record of launches) {
+  const episode = data.arcade[record.game][record.seed].episode;
+  assert.deepEqual(JSON.parse(JSON.stringify(episode)), record.episode);
+  assert.equal(episode.trace.length, episode.launches);
+}
+const menus = result("menus");
+const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+let tested = 0;
+for (const record of menus.runs) {
+  const run = data.arcade[record.game][record.seed];
+  assert.deepEqual(JSON.parse(JSON.stringify(run.masks)), record.masks);
+  assert.deepEqual(JSON.parse(JSON.stringify(run.test)), record.test);
+  for (let m = 1; m <= 255; m++) {
+    const r = arcadeMenu(run, m), expected = record.scores[m - 1];
+    assert.deepEqual([...r.scores], expected);
+    assert.deepEqual([...r.full], record.scores[254]);
+    assert.equal(r.baseline, mean(record.scores[254]));
+    assert.equal(r.mean, mean(expected));
+    assert.equal(r.fresh, mean(record.test.selected));
+    assert.equal(r.freshAll, mean(record.test.full));
+    assert.equal(r.ids.reduce((a, i) => a + (1 << i), 0), m);
+    assert.equal(r.picked.reduce((a, i) => a + (1 << i), 0), record.masks.selected);
+    assert.equal(r.wins, expected.filter((s, i) => s > record.scores[254][i]).length);
+    assert.equal(r.ties, expected.filter((s, i) => s === record.scores[254][i]).length);
+    tested++;
+  }
+}
+for (const m of [-1, 0, 1.5, 256]) assert.throws(() => arcadeMenu(data.arcade.Hero[0], m));
+assert.equal(tested, 5355);
+console.log("Every arcade skill set matched its eight saved scores across 21 agents.");
+
 const evaluateSkills = vm.runInNewContext(load("engine.js") + "\nscoreSkills");
 const fit = result("subsets").runs.find((r) => r.seed === 10000);
 for (let mask = 1; mask <= 255; mask++) {

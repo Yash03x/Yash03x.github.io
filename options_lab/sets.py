@@ -15,6 +15,8 @@ import torch
 from torch import nn
 
 from .arcade import GAMES, evaluate, load_weights, make_env
+from .menus import TEST, TEST_OFFSET
+from .launches import explain
 
 ROSTER = ("full", "only_main", "without_main", "without_opposite")
 EVAL_SEED_OFFSET = 10_000
@@ -140,12 +142,27 @@ def main():
         help="training seed and corresponding evaluation episodes",
     )
     parser.add_argument("--keep", type=int, nargs="+", default=list(range(8)))
-    parser.add_argument(
+    batch = parser.add_mutually_exclusive_group()
+    batch.add_argument(
+        "--fresh",
+        action="store_true",
+        help="evaluate a single set on the 32 held-out episodes from the full sweep",
+    )
+    batch.add_argument(
         "--study", action="store_true", help="run all seven games with seeds 0,1,2"
     )
     parser.add_argument("--out", type=Path, default=Path("tmp/sets.json"))
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument(
+        "--trace",
+        type=int,
+        metavar="EPISODE",
+        help="show each option decision in one episode, numbered from 1",
+    )
     args = parser.parse_args()
+    if args.trace is not None:
+        if args.study or not 1 <= args.trace <= (TEST if args.fresh else EPISODES):
+            parser.error("choose a valid one-based episode for one actor")
     if args.study:
         jobs = product(GAMES, range(3), [args.weights])
         with ProcessPoolExecutor(max_workers=args.jobs) as pool:
@@ -161,7 +178,15 @@ def main():
                 8,
             )
             view = RestrictedActor(net, args.keep)
-            trials = evaluate(env, view, EVAL_SEED_OFFSET + args.seed, EPISODES)
+            offset, n = (
+                (TEST_OFFSET, TEST) if args.fresh else (EVAL_SEED_OFFSET, EPISODES)
+            )
+            trials = evaluate(
+                env, view, offset + args.seed, n, trace_episode=args.trace
+            )
+        if args.trace is not None:
+            print("\n".join(explain(trials[args.trace - 1], view.ids.tolist())))
+            return
         print(
             json.dumps(
                 {
