@@ -34,7 +34,8 @@ def test_rollout_cuts_and_terminal_do_not_leak_after_reset():
 @pytest.mark.parametrize(
     "terminal, margin", [(True, 0.01), (False, 0.01), (False, 1.0)]
 )
-def test_semigradients_of_all_three_heads(terminal, margin):
+@pytest.mark.parametrize("cost", [False, True])
+def test_semigradients_of_all_three_heads(terminal, margin, cost):
     # Two states, two options and two actions. Only option 0 took action 1.
     q = torch.tensor([[0.4, 0.8], [0.2, 1.0]], requires_grad=True)
     pi = torch.zeros(2, 2, 2, requires_grad=True)
@@ -55,12 +56,15 @@ def test_semigradients_of_all_three_heads(terminal, margin):
         torch.tensor([[terminal]]),
         torch.tensor([[False]]),
         margin,
+        cost=cost,
     )
     objective.backward()
     # The selector usually picks option 1. With probability epsilon it samples
     # uniformly. The old option ends on arrival with probability 1/2.
     choose = (1 - ale.TRAIN_EPS) + ale.TRAIN_EPS * 0.6
     target = 1 if terminal else 1 + ale.GAMMA * (0.2 + choose) / 2
+    if cost and not terminal:
+        target -= ale.GAMMA * margin / 2
     delta = target - 0.4
     stop_grad = 0 if terminal else (0.2 - choose + margin) / 4
     assert q.grad.flatten().tolist() == pytest.approx([-delta, 0, 0, 0])

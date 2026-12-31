@@ -37,18 +37,20 @@ There are only three fits per game. Episodes within each fit share weights. Usin
 
 ## Try your own set
 
-I included the eight-option RAM weights from seed 0 of each game in [assets](../assets/). Each file contains numeric network parameters. Use Python 3.12 from the repository root.
+I included the eight-option RAM weights from all three seeds of each game in [assets](../assets/). Each file contains numeric network parameters. Use Python 3.12 from the repository root.
 
 ```sh
 python -m pip install -r requirements-arcade.txt
 python -m options_lab.sets --game Seaquest
 python -m options_lab.sets --game Seaquest --keep 2
 python -m options_lab.sets --game Seaquest --keep 0 1 3 4 5 6 7
+python -m options_lab.sets --game Hero --seed 2 --keep 0 2 5
+python -m options_lab.sets --study --jobs 2 --out tmp/sets.json
 ```
 
 The [restricted actor](../options_lab/sets.py) slices the option values, action distributions and stopping probabilities using the same sorted list. The local IDs in the output follow that list. This preserves a valid option ID even if exploration picks a different skill.
 
-To repeat the full comparison, fit all three seeds and save the weights first. The first eight episodes per fit select each main option. The second evaluation uses environment seeds 1,080,000–1,080,023, common across interventions and separate from the calibration seeds.
+The last command reruns all 672 test episodes plus calibration from the supplied files. To start from scratch, fit all three seeds and save the weights first. The first eight episodes per fit select each main option. The second evaluation uses environment seeds 1,080,000–1,080,023, common across interventions and separate from the calibration seeds.
 
 ```sh
 python -m options_lab.arcade --methods oc --jobs 3 --save-weights tmp/weights --out tmp/calibration.json

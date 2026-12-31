@@ -50,11 +50,10 @@ def test_release_weights_and_summaries():
         assert r["calibration"]["effective"] == pytest.approx(expected["effective"])
         assert r["calibration"]["main"] == expected["main"]
         assert all(len(scores) == 8 for scores in r["scores"].values())
-        if seed == 0:
-            agent = arcade.load_weights(
-                ROOT / f"assets/{game}-oc-0.npz", fit["actions"], 8
-            )
-            q, policy, beta = agent(torch.zeros((1, 128)))
-            assert q.shape == beta.shape == (1, 8)
-            assert policy.shape == (1, 8, fit["actions"])
-            assert torch.isfinite(q).all()
+        agent = arcade.load_weights(
+            ROOT / f"assets/{game}-oc-{seed}.npz", fit["actions"], 8
+        )
+        q, policy, beta = agent(torch.zeros((1, 128)))
+        assert q.shape == beta.shape == (1, 8)
+        assert policy.shape == (1, 8, fit["actions"])
+        assert torch.isfinite(q).all()

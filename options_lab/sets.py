@@ -132,6 +132,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", type=Path, default=Path("assets"))
     parser.add_argument("--game", choices=GAMES, default="Seaquest")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=0,
+        choices=range(3),
+        help="training seed and corresponding evaluation episodes",
+    )
     parser.add_argument("--keep", type=int, nargs="+", default=list(range(8)))
     parser.add_argument(
         "--study", action="store_true", help="run all seven games with seeds 0,1,2"
@@ -149,14 +156,17 @@ def main():
         torch.set_num_threads(1)
         with make_env(args.game) as env:
             net = load_weights(
-                args.weights / f"{args.game}-oc-0.npz", int(env.action_space.n), 8
+                args.weights / f"{args.game}-oc-{args.seed}.npz",
+                int(env.action_space.n),
+                8,
             )
             view = RestrictedActor(net, args.keep)
-            trials = evaluate(env, view, EVAL_SEED_OFFSET, EPISODES)
+            trials = evaluate(env, view, EVAL_SEED_OFFSET + args.seed, EPISODES)
         print(
             json.dumps(
                 {
                     "game": args.game,
+                    "seed": args.seed,
                     "option_ids": view.ids.tolist(),
                     "scores": [r["score"] for r in trials],
                     "option_steps_order": "local indices follow option_ids",

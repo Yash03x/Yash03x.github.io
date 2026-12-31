@@ -63,10 +63,48 @@ def table(summary):
         yield "| " + " | ".join(cells) + " |"
 
 
+def cost_table(summary):
+    """Compare median seed scores, durations and realized option changes."""
+    yield "| Game | Margin score | Cost score | Margin length | Cost length | Margin switches | Cost switches |"
+    yield "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"
+    for game, methods in summary.items():
+        if "cost" not in methods:
+            continue
+        cells = [game]
+        for key, fmt in [
+            ("median_score", ".9g"),
+            ("median_steps_per_launch", ".2f"),
+            ("median_switches_per_100_steps", ".2f"),
+        ]:
+            for method in ("oc", "cost"):
+                cells.append(
+                    format(methods[method][key], fmt) if method in methods else "—"
+                )
+        yield "| " + " | ".join(cells) + " |"
+
+
+def merge(files):
+    """Refuse duplicate fits instead of silently changing their weight."""
+    seen, rows = set(), []
+    for path in files:
+        for row in json.loads(path.read_text())["runs"]:
+            key = row["game"], row["method"], row["seed"]
+            if key in seen:
+                raise ValueError(f"repeated fit: {key}")
+            seen.add(key)
+            rows.append(row)
+    return rows
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "file", nargs="?", type=Path, default=Path("results/arcade.json")
+        "files", nargs="*", type=Path, default=[Path("results/arcade.json")]
     )
     args = parser.parse_args()
-    print("\n".join(table(summarize(json.loads(args.file.read_text())["runs"]))))
+    runs = merge(args.files)
+    summary = summarize(runs)
+    if any(r["method"] != "cost" for r in runs):
+        print("\n".join(table(summary)))
+    if any(r["method"] == "cost" for r in runs):
+        print("\n".join(cost_table(summary)))

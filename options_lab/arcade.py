@@ -22,6 +22,9 @@ gym.register_envs(ale_py)
 GAMES = ("Asterix", "MsPacman", "Seaquest", "Zaxxon", "Amidar", "Breakout", "Hero")
 # (number of learned policies, immediate termination margin)
 METHODS = {"random": (0, 0.0), "flat": (1, 0.0), "oc": (8, 0.01), "oc0": (8, 0.0)}
+# Keep the initial four methods as the default comparison.
+DEFAULTS = tuple(METHODS)
+METHODS["cost"] = (8, 0.01)
 ENV = dict(
     obs_type="ram",
     frameskip=4,
@@ -95,7 +98,19 @@ def returns(rewards, terminal, truncated, arrival_value):
     return out
 
 
-def loss(net, states, arrivals, options, actions, rewards, terminal, truncated, margin):
+def loss(
+    net,
+    states,
+    arrivals,
+    options,
+    actions,
+    rewards,
+    terminal,
+    truncated,
+    margin,
+    *,
+    cost=False,
+):
     """All inputs start with (rollout time, stream). Q and beta use the old option."""
     q, logits, _ = net(states)
     q_next, _, beta = net(arrivals)
@@ -108,6 +123,12 @@ def loss(net, states, arrivals, options, actions, rewards, terminal, truncated, 
         keep = q_next.gather(-1, old).squeeze(-1)
         choose = (1 - TRAIN_EPS) * q_next.amax(-1) + TRAIN_EPS * q_next.mean(-1)
         arrival_value = (1 - stop) * keep + stop * choose
+        if cost:
+            # Harb et al. (2018), Eq. 8. A real terminal has no next
+            # selection. A time truncation still has a continuation value.
+            # Charge the expected termination event once per arrival, even
+            # when the selector ultimately chooses the same option again.
+            rewards = rewards - GAMMA * margin * stop.masked_fill(terminal, 0)
         target = returns(rewards, terminal, truncated, arrival_value)
         advantage = target - value
         stop_advantage = (keep - choose + margin).masked_fill(terminal, 0)
@@ -120,7 +141,7 @@ def loss(net, states, arrivals, options, actions, rewards, terminal, truncated, 
     return (critic + actor + stop * stop_advantage).mean()
 
 
-def train(envs, net, seed, steps, margin):
+def train(envs, net, seed, steps, margin, *, cost=False):
     """Each stream carries its current option across gradient updates."""
     if steps <= 0 or steps % (ROLLOUT * len(envs)):
         raise ValueError("steps must be a positive multiple of rollout × streams")
@@ -171,6 +192,7 @@ def train(envs, net, seed, steps, margin):
             torch.from_numpy(terminal),
             torch.from_numpy(truncated),
             margin,
+            cost=cost,
         )
         optimizer.zero_grad(set_to_none=True)
         objective.backward()
@@ -249,7 +271,7 @@ def run(game, method, seed, steps, episodes, save_weights=None):
         with ExitStack() as stack:
             envs = [stack.enter_context(make_env(game)) for _ in range(STREAMS)]
             net = OptionCritic(int(envs[0].action_space.n), count)
-            curve = train(envs, net, seed, steps, margin)
+            curve = train(envs, net, seed, steps, margin, cost=method == "cost")
             net.eval()
         if save_weights is not None:
             save_weights.mkdir(exist_ok=True, parents=True)
@@ -291,7 +313,9 @@ def report(runs, steps, episodes):
         streams=STREAMS,
         rollout=ROLLOUT,
         gamma=GAMMA,
-        training_reward="sign",
+        training_reward="sign minus gamma times margin times nonterminal beta for cost, sign otherwise"
+        if "cost" in included
+        else "sign",
         optimizer="Adam",
         learning_rate=RATE,
         entropy_coefficient=ENTROPY,
@@ -300,7 +324,11 @@ def report(runs, steps, episodes):
         test_episodes=episodes,
         test_step_cap=TEST_CAP,
         methods={
-            k: dict(options=v[0], margin=v[1])
+            k: dict(
+                options=v[0],
+                margin=v[1],
+                **({"discounted_cost": v[1]} if k == "cost" else {}),
+            )
             for k, v in METHODS.items()
             if k in included
         },
@@ -312,7 +340,7 @@ def report(runs, steps, episodes):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--games", nargs="+", choices=GAMES, default=GAMES)
-    parser.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS))
+    parser.add_argument("--methods", nargs="+", choices=METHODS, default=list(DEFAULTS))
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--steps", type=int, default=STEPS)
     parser.add_argument("--episodes", type=int, default=EPISODES)

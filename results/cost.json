@@ -1,0 +1,4602 @@
+{
+  "packages": {
+    "ale-py": "0.11.2",
+    "gymnasium": "1.2.3",
+    "numpy": "2.2.6",
+    "torch": "2.8.0"
+  },
+  "environment": {
+    "obs_type": "ram",
+    "frameskip": 4,
+    "repeat_action_probability": 0.25,
+    "full_action_space": false,
+    "max_num_frames_per_episode": 108000
+  },
+  "train_steps_per_fit": 65536,
+  "streams": 8,
+  "rollout": 16,
+  "gamma": 0.99,
+  "training_reward": "sign minus gamma times margin times nonterminal beta for cost, sign otherwise",
+  "optimizer": "Adam",
+  "learning_rate": 0.0007,
+  "entropy_coefficient": 0.01,
+  "train_epsilon": 0.1,
+  "test_epsilon": 0.05,
+  "test_episodes": 8,
+  "test_step_cap": 4500,
+  "methods": {
+    "cost": {
+      "options": 8,
+      "margin": 0.01,
+      "discounted_cost": 0.01
+    }
+  },
+  "summary": {
+    "Asterix": {
+      "cost": {
+        "median_score": 256.25,
+        "score_range": [
+          225.0,
+          375.0
+        ],
+        "truncated_episodes": 0,
+        "median_steps_per_launch": 12.706806282722512,
+        "median_switches_per_100_steps": 1.0300782859497322,
+        "median_top_option_share": 0.799752781211372
+      }
+    },
+    "MsPacman": {
+      "cost": {
+        "median_score": 573.75,
+        "score_range": [
+          440.0,
+          735.0
+        ],
+        "truncated_episodes": 0,
+        "median_steps_per_launch": 119.67441860465117,
+        "median_switches_per_100_steps": 0.1360279828993393,
+        "median_top_option_share": 0.9957248348231637
+      }
+    },
+    "Seaquest": {
+      "cost": {
+        "median_score": 240.0,
+        "score_range": [
+          227.5,
+          257.5
+        ],
+        "truncated_episodes": 0,
+        "median_steps_per_launch": 75.64634146341463,
+        "median_switches_per_100_steps": 0.22569724326938578,
+        "median_top_option_share": 0.9935515073351604
+      }
+    },
+    "Zaxxon": {
+      "cost": {
+        "median_score": 0.0,
+        "score_range": [
+          0.0,
+          75.0
+        ],
+        "truncated_episodes": 0,
+        "median_steps_per_launch": 416.47058823529414,
+        "median_switches_per_100_steps": 0.0423728813559322,
+        "median_top_option_share": 0.9995762711864407
+      }
+    },
+    "Amidar": {
+      "cost": {
+        "median_score": 32.25,
+        "score_range": [
+          6.25,
+          42.25
+        ],
+        "truncated_episodes": 0,
+        "median_steps_per_launch": 22.227272727272727,
+        "median_switches_per_100_steps": 0.6339468302658486,
+        "median_top_option_share": 0.9447905477980666
+      }
+    },
+    "Breakout": {
+      "cost": {
+        "median_score": 3.875,
+        "score_range": [
+          2.5,
+          4.25
+        ],
+        "truncated_episodes": 0,
+        "median_steps_per_launch": 105.47368421052632,
+        "median_switches_per_100_steps": 0.0998003992015968,
+        "median_top_option_share": 0.9955089820359282
+      }
+    },
+    "Hero": {
+      "cost": {
+        "median_score": 314.375,
+        "score_range": [
+          37.5,
+          595.625
+        ],
+        "truncated_episodes": 0,
+        "median_steps_per_launch": 185.125,
+        "median_switches_per_100_steps": 0.0675219446320054,
+        "median_top_option_share": 0.999594868332208
+      }
+    }
+  },
+  "runs": [
+    {
+      "game": "Asterix",
+      "method": "cost",
+      "seed": 0,
+      "actions": 9,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 9600,
+          "completed_episodes": 27,
+          "launches": 2758
+        },
+        {
+          "steps": 16384,
+          "points": 18700,
+          "completed_episodes": 58,
+          "launches": 3160
+        },
+        {
+          "steps": 24576,
+          "points": 27650,
+          "completed_episodes": 89,
+          "launches": 3828
+        },
+        {
+          "steps": 32768,
+          "points": 36050,
+          "completed_episodes": 121,
+          "launches": 5552
+        },
+        {
+          "steps": 40960,
+          "points": 45200,
+          "completed_episodes": 152,
+          "launches": 6258
+        },
+        {
+          "steps": 49152,
+          "points": 54500,
+          "completed_episodes": 181,
+          "launches": 6993
+        },
+        {
+          "steps": 57344,
+          "points": 63100,
+          "completed_episodes": 212,
+          "launches": 8572
+        },
+        {
+          "steps": 65536,
+          "points": 71100,
+          "completed_episodes": 242,
+          "launches": 10846
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000000,
+          "score": 350.0,
+          "steps": 259,
+          "terminal": true,
+          "truncated": false,
+          "launches": 57,
+          "switches": 9,
+          "option_steps": [
+            43,
+            18,
+            0,
+            2,
+            0,
+            196,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000001,
+          "score": 300.0,
+          "steps": 255,
+          "terminal": true,
+          "truncated": false,
+          "launches": 53,
+          "switches": 6,
+          "option_steps": [
+            41,
+            36,
+            0,
+            0,
+            0,
+            178,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000002,
+          "score": 400.0,
+          "steps": 313,
+          "terminal": true,
+          "truncated": false,
+          "launches": 58,
+          "switches": 8,
+          "option_steps": [
+            34,
+            39,
+            0,
+            0,
+            0,
+            240,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000003,
+          "score": 150.0,
+          "steps": 263,
+          "terminal": true,
+          "truncated": false,
+          "launches": 77,
+          "switches": 14,
+          "option_steps": [
+            80,
+            12,
+            3,
+            1,
+            0,
+            164,
+            3,
+            0
+          ]
+        },
+        {
+          "seed": 1000004,
+          "score": 150.0,
+          "steps": 215,
+          "terminal": true,
+          "truncated": false,
+          "launches": 51,
+          "switches": 9,
+          "option_steps": [
+            27,
+            41,
+            0,
+            2,
+            1,
+            143,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 1000005,
+          "score": 150.0,
+          "steps": 213,
+          "terminal": true,
+          "truncated": false,
+          "launches": 50,
+          "switches": 7,
+          "option_steps": [
+            16,
+            45,
+            0,
+            0,
+            0,
+            152,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000006,
+          "score": 250.0,
+          "steps": 210,
+          "terminal": true,
+          "truncated": false,
+          "launches": 64,
+          "switches": 12,
+          "option_steps": [
+            42,
+            45,
+            1,
+            0,
+            0,
+            94,
+            1,
+            27
+          ]
+        },
+        {
+          "seed": 1000007,
+          "score": 300.0,
+          "steps": 283,
+          "terminal": true,
+          "truncated": false,
+          "launches": 58,
+          "switches": 12,
+          "option_steps": [
+            65,
+            18,
+            0,
+            0,
+            0,
+            197,
+            2,
+            1
+          ]
+        }
+      ],
+      "mean_score": 256.25,
+      "steps_per_launch": 4.297008547008547,
+      "switches_per_100_steps": 3.82894082545997
+    },
+    {
+      "game": "Asterix",
+      "method": "cost",
+      "seed": 1,
+      "actions": 9,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 8100,
+          "completed_episodes": 27,
+          "launches": 2969
+        },
+        {
+          "steps": 16384,
+          "points": 16550,
+          "completed_episodes": 56,
+          "launches": 4625
+        },
+        {
+          "steps": 24576,
+          "points": 25750,
+          "completed_episodes": 86,
+          "launches": 5524
+        },
+        {
+          "steps": 32768,
+          "points": 34550,
+          "completed_episodes": 116,
+          "launches": 7342
+        },
+        {
+          "steps": 40960,
+          "points": 43250,
+          "completed_episodes": 147,
+          "launches": 8255
+        },
+        {
+          "steps": 49152,
+          "points": 51200,
+          "completed_episodes": 180,
+          "launches": 10707
+        },
+        {
+          "steps": 57344,
+          "points": 59950,
+          "completed_episodes": 210,
+          "launches": 13343
+        },
+        {
+          "steps": 65536,
+          "points": 68850,
+          "completed_episodes": 238,
+          "launches": 14740
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000008,
+          "score": 500.0,
+          "steps": 380,
+          "terminal": true,
+          "truncated": false,
+          "launches": 35,
+          "switches": 3,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            322,
+            56,
+            0,
+            2
+          ]
+        },
+        {
+          "seed": 1000009,
+          "score": 350.0,
+          "steps": 296,
+          "terminal": true,
+          "truncated": false,
+          "launches": 26,
+          "switches": 4,
+          "option_steps": [
+            1,
+            0,
+            0,
+            0,
+            226,
+            67,
+            2,
+            0
+          ]
+        },
+        {
+          "seed": 1000010,
+          "score": 250.0,
+          "steps": 276,
+          "terminal": true,
+          "truncated": false,
+          "launches": 19,
+          "switches": 2,
+          "option_steps": [
+            0,
+            1,
+            0,
+            0,
+            197,
+            78,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000011,
+          "score": 250.0,
+          "steps": 247,
+          "terminal": true,
+          "truncated": false,
+          "launches": 22,
+          "switches": 3,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            167,
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000012,
+          "score": 600.0,
+          "steps": 407,
+          "terminal": true,
+          "truncated": false,
+          "launches": 25,
+          "switches": 3,
+          "option_steps": [
+            0,
+            1,
+            0,
+            0,
+            371,
+            35,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000013,
+          "score": 400.0,
+          "steps": 362,
+          "terminal": true,
+          "truncated": false,
+          "launches": 31,
+          "switches": 6,
+          "option_steps": [
+            1,
+            0,
+            2,
+            2,
+            318,
+            39,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000014,
+          "score": 350.0,
+          "steps": 246,
+          "terminal": true,
+          "truncated": false,
+          "launches": 16,
+          "switches": 1,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            191,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000015,
+          "score": 300.0,
+          "steps": 213,
+          "terminal": true,
+          "truncated": false,
+          "launches": 17,
+          "switches": 3,
+          "option_steps": [
+            0,
+            1,
+            0,
+            0,
+            149,
+            63,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 375.0,
+      "steps_per_launch": 12.706806282722512,
+      "switches_per_100_steps": 1.0300782859497322
+    },
+    {
+      "game": "Asterix",
+      "method": "cost",
+      "seed": 2,
+      "actions": 9,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 7900,
+          "completed_episodes": 29,
+          "launches": 2816
+        },
+        {
+          "steps": 16384,
+          "points": 16050,
+          "completed_episodes": 60,
+          "launches": 3432
+        },
+        {
+          "steps": 24576,
+          "points": 25350,
+          "completed_episodes": 91,
+          "launches": 4694
+        },
+        {
+          "steps": 32768,
+          "points": 33600,
+          "completed_episodes": 124,
+          "launches": 5455
+        },
+        {
+          "steps": 40960,
+          "points": 42850,
+          "completed_episodes": 157,
+          "launches": 6859
+        },
+        {
+          "steps": 49152,
+          "points": 51250,
+          "completed_episodes": 189,
+          "launches": 7841
+        },
+        {
+          "steps": 57344,
+          "points": 59600,
+          "completed_episodes": 219,
+          "launches": 8846
+        },
+        {
+          "steps": 65536,
+          "points": 69150,
+          "completed_episodes": 247,
+          "launches": 10567
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000016,
+          "score": 400.0,
+          "steps": 263,
+          "terminal": true,
+          "truncated": false,
+          "launches": 18,
+          "switches": 2,
+          "option_steps": [
+            41,
+            222,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000017,
+          "score": 150.0,
+          "steps": 215,
+          "terminal": true,
+          "truncated": false,
+          "launches": 11,
+          "switches": 2,
+          "option_steps": [
+            7,
+            208,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000018,
+          "score": 300.0,
+          "steps": 247,
+          "terminal": true,
+          "truncated": false,
+          "launches": 8,
+          "switches": 0,
+          "option_steps": [
+            0,
+            247,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000019,
+          "score": 150.0,
+          "steps": 207,
+          "terminal": true,
+          "truncated": false,
+          "launches": 8,
+          "switches": 2,
+          "option_steps": [
+            12,
+            195,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000020,
+          "score": 200.0,
+          "steps": 209,
+          "terminal": true,
+          "truncated": false,
+          "launches": 10,
+          "switches": 4,
+          "option_steps": [
+            0,
+            207,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 1000021,
+          "score": 200.0,
+          "steps": 239,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            239,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000022,
+          "score": 100.0,
+          "steps": 208,
+          "terminal": true,
+          "truncated": false,
+          "launches": 11,
+          "switches": 3,
+          "option_steps": [
+            0,
+            206,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000023,
+          "score": 300.0,
+          "steps": 268,
+          "terminal": true,
+          "truncated": false,
+          "launches": 17,
+          "switches": 2,
+          "option_steps": [
+            18,
+            250,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 225.0,
+      "steps_per_launch": 21.333333333333332,
+      "switches_per_100_steps": 0.8081896551724138
+    },
+    {
+      "game": "MsPacman",
+      "method": "cost",
+      "seed": 0,
+      "actions": 9,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 3880,
+          "completed_episodes": 13,
+          "launches": 2720
+        },
+        {
+          "steps": 16384,
+          "points": 10010,
+          "completed_episodes": 24,
+          "launches": 2851
+        },
+        {
+          "steps": 24576,
+          "points": 15690,
+          "completed_episodes": 37,
+          "launches": 2967
+        },
+        {
+          "steps": 32768,
+          "points": 21970,
+          "completed_episodes": 49,
+          "launches": 3115
+        },
+        {
+          "steps": 40960,
+          "points": 26780,
+          "completed_episodes": 60,
+          "launches": 3274
+        },
+        {
+          "steps": 49152,
+          "points": 34890,
+          "completed_episodes": 76,
+          "launches": 3377
+        },
+        {
+          "steps": 57344,
+          "points": 43270,
+          "completed_episodes": 88,
+          "launches": 3690
+        },
+        {
+          "steps": 65536,
+          "points": 53790,
+          "completed_episodes": 100,
+          "launches": 3729
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000000,
+          "score": 450.0,
+          "steps": 751,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            751,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000001,
+          "score": 250.0,
+          "steps": 305,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            305,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000002,
+          "score": 630.0,
+          "steps": 589,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            589,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000003,
+          "score": 700.0,
+          "steps": 807,
+          "terminal": true,
+          "truncated": false,
+          "launches": 5,
+          "switches": 0,
+          "option_steps": [
+            807,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000004,
+          "score": 470.0,
+          "steps": 685,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            685,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000005,
+          "score": 1120.0,
+          "steps": 623,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            623,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000006,
+          "score": 650.0,
+          "steps": 795,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 2,
+          "option_steps": [
+            794,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000007,
+          "score": 320.0,
+          "steps": 541,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            541,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 573.75,
+      "steps_per_launch": 339.73333333333335,
+      "switches_per_100_steps": 0.03924646781789639
+    },
+    {
+      "game": "MsPacman",
+      "method": "cost",
+      "seed": 1,
+      "actions": 9,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 4380,
+          "completed_episodes": 10,
+          "launches": 2470
+        },
+        {
+          "steps": 16384,
+          "points": 9230,
+          "completed_episodes": 24,
+          "launches": 2677
+        },
+        {
+          "steps": 24576,
+          "points": 13830,
+          "completed_episodes": 36,
+          "launches": 2901
+        },
+        {
+          "steps": 32768,
+          "points": 18790,
+          "completed_episodes": 50,
+          "launches": 3037
+        },
+        {
+          "steps": 40960,
+          "points": 25230,
+          "completed_episodes": 62,
+          "launches": 3160
+        },
+        {
+          "steps": 49152,
+          "points": 33130,
+          "completed_episodes": 77,
+          "launches": 3190
+        },
+        {
+          "steps": 57344,
+          "points": 39640,
+          "completed_episodes": 88,
+          "launches": 3419
+        },
+        {
+          "steps": 65536,
+          "points": 45810,
+          "completed_episodes": 102,
+          "launches": 3928
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000008,
+          "score": 450.0,
+          "steps": 641,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            641,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000009,
+          "score": 510.0,
+          "steps": 557,
+          "terminal": true,
+          "truncated": false,
+          "launches": 14,
+          "switches": 4,
+          "option_steps": [
+            9,
+            1,
+            547,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000010,
+          "score": 260.0,
+          "steps": 729,
+          "terminal": true,
+          "truncated": false,
+          "launches": 5,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            729,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000011,
+          "score": 330.0,
+          "steps": 637,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 1,
+          "option_steps": [
+            1,
+            0,
+            636,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000012,
+          "score": 850.0,
+          "steps": 683,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            683,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000013,
+          "score": 460.0,
+          "steps": 637,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            637,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000014,
+          "score": 270.0,
+          "steps": 649,
+          "terminal": true,
+          "truncated": false,
+          "launches": 10,
+          "switches": 2,
+          "option_steps": [
+            11,
+            0,
+            638,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000015,
+          "score": 390.0,
+          "steps": 613,
+          "terminal": true,
+          "truncated": false,
+          "launches": 5,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            613,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 440.0,
+      "steps_per_launch": 119.67441860465117,
+      "switches_per_100_steps": 0.1360279828993393
+    },
+    {
+      "game": "MsPacman",
+      "method": "cost",
+      "seed": 2,
+      "actions": 9,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 4240,
+          "completed_episodes": 14,
+          "launches": 2425
+        },
+        {
+          "steps": 16384,
+          "points": 11790,
+          "completed_episodes": 24,
+          "launches": 2679
+        },
+        {
+          "steps": 24576,
+          "points": 17680,
+          "completed_episodes": 35,
+          "launches": 2809
+        },
+        {
+          "steps": 32768,
+          "points": 22600,
+          "completed_episodes": 48,
+          "launches": 2925
+        },
+        {
+          "steps": 40960,
+          "points": 28360,
+          "completed_episodes": 61,
+          "launches": 3090
+        },
+        {
+          "steps": 49152,
+          "points": 34280,
+          "completed_episodes": 73,
+          "launches": 3559
+        },
+        {
+          "steps": 57344,
+          "points": 40140,
+          "completed_episodes": 86,
+          "launches": 4242
+        },
+        {
+          "steps": 65536,
+          "points": 46710,
+          "completed_episodes": 98,
+          "launches": 4941
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000016,
+          "score": 410.0,
+          "steps": 499,
+          "terminal": true,
+          "truncated": false,
+          "launches": 7,
+          "switches": 1,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            495,
+            0,
+            4
+          ]
+        },
+        {
+          "seed": 1000017,
+          "score": 450.0,
+          "steps": 533,
+          "terminal": true,
+          "truncated": false,
+          "launches": 166,
+          "switches": 18,
+          "option_steps": [
+            0,
+            4,
+            1,
+            0,
+            0,
+            325,
+            1,
+            202
+          ]
+        },
+        {
+          "seed": 1000018,
+          "score": 950.0,
+          "steps": 1027,
+          "terminal": true,
+          "truncated": false,
+          "launches": 387,
+          "switches": 42,
+          "option_steps": [
+            5,
+            2,
+            1,
+            1,
+            2,
+            545,
+            2,
+            469
+          ]
+        },
+        {
+          "seed": 1000019,
+          "score": 330.0,
+          "steps": 465,
+          "terminal": true,
+          "truncated": false,
+          "launches": 65,
+          "switches": 11,
+          "option_steps": [
+            1,
+            0,
+            0,
+            2,
+            0,
+            390,
+            0,
+            72
+          ]
+        },
+        {
+          "seed": 1000020,
+          "score": 580.0,
+          "steps": 725,
+          "terminal": true,
+          "truncated": false,
+          "launches": 140,
+          "switches": 23,
+          "option_steps": [
+            2,
+            0,
+            0,
+            11,
+            1,
+            556,
+            2,
+            153
+          ]
+        },
+        {
+          "seed": 1000021,
+          "score": 1360.0,
+          "steps": 843,
+          "terminal": true,
+          "truncated": false,
+          "launches": 188,
+          "switches": 33,
+          "option_steps": [
+            1,
+            6,
+            0,
+            0,
+            2,
+            622,
+            0,
+            212
+          ]
+        },
+        {
+          "seed": 1000022,
+          "score": 1280.0,
+          "steps": 867,
+          "terminal": true,
+          "truncated": false,
+          "launches": 207,
+          "switches": 37,
+          "option_steps": [
+            3,
+            0,
+            0,
+            2,
+            3,
+            598,
+            0,
+            261
+          ]
+        },
+        {
+          "seed": 1000023,
+          "score": 520.0,
+          "steps": 417,
+          "terminal": true,
+          "truncated": false,
+          "launches": 79,
+          "switches": 9,
+          "option_steps": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            322,
+            1,
+            93
+          ]
+        }
+      ],
+      "mean_score": 735.0,
+      "steps_per_launch": 4.338983050847458,
+      "switches_per_100_steps": 3.236607142857143
+    },
+    {
+      "game": "Seaquest",
+      "method": "cost",
+      "seed": 0,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 1400,
+          "completed_episodes": 10,
+          "launches": 3893
+        },
+        {
+          "steps": 16384,
+          "points": 2960,
+          "completed_episodes": 23,
+          "launches": 5370
+        },
+        {
+          "steps": 24576,
+          "points": 4760,
+          "completed_episodes": 35,
+          "launches": 5916
+        },
+        {
+          "steps": 32768,
+          "points": 7240,
+          "completed_episodes": 43,
+          "launches": 6019
+        },
+        {
+          "steps": 40960,
+          "points": 9400,
+          "completed_episodes": 56,
+          "launches": 6253
+        },
+        {
+          "steps": 49152,
+          "points": 11760,
+          "completed_episodes": 64,
+          "launches": 6305
+        },
+        {
+          "steps": 57344,
+          "points": 14400,
+          "completed_episodes": 72,
+          "launches": 6379
+        },
+        {
+          "steps": 65536,
+          "points": 16840,
+          "completed_episodes": 82,
+          "launches": 6430
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000000,
+          "score": 140.0,
+          "steps": 516,
+          "terminal": true,
+          "truncated": false,
+          "launches": 36,
+          "switches": 6,
+          "option_steps": [
+            19,
+            23,
+            474,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000001,
+          "score": 220.0,
+          "steps": 872,
+          "terminal": true,
+          "truncated": false,
+          "launches": 46,
+          "switches": 10,
+          "option_steps": [
+            10,
+            36,
+            824,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000002,
+          "score": 180.0,
+          "steps": 635,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            635,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000003,
+          "score": 400.0,
+          "steps": 1396,
+          "terminal": true,
+          "truncated": false,
+          "launches": 26,
+          "switches": 4,
+          "option_steps": [
+            0,
+            11,
+            1383,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "seed": 1000004,
+          "score": 420.0,
+          "steps": 1379,
+          "terminal": true,
+          "truncated": false,
+          "launches": 25,
+          "switches": 7,
+          "option_steps": [
+            16,
+            8,
+            1353,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000005,
+          "score": 300.0,
+          "steps": 957,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            957,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000006,
+          "score": 180.0,
+          "steps": 663,
+          "terminal": true,
+          "truncated": false,
+          "launches": 10,
+          "switches": 3,
+          "option_steps": [
+            5,
+            1,
+            657,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000007,
+          "score": 220.0,
+          "steps": 817,
+          "terminal": true,
+          "truncated": false,
+          "launches": 24,
+          "switches": 5,
+          "option_steps": [
+            22,
+            10,
+            785,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 257.5,
+      "steps_per_launch": 41.58045977011494,
+      "switches_per_100_steps": 0.4837595024187975
+    },
+    {
+      "game": "Seaquest",
+      "method": "cost",
+      "seed": 1,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 1160,
+          "completed_episodes": 11,
+          "launches": 3630
+        },
+        {
+          "steps": 16384,
+          "points": 3180,
+          "completed_episodes": 23,
+          "launches": 4762
+        },
+        {
+          "steps": 24576,
+          "points": 5440,
+          "completed_episodes": 32,
+          "launches": 4940
+        },
+        {
+          "steps": 32768,
+          "points": 7740,
+          "completed_episodes": 43,
+          "launches": 5241
+        },
+        {
+          "steps": 40960,
+          "points": 9900,
+          "completed_episodes": 56,
+          "launches": 5368
+        },
+        {
+          "steps": 49152,
+          "points": 12520,
+          "completed_episodes": 65,
+          "launches": 5468
+        },
+        {
+          "steps": 57344,
+          "points": 14600,
+          "completed_episodes": 78,
+          "launches": 5575
+        },
+        {
+          "steps": 65536,
+          "points": 16880,
+          "completed_episodes": 88,
+          "launches": 5643
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000008,
+          "score": 60.0,
+          "steps": 450,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            450,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000009,
+          "score": 120.0,
+          "steps": 566,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            566,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000010,
+          "score": 140.0,
+          "steps": 551,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            551,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000011,
+          "score": 440.0,
+          "steps": 1295,
+          "terminal": true,
+          "truncated": false,
+          "launches": 7,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            1295,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000012,
+          "score": 260.0,
+          "steps": 884,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            884,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000013,
+          "score": 300.0,
+          "steps": 951,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            951,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000014,
+          "score": 80.0,
+          "steps": 474,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            474,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000015,
+          "score": 520.0,
+          "steps": 1350,
+          "terminal": true,
+          "truncated": false,
+          "launches": 5,
+          "switches": 2,
+          "option_steps": [
+            0,
+            1,
+            0,
+            0,
+            1349,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 240.0,
+      "steps_per_launch": 224.86206896551724,
+      "switches_per_100_steps": 0.030670142616163167
+    },
+    {
+      "game": "Seaquest",
+      "method": "cost",
+      "seed": 2,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 1020,
+          "completed_episodes": 10,
+          "launches": 3817
+        },
+        {
+          "steps": 16384,
+          "points": 2880,
+          "completed_episodes": 25,
+          "launches": 5044
+        },
+        {
+          "steps": 24576,
+          "points": 5220,
+          "completed_episodes": 34,
+          "launches": 5294
+        },
+        {
+          "steps": 32768,
+          "points": 7620,
+          "completed_episodes": 46,
+          "launches": 5623
+        },
+        {
+          "steps": 40960,
+          "points": 10040,
+          "completed_episodes": 56,
+          "launches": 5683
+        },
+        {
+          "steps": 49152,
+          "points": 12580,
+          "completed_episodes": 66,
+          "launches": 5765
+        },
+        {
+          "steps": 57344,
+          "points": 15080,
+          "completed_episodes": 73,
+          "launches": 5795
+        },
+        {
+          "steps": 65536,
+          "points": 17460,
+          "completed_episodes": 85,
+          "launches": 5835
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000016,
+          "score": 260.0,
+          "steps": 823,
+          "terminal": true,
+          "truncated": false,
+          "launches": 9,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            823,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000017,
+          "score": 60.0,
+          "steps": 403,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            403,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000018,
+          "score": 220.0,
+          "steps": 769,
+          "terminal": true,
+          "truncated": false,
+          "launches": 21,
+          "switches": 6,
+          "option_steps": [
+            1,
+            13,
+            0,
+            1,
+            0,
+            754,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000019,
+          "score": 100.0,
+          "steps": 468,
+          "terminal": true,
+          "truncated": false,
+          "launches": 5,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            468,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000020,
+          "score": 300.0,
+          "steps": 994,
+          "terminal": true,
+          "truncated": false,
+          "launches": 9,
+          "switches": 2,
+          "option_steps": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            993,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000021,
+          "score": 160.0,
+          "steps": 551,
+          "terminal": true,
+          "truncated": false,
+          "launches": 9,
+          "switches": 2,
+          "option_steps": [
+            0,
+            8,
+            0,
+            0,
+            0,
+            543,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000022,
+          "score": 320.0,
+          "steps": 1002,
+          "terminal": true,
+          "truncated": false,
+          "launches": 20,
+          "switches": 4,
+          "option_steps": [
+            0,
+            15,
+            0,
+            0,
+            1,
+            986,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000023,
+          "score": 400.0,
+          "steps": 1193,
+          "terminal": true,
+          "truncated": false,
+          "launches": 6,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1193,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 227.5,
+      "steps_per_launch": 75.64634146341463,
+      "switches_per_100_steps": 0.22569724326938578
+    },
+    {
+      "game": "Zaxxon",
+      "method": "cost",
+      "seed": 0,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 0,
+          "completed_episodes": 8,
+          "launches": 3903
+        },
+        {
+          "steps": 16384,
+          "points": 0,
+          "completed_episodes": 16,
+          "launches": 6137
+        },
+        {
+          "steps": 24576,
+          "points": 0,
+          "completed_episodes": 24,
+          "launches": 6251
+        },
+        {
+          "steps": 32768,
+          "points": 0,
+          "completed_episodes": 32,
+          "launches": 6281
+        },
+        {
+          "steps": 40960,
+          "points": 800,
+          "completed_episodes": 40,
+          "launches": 6299
+        },
+        {
+          "steps": 49152,
+          "points": 1500,
+          "completed_episodes": 48,
+          "launches": 6326
+        },
+        {
+          "steps": 57344,
+          "points": 1900,
+          "completed_episodes": 60,
+          "launches": 6375
+        },
+        {
+          "steps": 65536,
+          "points": 2300,
+          "completed_episodes": 70,
+          "launches": 6403
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000000,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000001,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000002,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000003,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000004,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000005,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000006,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 2,
+          "option_steps": [
+            0,
+            2,
+            0,
+            883,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000007,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 0.0,
+      "steps_per_launch": 472.0,
+      "switches_per_100_steps": 0.02824858757062147
+    },
+    {
+      "game": "Zaxxon",
+      "method": "cost",
+      "seed": 1,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 1400,
+          "completed_episodes": 7,
+          "launches": 3819
+        },
+        {
+          "steps": 16384,
+          "points": 1800,
+          "completed_episodes": 15,
+          "launches": 6296
+        },
+        {
+          "steps": 24576,
+          "points": 1800,
+          "completed_episodes": 24,
+          "launches": 6511
+        },
+        {
+          "steps": 32768,
+          "points": 2000,
+          "completed_episodes": 32,
+          "launches": 6549
+        },
+        {
+          "steps": 40960,
+          "points": 2000,
+          "completed_episodes": 40,
+          "launches": 6594
+        },
+        {
+          "steps": 49152,
+          "points": 2200,
+          "completed_episodes": 48,
+          "launches": 6624
+        },
+        {
+          "steps": 57344,
+          "points": 2800,
+          "completed_episodes": 62,
+          "launches": 6680
+        },
+        {
+          "steps": 65536,
+          "points": 4600,
+          "completed_episodes": 70,
+          "launches": 6760
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000008,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 5,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000009,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 10,
+          "switches": 2,
+          "option_steps": [
+            0,
+            2,
+            883,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000010,
+          "score": 400.0,
+          "steps": 1269,
+          "terminal": true,
+          "truncated": false,
+          "launches": 10,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            1269,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000011,
+          "score": 200.0,
+          "steps": 886,
+          "terminal": true,
+          "truncated": false,
+          "launches": 8,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            886,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000012,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 7,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000013,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 6,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            885,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000014,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 6,
+          "switches": 2,
+          "option_steps": [
+            0,
+            0,
+            881,
+            0,
+            0,
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000015,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 9,
+          "switches": 2,
+          "option_steps": [
+            0,
+            1,
+            884,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 75.0,
+      "steps_per_launch": 122.37704918032787,
+      "switches_per_100_steps": 0.08037508372404555
+    },
+    {
+      "game": "Zaxxon",
+      "method": "cost",
+      "seed": 2,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 0,
+          "completed_episodes": 8,
+          "launches": 3713
+        },
+        {
+          "steps": 16384,
+          "points": 0,
+          "completed_episodes": 16,
+          "launches": 6363
+        },
+        {
+          "steps": 24576,
+          "points": 0,
+          "completed_episodes": 24,
+          "launches": 6793
+        },
+        {
+          "steps": 32768,
+          "points": 0,
+          "completed_episodes": 32,
+          "launches": 6836
+        },
+        {
+          "steps": 40960,
+          "points": 0,
+          "completed_episodes": 40,
+          "launches": 6861
+        },
+        {
+          "steps": 49152,
+          "points": 0,
+          "completed_episodes": 48,
+          "launches": 6890
+        },
+        {
+          "steps": 57344,
+          "points": 0,
+          "completed_episodes": 64,
+          "launches": 6910
+        },
+        {
+          "steps": 65536,
+          "points": 600,
+          "completed_episodes": 72,
+          "launches": 6927
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000016,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            885,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000017,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            885,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000018,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            885,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000019,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            885,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000020,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            885,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000021,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 2,
+          "option_steps": [
+            883,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000022,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 1,
+          "option_steps": [
+            884,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000023,
+          "score": 0.0,
+          "steps": 885,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            885,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 0.0,
+      "steps_per_launch": 416.47058823529414,
+      "switches_per_100_steps": 0.0423728813559322
+    },
+    {
+      "game": "Amidar",
+      "method": "cost",
+      "seed": 0,
+      "actions": 10,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 51,
+          "completed_episodes": 8,
+          "launches": 3948
+        },
+        {
+          "steps": 16384,
+          "points": 129,
+          "completed_episodes": 23,
+          "launches": 7815
+        },
+        {
+          "steps": 24576,
+          "points": 190,
+          "completed_episodes": 38,
+          "launches": 10929
+        },
+        {
+          "steps": 32768,
+          "points": 705,
+          "completed_episodes": 51,
+          "launches": 11248
+        },
+        {
+          "steps": 40960,
+          "points": 1144,
+          "completed_episodes": 64,
+          "launches": 11325
+        },
+        {
+          "steps": 49152,
+          "points": 1632,
+          "completed_episodes": 77,
+          "launches": 11389
+        },
+        {
+          "steps": 57344,
+          "points": 2278,
+          "completed_episodes": 91,
+          "launches": 11527
+        },
+        {
+          "steps": 65536,
+          "points": 2863,
+          "completed_episodes": 105,
+          "launches": 11642
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000000,
+          "score": 33.0,
+          "steps": 570,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            570,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000001,
+          "score": 46.0,
+          "steps": 573,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            573,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000002,
+          "score": 27.0,
+          "steps": 479,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            479,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000003,
+          "score": 46.0,
+          "steps": 578,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            578,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000004,
+          "score": 53.0,
+          "steps": 576,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            576,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000005,
+          "score": 49.0,
+          "steps": 570,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            570,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000006,
+          "score": 40.0,
+          "steps": 618,
+          "terminal": true,
+          "truncated": false,
+          "launches": 12,
+          "switches": 2,
+          "option_steps": [
+            18,
+            600,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000007,
+          "score": 44.0,
+          "steps": 585,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            585,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 42.25,
+      "steps_per_launch": 156.86206896551724,
+      "switches_per_100_steps": 0.04396570674873598
+    },
+    {
+      "game": "Amidar",
+      "method": "cost",
+      "seed": 1,
+      "actions": 10,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 41,
+          "completed_episodes": 8,
+          "launches": 4072
+        },
+        {
+          "steps": 16384,
+          "points": 90,
+          "completed_episodes": 24,
+          "launches": 7800
+        },
+        {
+          "steps": 24576,
+          "points": 173,
+          "completed_episodes": 39,
+          "launches": 10544
+        },
+        {
+          "steps": 32768,
+          "points": 633,
+          "completed_episodes": 50,
+          "launches": 10728
+        },
+        {
+          "steps": 40960,
+          "points": 1244,
+          "completed_episodes": 64,
+          "launches": 10822
+        },
+        {
+          "steps": 49152,
+          "points": 1716,
+          "completed_episodes": 79,
+          "launches": 11133
+        },
+        {
+          "steps": 57344,
+          "points": 2110,
+          "completed_episodes": 93,
+          "launches": 11357
+        },
+        {
+          "steps": 65536,
+          "points": 2525,
+          "completed_episodes": 109,
+          "launches": 11583
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000008,
+          "score": 19.0,
+          "steps": 550,
+          "terminal": true,
+          "truncated": false,
+          "launches": 7,
+          "switches": 3,
+          "option_steps": [
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            547
+          ]
+        },
+        {
+          "seed": 1000009,
+          "score": 22.0,
+          "steps": 548,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            548
+          ]
+        },
+        {
+          "seed": 1000010,
+          "score": 46.0,
+          "steps": 821,
+          "terminal": true,
+          "truncated": false,
+          "launches": 85,
+          "switches": 15,
+          "option_steps": [
+            1,
+            60,
+            71,
+            1,
+            0,
+            1,
+            0,
+            687
+          ]
+        },
+        {
+          "seed": 1000011,
+          "score": 66.0,
+          "steps": 474,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            474
+          ]
+        },
+        {
+          "seed": 1000012,
+          "score": 34.0,
+          "steps": 691,
+          "terminal": true,
+          "truncated": false,
+          "launches": 78,
+          "switches": 10,
+          "option_steps": [
+            21,
+            84,
+            39,
+            0,
+            0,
+            0,
+            1,
+            546
+          ]
+        },
+        {
+          "seed": 1000013,
+          "score": 16.0,
+          "steps": 491,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            491
+          ]
+        },
+        {
+          "seed": 1000014,
+          "score": 47.0,
+          "steps": 734,
+          "terminal": true,
+          "truncated": false,
+          "launches": 39,
+          "switches": 3,
+          "option_steps": [
+            0,
+            63,
+            5,
+            0,
+            0,
+            0,
+            0,
+            666
+          ]
+        },
+        {
+          "seed": 1000015,
+          "score": 8.0,
+          "steps": 581,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            581
+          ]
+        }
+      ],
+      "mean_score": 32.25,
+      "steps_per_launch": 22.227272727272727,
+      "switches_per_100_steps": 0.6339468302658486
+    },
+    {
+      "game": "Amidar",
+      "method": "cost",
+      "seed": 2,
+      "actions": 10,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 28,
+          "completed_episodes": 8,
+          "launches": 3931
+        },
+        {
+          "steps": 16384,
+          "points": 66,
+          "completed_episodes": 24,
+          "launches": 7408
+        },
+        {
+          "steps": 24576,
+          "points": 239,
+          "completed_episodes": 40,
+          "launches": 9854
+        },
+        {
+          "steps": 32768,
+          "points": 633,
+          "completed_episodes": 51,
+          "launches": 9979
+        },
+        {
+          "steps": 40960,
+          "points": 1327,
+          "completed_episodes": 63,
+          "launches": 10033
+        },
+        {
+          "steps": 49152,
+          "points": 1900,
+          "completed_episodes": 77,
+          "launches": 10062
+        },
+        {
+          "steps": 57344,
+          "points": 2476,
+          "completed_episodes": 91,
+          "launches": 10112
+        },
+        {
+          "steps": 65536,
+          "points": 2728,
+          "completed_episodes": 105,
+          "launches": 10646
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000016,
+          "score": 8.0,
+          "steps": 565,
+          "terminal": true,
+          "truncated": false,
+          "launches": 42,
+          "switches": 6,
+          "option_steps": [
+            538,
+            0,
+            0,
+            0,
+            0,
+            25,
+            0,
+            2
+          ]
+        },
+        {
+          "seed": 1000017,
+          "score": 8.0,
+          "steps": 570,
+          "terminal": true,
+          "truncated": false,
+          "launches": 56,
+          "switches": 11,
+          "option_steps": [
+            513,
+            1,
+            6,
+            0,
+            0,
+            49,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 1000018,
+          "score": 8.0,
+          "steps": 575,
+          "terminal": true,
+          "truncated": false,
+          "launches": 68,
+          "switches": 9,
+          "option_steps": [
+            514,
+            1,
+            0,
+            1,
+            2,
+            57,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000019,
+          "score": 2.0,
+          "steps": 608,
+          "terminal": true,
+          "truncated": false,
+          "launches": 42,
+          "switches": 12,
+          "option_steps": [
+            587,
+            1,
+            0,
+            1,
+            0,
+            17,
+            2,
+            0
+          ]
+        },
+        {
+          "seed": 1000020,
+          "score": 2.0,
+          "steps": 588,
+          "terminal": true,
+          "truncated": false,
+          "launches": 24,
+          "switches": 2,
+          "option_steps": [
+            583,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000021,
+          "score": 7.0,
+          "steps": 571,
+          "terminal": true,
+          "truncated": false,
+          "launches": 50,
+          "switches": 6,
+          "option_steps": [
+            528,
+            0,
+            0,
+            0,
+            0,
+            43,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000022,
+          "score": 8.0,
+          "steps": 593,
+          "terminal": true,
+          "truncated": false,
+          "launches": 39,
+          "switches": 9,
+          "option_steps": [
+            558,
+            0,
+            0,
+            0,
+            0,
+            35,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000023,
+          "score": 7.0,
+          "steps": 585,
+          "terminal": true,
+          "truncated": false,
+          "launches": 23,
+          "switches": 4,
+          "option_steps": [
+            577,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 6.25,
+      "steps_per_launch": 13.531976744186046,
+      "switches_per_100_steps": 1.267454350161117
+    },
+    {
+      "game": "Breakout",
+      "method": "cost",
+      "seed": 0,
+      "actions": 4,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 50,
+          "completed_episodes": 41,
+          "launches": 3788
+        },
+        {
+          "steps": 16384,
+          "points": 117,
+          "completed_episodes": 82,
+          "launches": 5065
+        },
+        {
+          "steps": 24576,
+          "points": 181,
+          "completed_episodes": 123,
+          "launches": 5518
+        },
+        {
+          "steps": 32768,
+          "points": 241,
+          "completed_episodes": 163,
+          "launches": 5776
+        },
+        {
+          "steps": 40960,
+          "points": 327,
+          "completed_episodes": 194,
+          "launches": 5853
+        },
+        {
+          "steps": 49152,
+          "points": 447,
+          "completed_episodes": 227,
+          "launches": 5912
+        },
+        {
+          "steps": 57344,
+          "points": 550,
+          "completed_episodes": 262,
+          "launches": 5980
+        },
+        {
+          "steps": 65536,
+          "points": 673,
+          "completed_episodes": 298,
+          "launches": 6032
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000000,
+          "score": 3.0,
+          "steps": 225,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            225,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000001,
+          "score": 3.0,
+          "steps": 223,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            223,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000002,
+          "score": 3.0,
+          "steps": 216,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            216,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000003,
+          "score": 3.0,
+          "steps": 227,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            227,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000004,
+          "score": 1.0,
+          "steps": 153,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            153,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000005,
+          "score": 7.0,
+          "steps": 258,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            258,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000006,
+          "score": 3.0,
+          "steps": 243,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            243,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000007,
+          "score": 11.0,
+          "steps": 278,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            278,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 4.25,
+      "steps_per_launch": 227.875,
+      "switches_per_100_steps": 0.0
+    },
+    {
+      "game": "Breakout",
+      "method": "cost",
+      "seed": 1,
+      "actions": 4,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 49,
+          "completed_episodes": 42,
+          "launches": 3509
+        },
+        {
+          "steps": 16384,
+          "points": 116,
+          "completed_episodes": 85,
+          "launches": 7605
+        },
+        {
+          "steps": 24576,
+          "points": 154,
+          "completed_episodes": 133,
+          "launches": 10284
+        },
+        {
+          "steps": 32768,
+          "points": 244,
+          "completed_episodes": 173,
+          "launches": 10963
+        },
+        {
+          "steps": 40960,
+          "points": 357,
+          "completed_episodes": 210,
+          "launches": 11056
+        },
+        {
+          "steps": 49152,
+          "points": 491,
+          "completed_episodes": 246,
+          "launches": 11130
+        },
+        {
+          "steps": 57344,
+          "points": 617,
+          "completed_episodes": 280,
+          "launches": 11186
+        },
+        {
+          "steps": 65536,
+          "points": 754,
+          "completed_episodes": 314,
+          "launches": 11299
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000008,
+          "score": 7.0,
+          "steps": 255,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            255,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000009,
+          "score": 4.0,
+          "steps": 264,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            264,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000010,
+          "score": 3.0,
+          "steps": 233,
+          "terminal": true,
+          "truncated": false,
+          "launches": 11,
+          "switches": 2,
+          "option_steps": [
+            0,
+            9,
+            0,
+            0,
+            0,
+            224,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000011,
+          "score": 2.0,
+          "steps": 206,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            206,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000012,
+          "score": 5.0,
+          "steps": 312,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            312,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000013,
+          "score": 3.0,
+          "steps": 228,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            228,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000014,
+          "score": 3.0,
+          "steps": 220,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            220,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000015,
+          "score": 4.0,
+          "steps": 286,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            286,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 3.875,
+      "steps_per_launch": 105.47368421052632,
+      "switches_per_100_steps": 0.0998003992015968
+    },
+    {
+      "game": "Breakout",
+      "method": "cost",
+      "seed": 2,
+      "actions": 4,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 65,
+          "completed_episodes": 38,
+          "launches": 3659
+        },
+        {
+          "steps": 16384,
+          "points": 131,
+          "completed_episodes": 79,
+          "launches": 5393
+        },
+        {
+          "steps": 24576,
+          "points": 209,
+          "completed_episodes": 115,
+          "launches": 6093
+        },
+        {
+          "steps": 32768,
+          "points": 288,
+          "completed_episodes": 154,
+          "launches": 6606
+        },
+        {
+          "steps": 40960,
+          "points": 370,
+          "completed_episodes": 191,
+          "launches": 6733
+        },
+        {
+          "steps": 49152,
+          "points": 456,
+          "completed_episodes": 228,
+          "launches": 6889
+        },
+        {
+          "steps": 57344,
+          "points": 540,
+          "completed_episodes": 263,
+          "launches": 7066
+        },
+        {
+          "steps": 65536,
+          "points": 622,
+          "completed_episodes": 301,
+          "launches": 7220
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000016,
+          "score": 1.0,
+          "steps": 159,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            159,
+            0
+          ]
+        },
+        {
+          "seed": 1000017,
+          "score": 2.0,
+          "steps": 203,
+          "terminal": true,
+          "truncated": false,
+          "launches": 35,
+          "switches": 4,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            45,
+            158,
+            0
+          ]
+        },
+        {
+          "seed": 1000018,
+          "score": 3.0,
+          "steps": 254,
+          "terminal": true,
+          "truncated": false,
+          "launches": 43,
+          "switches": 1,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            56,
+            198,
+            0
+          ]
+        },
+        {
+          "seed": 1000019,
+          "score": 3.0,
+          "steps": 252,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            252,
+            0
+          ]
+        },
+        {
+          "seed": 1000020,
+          "score": 2.0,
+          "steps": 216,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            216,
+            0
+          ]
+        },
+        {
+          "seed": 1000021,
+          "score": 2.0,
+          "steps": 215,
+          "terminal": true,
+          "truncated": false,
+          "launches": 14,
+          "switches": 2,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            199,
+            0
+          ]
+        },
+        {
+          "seed": 1000022,
+          "score": 4.0,
+          "steps": 307,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 1,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            306,
+            0
+          ]
+        },
+        {
+          "seed": 1000023,
+          "score": 3.0,
+          "steps": 256,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            256,
+            0
+          ]
+        }
+      ],
+      "mean_score": 2.5,
+      "steps_per_launch": 17.733333333333334,
+      "switches_per_100_steps": 0.4296455424274973
+    },
+    {
+      "game": "Hero",
+      "method": "cost",
+      "seed": 0,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 2825,
+          "completed_episodes": 11,
+          "launches": 4025
+        },
+        {
+          "steps": 16384,
+          "points": 10030,
+          "completed_episodes": 22,
+          "launches": 7494
+        },
+        {
+          "steps": 24576,
+          "points": 20350,
+          "completed_episodes": 39,
+          "launches": 9845
+        },
+        {
+          "steps": 32768,
+          "points": 24300,
+          "completed_episodes": 51,
+          "launches": 10337
+        },
+        {
+          "steps": 40960,
+          "points": 26180,
+          "completed_episodes": 61,
+          "launches": 10501
+        },
+        {
+          "steps": 49152,
+          "points": 37100,
+          "completed_episodes": 73,
+          "launches": 10790
+        },
+        {
+          "steps": 57344,
+          "points": 47870,
+          "completed_episodes": 82,
+          "launches": 10842
+        },
+        {
+          "steps": 65536,
+          "points": 55125,
+          "completed_episodes": 101,
+          "launches": 11061
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000000,
+          "score": 0.0,
+          "steps": 294,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            294,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000001,
+          "score": 0.0,
+          "steps": 312,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            312,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000002,
+          "score": 2500.0,
+          "steps": 608,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            608,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000003,
+          "score": 0.0,
+          "steps": 357,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            357,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000004,
+          "score": 2265.0,
+          "steps": 723,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            723,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000005,
+          "score": 0.0,
+          "steps": 339,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000006,
+          "score": 0.0,
+          "steps": 332,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            332,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000007,
+          "score": 0.0,
+          "steps": 319,
+          "terminal": true,
+          "truncated": false,
+          "launches": 1,
+          "switches": 0,
+          "option_steps": [
+            0,
+            319,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 595.625,
+      "steps_per_launch": 364.8888888888889,
+      "switches_per_100_steps": 0.0
+    },
+    {
+      "game": "Hero",
+      "method": "cost",
+      "seed": 1,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 10965,
+          "completed_episodes": 13,
+          "launches": 4091
+        },
+        {
+          "steps": 16384,
+          "points": 19785,
+          "completed_episodes": 28,
+          "launches": 7798
+        },
+        {
+          "steps": 24576,
+          "points": 30560,
+          "completed_episodes": 41,
+          "launches": 10803
+        },
+        {
+          "steps": 32768,
+          "points": 41540,
+          "completed_episodes": 56,
+          "launches": 13186
+        },
+        {
+          "steps": 40960,
+          "points": 53570,
+          "completed_episodes": 71,
+          "launches": 14959
+        },
+        {
+          "steps": 49152,
+          "points": 67985,
+          "completed_episodes": 90,
+          "launches": 15596
+        },
+        {
+          "steps": 57344,
+          "points": 90090,
+          "completed_episodes": 107,
+          "launches": 15928
+        },
+        {
+          "steps": 65536,
+          "points": 106625,
+          "completed_episodes": 123,
+          "launches": 16231
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000008,
+          "score": 0.0,
+          "steps": 286,
+          "terminal": true,
+          "truncated": false,
+          "launches": 9,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            286,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000009,
+          "score": 0.0,
+          "steps": 1481,
+          "terminal": true,
+          "truncated": false,
+          "launches": 36,
+          "switches": 2,
+          "option_steps": [
+            0,
+            1,
+            0,
+            0,
+            1480,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000010,
+          "score": 0.0,
+          "steps": 267,
+          "terminal": true,
+          "truncated": false,
+          "launches": 6,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            267,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000011,
+          "score": 75.0,
+          "steps": 306,
+          "terminal": true,
+          "truncated": false,
+          "launches": 10,
+          "switches": 2,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            303,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "seed": 1000012,
+          "score": 75.0,
+          "steps": 293,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            293,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000013,
+          "score": 75.0,
+          "steps": 303,
+          "terminal": true,
+          "truncated": false,
+          "launches": 5,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            303,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000014,
+          "score": 75.0,
+          "steps": 302,
+          "terminal": true,
+          "truncated": false,
+          "launches": 11,
+          "switches": 2,
+          "option_steps": [
+            0,
+            1,
+            0,
+            0,
+            301,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000015,
+          "score": 0.0,
+          "steps": 293,
+          "terminal": true,
+          "truncated": false,
+          "launches": 6,
+          "switches": 0,
+          "option_steps": [
+            0,
+            0,
+            0,
+            0,
+            293,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 37.5,
+      "steps_per_launch": 40.58620689655172,
+      "switches_per_100_steps": 0.16992353440951571
+    },
+    {
+      "game": "Hero",
+      "method": "cost",
+      "seed": 2,
+      "actions": 18,
+      "training": [
+        {
+          "steps": 8192,
+          "points": 3360,
+          "completed_episodes": 16,
+          "launches": 3889
+        },
+        {
+          "steps": 16384,
+          "points": 13800,
+          "completed_episodes": 30,
+          "launches": 7416
+        },
+        {
+          "steps": 24576,
+          "points": 17070,
+          "completed_episodes": 41,
+          "launches": 11256
+        },
+        {
+          "steps": 32768,
+          "points": 22600,
+          "completed_episodes": 55,
+          "launches": 13749
+        },
+        {
+          "steps": 40960,
+          "points": 30380,
+          "completed_episodes": 72,
+          "launches": 15164
+        },
+        {
+          "steps": 49152,
+          "points": 35265,
+          "completed_episodes": 89,
+          "launches": 15424
+        },
+        {
+          "steps": 57344,
+          "points": 40535,
+          "completed_episodes": 103,
+          "launches": 15605
+        },
+        {
+          "steps": 65536,
+          "points": 49700,
+          "completed_episodes": 118,
+          "launches": 15691
+        }
+      ],
+      "evaluation": [
+        {
+          "seed": 1000016,
+          "score": 0.0,
+          "steps": 1449,
+          "terminal": true,
+          "truncated": false,
+          "launches": 8,
+          "switches": 0,
+          "option_steps": [
+            0,
+            1449,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000017,
+          "score": 0.0,
+          "steps": 1449,
+          "terminal": true,
+          "truncated": false,
+          "launches": 6,
+          "switches": 0,
+          "option_steps": [
+            0,
+            1449,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000018,
+          "score": 0.0,
+          "steps": 393,
+          "terminal": true,
+          "truncated": false,
+          "launches": 7,
+          "switches": 2,
+          "option_steps": [
+            0,
+            392,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000019,
+          "score": 2515.0,
+          "steps": 541,
+          "terminal": true,
+          "truncated": false,
+          "launches": 3,
+          "switches": 0,
+          "option_steps": [
+            0,
+            541,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000020,
+          "score": 0.0,
+          "steps": 303,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            303,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000021,
+          "score": 0.0,
+          "steps": 340,
+          "terminal": true,
+          "truncated": false,
+          "launches": 2,
+          "switches": 0,
+          "option_steps": [
+            0,
+            340,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000022,
+          "score": 0.0,
+          "steps": 1465,
+          "terminal": true,
+          "truncated": false,
+          "launches": 8,
+          "switches": 3,
+          "option_steps": [
+            0,
+            1463,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 1000023,
+          "score": 0.0,
+          "steps": 1465,
+          "terminal": true,
+          "truncated": false,
+          "launches": 4,
+          "switches": 0,
+          "option_steps": [
+            0,
+            1465,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_score": 314.375,
+      "steps_per_launch": 185.125,
+      "switches_per_100_steps": 0.0675219446320054
+    }
+  ]
+}

@@ -39,6 +39,7 @@ This [evaluator](options_lab/measure.py) sums probabilities over every possible 
 | [All 255 learned sets](docs/subsets.md) | Choose a subset using starts outside the area being tested. | Given the map and goal, the selected set averaged 79.24% success within 100 moves, versus 69.16% with all eight. |
 | [Continuous Pinball](docs/pinball.md) | Override the stopping rule of a four-option agent. | Learned stopping and choosing every move both finished 511 of 512 tests within 100 moves. Keeping the first option finished only 221 in time. |
 | [Seven arcade games](docs/arcade.md) | Learn from RAM with one policy or eight. Discourage early stopping, then force a fresh choice each step. | With a stopping margin of 0.01, eight beat one on median score in five games. Reselecting every move also improved the eight-option median in five games. |
+| [Discounting future decisions](docs/cost.md) | Include the cost of stopping in the critic’s training target. | The median skill lasted longer in six games. Median game scores improved in two. |
 | [Learning from pixels](docs/pixels.md) | Train a convolutional network with a replay critic from stacks of four frames. | At 65,536 training moves the two Seaquest options showed little sign of specializing in up versus down commands. |
 | [Remove a skill](docs/sets.md) | Restrict the available options without retraining. | The busiest skill carried much of the score in Seaquest. In Asterix the mean score went up when I removed it. |
 
@@ -59,7 +60,7 @@ python -m options_lab.pixels_report
 python -m pytest -q
 ```
 
-To run an arcade agent, install the optional [Arcade Learning Environment](https://ale.farama.org/getting-started/) and PyTorch dependencies. I included [trained RAM weights](assets/) for seed 0 in every game. In this particular Seaquest run, option 2 was the busiest.
+To run an arcade agent, install the optional [Arcade Learning Environment](https://ale.farama.org/getting-started/) and PyTorch dependencies. I included [trained RAM weights](assets/) from **all 21 fits** with a 0.01 margin. Add `--seed 1` or `--seed 2` for another actor. In the default Seaquest run, option 2 was the busiest.
 
 ```sh
 python -m pip install -r requirements-arcade.txt
