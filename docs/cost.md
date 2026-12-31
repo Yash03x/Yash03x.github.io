@@ -1,6 +1,6 @@
 # What if the critic also pays for stopping?
 
-A H.E.R.O. agent trained with a small stopping margin ran a skill for about four moves per launch. When I also charged the critic for future decisions, that increased to **185 moves**. The median game score fell from 1,420 to 314.375. Longer commitments can be expensive in a different way.
+In H.E.R.O., the median duration with a small stopping margin was about four moves per launch. When I also charged the critic for future decisions, that increased to **185 moves**. The median game score fell from 1,420 to 314.375. Longer commitments can be expensive in a different way.
 
 I compared two ways to train the same eight-option architecture on the [seven RAM tasks](arcade.md). I kept the interaction budget, seed schedules and optimizers fixed. This follow-up uses [Harb et al. (2018), equations 8–9](https://cdn.aaai.org/ojs/11831/11831-13-15359-1-2-20201228.pdf#page=4).
 

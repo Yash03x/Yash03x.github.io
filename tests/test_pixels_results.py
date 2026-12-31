@@ -18,7 +18,13 @@ def test_fits_are_complete_and_paired():
     assert data["replay_capacity"] == 16_384 and data["target_sync_updates"] == 128
     assert Counter(
         (r["game"], r["options"], r["seed"]) for r in data["runs"]
-    ) == Counter(product(["Seaquest", "Asterix"], [2, 8], range(3)))
+    ) == Counter(
+        product(
+            ["Seaquest", "Asterix", "MsPacman", "Zaxxon", "Amidar", "Breakout", "Hero"],
+            [2, 8],
+            range(3),
+        )
+    )
     for run in data["runs"]:
         n = run["options"]
         assert run["method"] == f"oc{n}"

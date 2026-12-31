@@ -36,6 +36,8 @@ There’s a reason that taking an option away can help. The selector is greedy w
 
 This is an exploratory, **model-based selection** experiment. I know the goal and transition probabilities when scoring subsets. The actor trained on the same map, including the starting squares held out here. Rollouts can pass through those squares during selection. The split checks whether a choice based on other *starts* carries over within this particular task. New layouts and new goals would need their own tests.
 
+I then [repeated the comparison with 400 new fits and two controls](room-check.md), moving the first goal and testing all 100 interior destinations.
+
 ## Backward and forward checks
 
 The [backward evaluator](../options_lab/subsets.py) keeps a table of success probabilities indexed by cell, running option and available set. With no moves left only the goal succeeds. At each iteration it mixes continuation and reselection at the arrival cell, then applies the sparse movement matrix. The goal stays absorbing. A final selection gives one probability for each start and menu.

@@ -6,7 +6,7 @@ In [Bacon, Harb and Precup (2017), Figure 9](https://cdn.aaai.org/ojs/10916/1091
 
 ## What changed after 65,536 moves?
 
-I trained with two and eight options in each game, using three seeds per setting. That gives **12 fits and 786,432 training transitions**. I scored each network at initialization and after training. I averaged eight held-out episode scores per fit, reusing the evaluation seeds and random draw schedule across checkpoints and option counts. All 192 scored episodes reached game over before the cap.
+I trained with two and eight options in each game, using three seeds per setting. That gives **42 fits and 2,752,512 training transitions**. I scored each network at initialization and after training. I averaged eight held-out episode scores per fit, reusing the evaluation seeds and random draw schedule across checkpoints and option counts. All 672 scored episodes reached game over before the cap.
 
 | Game | Options | Before | After | Change by seed | Steps per launch | Top option share |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
@@ -14,10 +14,22 @@ I trained with two and eight options in each game, using three seeds per setting
 | Seaquest | 8 | 75 | 87.5 | +32.5, +12.5, +17.5 | 2.23 | 95.96% |
 | Asterix | 2 | 243.75 | 325 | +18.75, +75, +106.25 | 2.27 | 97.72% |
 | Asterix | 8 | 250 | 268.75 | -18.75, +68.75, -18.75 | 2.24 | 96.20% |
+| MsPacman | 2 | 202.5 | 251.25 | +42.5, +48.75, +23.75 | 4.15 | 98.74% |
+| MsPacman | 8 | 238.75 | 275 | +35, +1.25, +313.75 | 3.90 | 98.10% |
+| Zaxxon | 2 | 25 | 25 | +0, +0, +0 | 2.17 | 97.02% |
+| Zaxxon | 8 | 25 | 25 | -75, +0, +0 | 2.10 | 68.11% |
+| Amidar | 2 | 0.125 | 0.375 | +0, +0.375, +0 | 2.21 | 97.33% |
+| Amidar | 8 | 0.5 | 0.5 | +0.125, +0, +0 | 2.17 | 95.87% |
+| Breakout | 2 | 1.625 | 1.125 | +0, -0.5, -0.5 | 2.28 | 97.38% |
+| Breakout | 8 | 0.875 | 1 | +0.375, -0.125, +0 | 2.20 | 95.48% |
+| Hero | 2 | 753.75 | 768.75 | +126.875, -308.125, +162.5 | 2.19 | 67.79% |
+| Hero | 8 | 743.75 | 1096.875 | -278.125, +231.25, +641.25 | 2.44 | 96.18% |
 
 **Before** and **After** are medians of the three fit scores. **Change by seed** subtracts each initial score from its matching final score in seed order 0, 1, 2. The last two columns give the median across final fits. A launch includes the first choice and every reselection, even if the same option wins again. Top option share is the fraction of moves made by the busiest option.
 
-The ranking reversed between games. Eight options finished ahead by 15, 22.5 and 25 points in Seaquest. Two finished ahead by 25, 18.75 and 118.75 points in Asterix. Three paired seeds per game leave considerable uncertainty about either advantage.
+I started with Seaquest and Asterix. The ranking reversed between these games. Eight options finished ahead by 15, 22.5 and 25 points in Seaquest. Two finished ahead by 25, 18.75 and 118.75 points in Asterix. Three paired seeds per game leave considerable uncertainty about either advantage.
+
+I then kept the settings fixed for five more games from the [two papers](arcade.md). Across all seven, the final median favored eight options in four games and two options in two games. Zaxxon tied. Some scores barely moved from initialization. In Breakout both final medians were below 1.2 points. For H.E.R.O. the eight-option agent lost 278 points on average at seed 0 and gained 641 at seed 2. I would treat this as a study of early behavior.
 
 ## What would each option do?
 
@@ -52,7 +64,7 @@ A game over sets the future term to zero. A time limit retains the bootstrap at 
 
 The [paper](https://cdn.aaai.org/ojs/10916/10916-13-14444-1-2-20201228.pdf#page=6) describes the baseline, replay critic and online actor. My budget, vector batching, target refresh schedule and optimizer details are experimental choices. RMSprop minimizes the combined loss at learning rate 0.00025, decay 0.95, epsilon 0.01 and gradient norm limit 10. The short run cannot settle the paper’s long-run performance claims.
 
-The [Arcade Learning Environment](https://ale.farama.org/) vector interface handles grayscale conversion, max pooling, resizing and stacking. Each command covers up to four emulator frames with sticky action probability 0.25. Each game starts with up to 30 no-op frames. The full 18-command set is available in both games. Losing a life does not end the episode. The configured emulator limit is 108,000 frames. Tests stop at game over or 4,500 commands and use raw scores. The [RAM study](arcade.md) also changes the action set, optimizer and return estimator, so a score difference cannot isolate the effect of the input.
+The [Arcade Learning Environment](https://ale.farama.org/) vector interface handles grayscale conversion, max pooling, resizing and stacking. Each command covers up to four emulator frames with sticky action probability 0.25. Each game starts with up to 30 no-op frames. The full 18-command set is available in all seven games. Losing a life does not end the episode. The configured emulator limit is 108,000 frames. Tests stop at game over or 4,500 commands and use raw scores. The [RAM study](arcade.md) also changes the action set, optimizer and return estimator, so a score difference cannot isolate the effect of the input.
 
 ## Reproduce the numbers
 
@@ -62,13 +74,13 @@ From the repository root, rebuild the tables from numerical records using standa
 python -m options_lab.pixels_report
 ```
 
-For fresh fits, use Python 3.12 and the optional ALE environment. The 12 fits and their evaluations took about 13 minutes on an Apple M4 Max with PyTorch MPS. A fresh fit of the two-option Seaquest model at seed 0 matched the full training and evaluation record on this machine. Numerical results may vary with hardware and backend.
+For fresh fits, use Python 3.12 and the optional ALE environment. The first 12 fits took about 13 minutes and the other 30 about 31 minutes, including evaluations, on an Apple M4 Max with PyTorch MPS. A fresh fit of the two-option Seaquest model at seed 0 matched the full training and evaluation record on this machine. Numerical results may vary with hardware and backend.
 
 ```sh
 python -m pip install -r requirements-arcade.txt
 python -m pytest -q tests/test_pixels.py tests/test_pixels_results.py
 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  python -m options_lab.pixels --games Seaquest Asterix --options 2 8 \
+  python -m options_lab.pixels --games Seaquest Asterix MsPacman Zaxxon Amidar Breakout Hero --options 2 8 \
     --seeds 3 --steps 65536 --episodes 8 --device mps --out tmp/pixels.json
 python -m options_lab.pixels_report tmp/pixels.json
 ```

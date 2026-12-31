@@ -319,7 +319,18 @@ def report(runs, steps, episodes, device):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--games", choices=GAMES, nargs="+", default=["Seaquest", "Asterix"]
+        "--games",
+        choices=GAMES,
+        nargs="+",
+        default=[
+            "Seaquest",
+            "Asterix",
+            "MsPacman",
+            "Zaxxon",
+            "Amidar",
+            "Breakout",
+            "Hero",
+        ],
     )
     parser.add_argument("--options", type=int, nargs="+", default=[2, 8])
     parser.add_argument("--seeds", type=int, default=3)
@@ -330,6 +341,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if min(*args.options, args.seeds, args.episodes, args.steps) <= 0:
         parser.error("counts must be positive")
+    if len(set(args.games)) != len(args.games) or len(set(args.options)) != len(
+        args.options
+    ):
+        parser.error("provide each game and option count only once")
     torch.set_num_threads(1)
     runs = []
     args.out.parent.mkdir(parents=True, exist_ok=True)

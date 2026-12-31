@@ -1,0 +1,746 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 790" width="960" height="790" font-family="system-ui, sans-serif" fill="#f4f4ff">
+<title>How the old goal affects the next one</title>
+<desc>Each square is a destination. The two rooms next to the previous goal have higher completion rates. With no pretraining the contrast largely disappears.</desc>
+<rect width="960" height="790" rx="16" fill="#0d0e16"/>
+<text x="36" y="44" text-anchor="start" fill="#f4f4ff" font-weight="660" font-size="27">How often did the actor reach the new goal?</text>
+<text x="36" y="77" text-anchor="start" fill="#c5c6d7" font-weight="500" font-size="18">Each square is a destination. Color gives the chance of finishing in 100 moves.</text>
+<text x="36" y="151" text-anchor="start" fill="#c5c6d7" font-weight="620" font-size="19">All eight skills</text>
+<path d="M193 145H922" stroke="#333548"/>
+<text x="179" y="121" text-anchor="middle" fill="#f4f4ff" font-weight="630" font-size="21">West doorway</text>
+<rect x="70" y="169" width="18" height="18" rx="3" fill="#2d2846"><title>(0, 0) · 1.73%</title></rect>
+<rect x="90" y="169" width="18" height="18" rx="3" fill="#433a6a"><title>(1, 0) · 12.86%</title></rect>
+<rect x="110" y="169" width="18" height="18" rx="3" fill="#4c4079"><title>(2, 0) · 17.12%</title></rect>
+<rect x="130" y="169" width="18" height="18" rx="3" fill="#514481"><title>(3, 0) · 19.61%</title></rect>
+<rect x="150" y="169" width="18" height="18" rx="3" fill="#373057"><title>(4, 0) · 6.93%</title></rect>
+<rect x="190" y="169" width="18" height="18" rx="3" fill="#342e52"><title>(6, 0) · 5.33%</title></rect>
+<rect x="210" y="169" width="18" height="18" rx="3" fill="#322c4e"><title>(7, 0) · 4.36%</title></rect>
+<rect x="230" y="169" width="18" height="18" rx="3" fill="#2f2a49"><title>(8, 0) · 2.84%</title></rect>
+<rect x="250" y="169" width="18" height="18" rx="3" fill="#2d2846"><title>(9, 0) · 1.75%</title></rect>
+<rect x="270" y="169" width="18" height="18" rx="3" fill="#2a2642"><title>(10, 0) · 0.70%</title></rect>
+<rect x="70" y="189" width="18" height="18" rx="3" fill="#859bcd"><title>(0, 1) · 54.79%</title></rect>
+<rect x="90" y="189" width="18" height="18" rx="3" fill="#86a0cf"><title>(1, 1) · 56.32%</title></rect>
+<rect x="110" y="189" width="18" height="18" rx="3" fill="#88d4c5"><title>(2, 1) · 76.30%</title></rect>
+<rect x="130" y="189" width="18" height="18" rx="3" fill="#87add4"><title>(3, 1) · 60.42%</title></rect>
+<rect x="150" y="189" width="18" height="18" rx="3" fill="#5d4e90"><title>(4, 1) · 24.85%</title></rect>
+<circle cx="179" cy="198" r="3" fill="#454657"/>
+<rect x="190" y="189" width="18" height="18" rx="3" fill="#574988"><title>(6, 1) · 21.99%</title></rect>
+<rect x="210" y="189" width="18" height="18" rx="3" fill="#4b3f76"><title>(7, 1) · 16.42%</title></rect>
+<rect x="230" y="189" width="18" height="18" rx="3" fill="#383159"><title>(8, 1) · 7.53%</title></rect>
+<rect x="250" y="189" width="18" height="18" rx="3" fill="#342d51"><title>(9, 1) · 5.18%</title></rect>
+<rect x="270" y="189" width="18" height="18" rx="3" fill="#2f2949"><title>(10, 1) · 2.74%</title></rect>
+<rect x="70" y="209" width="18" height="18" rx="3" fill="#cff2c2"><title>(0, 2) · 97.80%</title></rect>
+<rect x="90" y="209" width="18" height="18" rx="3" fill="#d3f4c2"><title>(1, 2) · 98.86%</title></rect>
+<rect x="110" y="209" width="18" height="18" rx="3" fill="#cef2c2"><title>(2, 2) · 97.50%</title></rect>
+<rect x="130" y="209" width="18" height="18" rx="3" fill="#87b8d0"><title>(3, 2) · 64.70%</title></rect>
+<rect x="150" y="209" width="18" height="18" rx="3" fill="#87b7d0"><title>(4, 2) · 64.31%</title></rect>
+<rect x="190" y="209" width="18" height="18" rx="3" fill="#3b335d"><title>(6, 2) · 8.66%</title></rect>
+<rect x="210" y="209" width="18" height="18" rx="3" fill="#3e3662"><title>(7, 2) · 10.41%</title></rect>
+<rect x="230" y="209" width="18" height="18" rx="3" fill="#373056"><title>(8, 2) · 6.80%</title></rect>
+<rect x="250" y="209" width="18" height="18" rx="3" fill="#332d50"><title>(9, 2) · 4.85%</title></rect>
+<rect x="270" y="209" width="18" height="18" rx="3" fill="#2d2847"><title>(10, 2) · 2.15%</title></rect>
+<rect x="70" y="229" width="18" height="18" rx="3" fill="#d8f5c2"><title>(0, 3) · 99.95%</title></rect>
+<rect x="90" y="229" width="18" height="18" rx="3" fill="#d8f5c2"><title>(1, 3) · 100.00%</title></rect>
+<rect x="110" y="229" width="18" height="18" rx="3" fill="#97e2c2"><title>(2, 3) · 83.83%</title></rect>
+<rect x="130" y="229" width="18" height="18" rx="3" fill="#d8f5c2"><title>(3, 3) · 99.98%</title></rect>
+<rect x="150" y="229" width="18" height="18" rx="3" fill="#88cac9"><title>(4, 3) · 72.14%</title></rect>
+<rect x="190" y="229" width="18" height="18" rx="3" fill="#302a4a"><title>(6, 3) · 3.18%</title></rect>
+<rect x="210" y="229" width="18" height="18" rx="3" fill="#322c4f"><title>(7, 3) · 4.48%</title></rect>
+<rect x="230" y="229" width="18" height="18" rx="3" fill="#342e52"><title>(8, 3) · 5.52%</title></rect>
+<rect x="250" y="229" width="18" height="18" rx="3" fill="#2f2949"><title>(9, 3) · 2.80%</title></rect>
+<rect x="270" y="229" width="18" height="18" rx="3" fill="#2b2744"><title>(10, 3) · 1.12%</title></rect>
+<rect x="70" y="249" width="18" height="18" rx="3" fill="#d5f4c2"><title>(0, 4) · 99.25%</title></rect>
+<rect x="90" y="249" width="18" height="18" rx="3" fill="#d8f5c2"><title>(1, 4) · 100.00%</title></rect>
+<rect x="110" y="249" width="18" height="18" rx="3" fill="#d8f5c2"><title>(2, 4) · 99.94%</title></rect>
+<rect x="130" y="249" width="18" height="18" rx="3" fill="#d4f4c2"><title>(3, 4) · 98.98%</title></rect>
+<rect x="150" y="249" width="18" height="18" rx="3" fill="#87c1cc"><title>(4, 4) · 68.77%</title></rect>
+<rect x="190" y="249" width="18" height="18" rx="3" fill="#2c2845"><title>(6, 4) · 1.58%</title></rect>
+<rect x="210" y="249" width="18" height="18" rx="3" fill="#2d2846"><title>(7, 4) · 1.80%</title></rect>
+<rect x="230" y="249" width="18" height="18" rx="3" fill="#2e2948"><title>(8, 4) · 2.40%</title></rect>
+<rect x="250" y="249" width="18" height="18" rx="3" fill="#2c2745"><title>(9, 4) · 1.38%</title></rect>
+<rect x="270" y="249" width="18" height="18" rx="3" fill="#2b2643"><title>(10, 4) · 0.84%</title></rect>
+<circle cx="99" cy="278" r="7" fill="#ffcd78"/>
+<circle cx="239" cy="278" r="3" fill="#454657"/>
+<rect x="70" y="289" width="18" height="18" rx="3" fill="#d8f5c2"><title>(0, 6) · 100.00%</title></rect>
+<rect x="90" y="289" width="18" height="18" rx="3" fill="#d8f5c2"><title>(1, 6) · 100.00%</title></rect>
+<rect x="110" y="289" width="18" height="18" rx="3" fill="#d8f5c2"><title>(2, 6) · 99.92%</title></rect>
+<rect x="130" y="289" width="18" height="18" rx="3" fill="#d8f5c2"><title>(3, 6) · 99.99%</title></rect>
+<rect x="150" y="289" width="18" height="18" rx="3" fill="#88c8ca"><title>(4, 6) · 71.63%</title></rect>
+<rect x="190" y="289" width="18" height="18" rx="3" fill="#302a4b"><title>(6, 6) · 3.21%</title></rect>
+<rect x="210" y="289" width="18" height="18" rx="3" fill="#302a4b"><title>(7, 6) · 3.36%</title></rect>
+<rect x="230" y="289" width="18" height="18" rx="3" fill="#332d50"><title>(8, 6) · 4.86%</title></rect>
+<rect x="250" y="289" width="18" height="18" rx="3" fill="#2c2846"><title>(9, 6) · 1.69%</title></rect>
+<rect x="270" y="289" width="18" height="18" rx="3" fill="#2a2642"><title>(10, 6) · 0.64%</title></rect>
+<rect x="70" y="309" width="18" height="18" rx="3" fill="#d8f5c2"><title>(0, 7) · 99.95%</title></rect>
+<rect x="90" y="309" width="18" height="18" rx="3" fill="#d8f5c2"><title>(1, 7) · 100.00%</title></rect>
+<rect x="110" y="309" width="18" height="18" rx="3" fill="#c8f0c2"><title>(2, 7) · 96.02%</title></rect>
+<rect x="130" y="309" width="18" height="18" rx="3" fill="#c5efc2"><title>(3, 7) · 95.13%</title></rect>
+<rect x="150" y="309" width="18" height="18" rx="3" fill="#88dcc2"><title>(4, 7) · 79.66%</title></rect>
+<rect x="190" y="309" width="18" height="18" rx="3" fill="#43396a"><title>(6, 7) · 12.60%</title></rect>
+<rect x="210" y="309" width="18" height="18" rx="3" fill="#423868"><title>(7, 7) · 12.11%</title></rect>
+<rect x="230" y="309" width="18" height="18" rx="3" fill="#383158"><title>(8, 7) · 7.28%</title></rect>
+<rect x="250" y="309" width="18" height="18" rx="3" fill="#322c4f"><title>(9, 7) · 4.52%</title></rect>
+<rect x="270" y="309" width="18" height="18" rx="3" fill="#2b2744"><title>(10, 7) · 1.15%</title></rect>
+<rect x="70" y="329" width="18" height="18" rx="3" fill="#d6f4c2"><title>(0, 8) · 99.44%</title></rect>
+<rect x="90" y="329" width="18" height="18" rx="3" fill="#d6f4c2"><title>(1, 8) · 99.57%</title></rect>
+<rect x="110" y="329" width="18" height="18" rx="3" fill="#d8f5c2"><title>(2, 8) · 99.90%</title></rect>
+<rect x="130" y="329" width="18" height="18" rx="3" fill="#cff2c2"><title>(3, 8) · 97.87%</title></rect>
+<rect x="150" y="329" width="18" height="18" rx="3" fill="#86a6d2"><title>(4, 8) · 58.33%</title></rect>
+<circle cx="179" cy="338" r="3" fill="#454657"/>
+<rect x="190" y="329" width="18" height="18" rx="3" fill="#5d4e8f"><title>(6, 8) · 24.78%</title></rect>
+<rect x="210" y="329" width="18" height="18" rx="3" fill="#574987"><title>(7, 8) · 21.95%</title></rect>
+<rect x="230" y="329" width="18" height="18" rx="3" fill="#3c345e"><title>(8, 8) · 9.17%</title></rect>
+<rect x="250" y="329" width="18" height="18" rx="3" fill="#383057"><title>(9, 8) · 7.07%</title></rect>
+<rect x="270" y="329" width="18" height="18" rx="3" fill="#2d2846"><title>(10, 8) · 1.72%</title></rect>
+<rect x="70" y="349" width="18" height="18" rx="3" fill="#6e5ba4"><title>(0, 9) · 32.11%</title></rect>
+<rect x="90" y="349" width="18" height="18" rx="3" fill="#87bbce"><title>(1, 9) · 66.20%</title></rect>
+<rect x="110" y="349" width="18" height="18" rx="3" fill="#816bbb"><title>(2, 9) · 40.57%</title></rect>
+<rect x="130" y="349" width="18" height="18" rx="3" fill="#8592ca"><title>(3, 9) · 52.20%</title></rect>
+<rect x="150" y="349" width="18" height="18" rx="3" fill="#66549a"><title>(4, 9) · 28.46%</title></rect>
+<rect x="190" y="349" width="18" height="18" rx="3" fill="#3a325b"><title>(6, 9) · 8.13%</title></rect>
+<rect x="210" y="349" width="18" height="18" rx="3" fill="#383159"><title>(7, 9) · 7.48%</title></rect>
+<rect x="230" y="349" width="18" height="18" rx="3" fill="#342e52"><title>(8, 9) · 5.56%</title></rect>
+<rect x="250" y="349" width="18" height="18" rx="3" fill="#312b4c"><title>(9, 9) · 3.70%</title></rect>
+<rect x="270" y="349" width="18" height="18" rx="3" fill="#2b2743"><title>(10, 9) · 0.97%</title></rect>
+<rect x="70" y="369" width="18" height="18" rx="3" fill="#2d2846"><title>(0, 10) · 1.81%</title></rect>
+<rect x="90" y="369" width="18" height="18" rx="3" fill="#39325a"><title>(1, 10) · 7.92%</title></rect>
+<rect x="110" y="369" width="18" height="18" rx="3" fill="#332d50"><title>(2, 10) · 4.73%</title></rect>
+<rect x="130" y="369" width="18" height="18" rx="3" fill="#413867"><title>(3, 10) · 11.75%</title></rect>
+<rect x="150" y="369" width="18" height="18" rx="3" fill="#322c4f"><title>(4, 10) · 4.63%</title></rect>
+<rect x="190" y="369" width="18" height="18" rx="3" fill="#2f2a4a"><title>(6, 10) · 3.07%</title></rect>
+<rect x="210" y="369" width="18" height="18" rx="3" fill="#2f2a4a"><title>(7, 10) · 2.93%</title></rect>
+<rect x="230" y="369" width="18" height="18" rx="3" fill="#2d2847"><title>(8, 10) · 2.08%</title></rect>
+<rect x="250" y="369" width="18" height="18" rx="3" fill="#2b2743"><title>(9, 10) · 1.00%</title></rect>
+<rect x="270" y="369" width="18" height="18" rx="3" fill="#2a2642"><title>(10, 10) · 0.63%</title></rect>
+<text x="479" y="121" text-anchor="middle" fill="#f4f4ff" font-weight="630" font-size="21">No pretraining</text>
+<rect x="370" y="169" width="18" height="18" rx="3" fill="#625195"><title>(0, 0) · 26.87%</title></rect>
+<rect x="390" y="169" width="18" height="18" rx="3" fill="#67559b"><title>(1, 0) · 29.01%</title></rect>
+<rect x="410" y="169" width="18" height="18" rx="3" fill="#6d5aa2"><title>(2, 0) · 31.47%</title></rect>
+<rect x="430" y="169" width="18" height="18" rx="3" fill="#6f5ba4"><title>(3, 0) · 32.25%</title></rect>
+<rect x="450" y="169" width="18" height="18" rx="3" fill="#7e66b6"><title>(4, 0) · 38.59%</title></rect>
+<rect x="490" y="169" width="18" height="18" rx="3" fill="#7f68b8"><title>(6, 0) · 39.29%</title></rect>
+<rect x="510" y="169" width="18" height="18" rx="3" fill="#735ea9"><title>(7, 0) · 33.84%</title></rect>
+<rect x="530" y="169" width="18" height="18" rx="3" fill="#69579e"><title>(8, 0) · 29.84%</title></rect>
+<rect x="550" y="169" width="18" height="18" rx="3" fill="#645397"><title>(9, 0) · 27.66%</title></rect>
+<rect x="570" y="169" width="18" height="18" rx="3" fill="#605093"><title>(10, 0) · 25.98%</title></rect>
+<rect x="370" y="189" width="18" height="18" rx="3" fill="#655399"><title>(0, 1) · 28.04%</title></rect>
+<rect x="390" y="189" width="18" height="18" rx="3" fill="#69579d"><title>(1, 1) · 29.79%</title></rect>
+<rect x="410" y="189" width="18" height="18" rx="3" fill="#6a589f"><title>(2, 1) · 30.40%</title></rect>
+<rect x="430" y="189" width="18" height="18" rx="3" fill="#816dbb"><title>(3, 1) · 41.08%</title></rect>
+<rect x="450" y="189" width="18" height="18" rx="3" fill="#837bc1"><title>(4, 1) · 45.42%</title></rect>
+<circle cx="479" cy="198" r="3" fill="#454657"/>
+<rect x="490" y="189" width="18" height="18" rx="3" fill="#8279c0"><title>(6, 1) · 44.89%</title></rect>
+<rect x="510" y="189" width="18" height="18" rx="3" fill="#8278c0"><title>(7, 1) · 44.48%</title></rect>
+<rect x="530" y="189" width="18" height="18" rx="3" fill="#7862af"><title>(8, 1) · 35.98%</title></rect>
+<rect x="550" y="189" width="18" height="18" rx="3" fill="#705ca6"><title>(9, 1) · 32.92%</title></rect>
+<rect x="570" y="189" width="18" height="18" rx="3" fill="#635296"><title>(10, 1) · 27.23%</title></rect>
+<rect x="370" y="209" width="18" height="18" rx="3" fill="#6b58a0"><title>(0, 2) · 30.65%</title></rect>
+<rect x="390" y="209" width="18" height="18" rx="3" fill="#6e5ba4"><title>(1, 2) · 32.00%</title></rect>
+<rect x="410" y="209" width="18" height="18" rx="3" fill="#725da8"><title>(2, 2) · 33.43%</title></rect>
+<rect x="430" y="209" width="18" height="18" rx="3" fill="#7560ac"><title>(3, 2) · 34.99%</title></rect>
+<rect x="450" y="209" width="18" height="18" rx="3" fill="#7e67b6"><title>(4, 2) · 38.69%</title></rect>
+<rect x="490" y="209" width="18" height="18" rx="3" fill="#7761ae"><title>(6, 2) · 35.67%</title></rect>
+<rect x="510" y="209" width="18" height="18" rx="3" fill="#7e67b7"><title>(7, 2) · 38.83%</title></rect>
+<rect x="530" y="209" width="18" height="18" rx="3" fill="#7963b1"><title>(8, 2) · 36.76%</title></rect>
+<rect x="550" y="209" width="18" height="18" rx="3" fill="#6d5aa3"><title>(9, 2) · 31.63%</title></rect>
+<rect x="570" y="209" width="18" height="18" rx="3" fill="#645397"><title>(10, 2) · 27.61%</title></rect>
+<rect x="370" y="229" width="18" height="18" rx="3" fill="#6a579f"><title>(0, 3) · 30.23%</title></rect>
+<rect x="390" y="229" width="18" height="18" rx="3" fill="#816ebc"><title>(1, 3) · 41.61%</title></rect>
+<rect x="410" y="229" width="18" height="18" rx="3" fill="#7963b0"><title>(2, 3) · 36.42%</title></rect>
+<rect x="430" y="229" width="18" height="18" rx="3" fill="#745fab"><title>(3, 3) · 34.65%</title></rect>
+<rect x="450" y="229" width="18" height="18" rx="3" fill="#6e5aa3"><title>(4, 3) · 31.85%</title></rect>
+<rect x="490" y="229" width="18" height="18" rx="3" fill="#7b64b3"><title>(6, 3) · 37.39%</title></rect>
+<rect x="510" y="229" width="18" height="18" rx="3" fill="#7661ad"><title>(7, 3) · 35.31%</title></rect>
+<rect x="530" y="229" width="18" height="18" rx="3" fill="#8276bf"><title>(8, 3) · 43.86%</title></rect>
+<rect x="550" y="229" width="18" height="18" rx="3" fill="#745faa"><title>(9, 3) · 34.45%</title></rect>
+<rect x="570" y="229" width="18" height="18" rx="3" fill="#66549a"><title>(10, 3) · 28.49%</title></rect>
+<rect x="370" y="249" width="18" height="18" rx="3" fill="#7e66b6"><title>(0, 4) · 38.60%</title></rect>
+<rect x="390" y="249" width="18" height="18" rx="3" fill="#8272be"><title>(1, 4) · 42.77%</title></rect>
+<rect x="410" y="249" width="18" height="18" rx="3" fill="#7e67b7"><title>(2, 4) · 38.86%</title></rect>
+<rect x="430" y="249" width="18" height="18" rx="3" fill="#745faa"><title>(3, 4) · 34.45%</title></rect>
+<rect x="450" y="249" width="18" height="18" rx="3" fill="#5f4f92"><title>(4, 4) · 25.71%</title></rect>
+<rect x="490" y="249" width="18" height="18" rx="3" fill="#7c65b4"><title>(6, 4) · 37.71%</title></rect>
+<rect x="510" y="249" width="18" height="18" rx="3" fill="#7a64b2"><title>(7, 4) · 37.15%</title></rect>
+<rect x="530" y="249" width="18" height="18" rx="3" fill="#8485c5"><title>(8, 4) · 48.44%</title></rect>
+<rect x="550" y="249" width="18" height="18" rx="3" fill="#8169ba"><title>(9, 4) · 39.95%</title></rect>
+<rect x="570" y="249" width="18" height="18" rx="3" fill="#6b58a0"><title>(10, 4) · 30.62%</title></rect>
+<circle cx="399" cy="278" r="3" fill="#454657"/>
+<circle cx="539" cy="278" r="3" fill="#454657"/>
+<rect x="370" y="289" width="18" height="18" rx="3" fill="#816bbb"><title>(0, 6) · 40.56%</title></rect>
+<rect x="390" y="289" width="18" height="18" rx="3" fill="#8270bd"><title>(1, 6) · 42.17%</title></rect>
+<rect x="410" y="289" width="18" height="18" rx="3" fill="#7e67b7"><title>(2, 6) · 38.90%</title></rect>
+<rect x="430" y="289" width="18" height="18" rx="3" fill="#705ca6"><title>(3, 6) · 32.81%</title></rect>
+<rect x="450" y="289" width="18" height="18" rx="3" fill="#7560ac"><title>(4, 6) · 35.06%</title></rect>
+<rect x="490" y="289" width="18" height="18" rx="3" fill="#816cbb"><title>(6, 6) · 40.76%</title></rect>
+<rect x="510" y="289" width="18" height="18" rx="3" fill="#837bc1"><title>(7, 6) · 45.45%</title></rect>
+<rect x="530" y="289" width="18" height="18" rx="3" fill="#848ec8"><title>(8, 6) · 51.02%</title></rect>
+<rect x="550" y="289" width="18" height="18" rx="3" fill="#8275bf"><title>(9, 6) · 43.68%</title></rect>
+<rect x="570" y="289" width="18" height="18" rx="3" fill="#68569c"><title>(10, 6) · 29.38%</title></rect>
+<rect x="370" y="309" width="18" height="18" rx="3" fill="#715da7"><title>(0, 7) · 33.15%</title></rect>
+<rect x="390" y="309" width="18" height="18" rx="3" fill="#826fbc"><title>(1, 7) · 41.75%</title></rect>
+<rect x="410" y="309" width="18" height="18" rx="3" fill="#745fab"><title>(2, 7) · 34.48%</title></rect>
+<rect x="430" y="309" width="18" height="18" rx="3" fill="#7560ac"><title>(3, 7) · 35.01%</title></rect>
+<rect x="450" y="309" width="18" height="18" rx="3" fill="#7f67b7"><title>(4, 7) · 38.98%</title></rect>
+<rect x="490" y="309" width="18" height="18" rx="3" fill="#8277bf"><title>(6, 7) · 44.09%</title></rect>
+<rect x="510" y="309" width="18" height="18" rx="3" fill="#7f68b8"><title>(7, 7) · 39.21%</title></rect>
+<rect x="530" y="309" width="18" height="18" rx="3" fill="#8279c0"><title>(8, 7) · 44.92%</title></rect>
+<rect x="550" y="309" width="18" height="18" rx="3" fill="#6f5ba5"><title>(9, 7) · 32.49%</title></rect>
+<rect x="570" y="309" width="18" height="18" rx="3" fill="#6d5aa2"><title>(10, 7) · 31.46%</title></rect>
+<rect x="370" y="329" width="18" height="18" rx="3" fill="#6d59a2"><title>(0, 8) · 31.29%</title></rect>
+<rect x="390" y="329" width="18" height="18" rx="3" fill="#715da7"><title>(1, 8) · 33.37%</title></rect>
+<rect x="410" y="329" width="18" height="18" rx="3" fill="#7761ae"><title>(2, 8) · 35.54%</title></rect>
+<rect x="430" y="329" width="18" height="18" rx="3" fill="#7c65b5"><title>(3, 8) · 38.05%</title></rect>
+<rect x="450" y="329" width="18" height="18" rx="3" fill="#8381c3"><title>(4, 8) · 47.18%</title></rect>
+<circle cx="479" cy="338" r="3" fill="#454657"/>
+<rect x="490" y="329" width="18" height="18" rx="3" fill="#848cc8"><title>(6, 8) · 50.52%</title></rect>
+<rect x="510" y="329" width="18" height="18" rx="3" fill="#816dbc"><title>(7, 8) · 41.25%</title></rect>
+<rect x="530" y="329" width="18" height="18" rx="3" fill="#816cbb"><title>(8, 8) · 40.87%</title></rect>
+<rect x="550" y="329" width="18" height="18" rx="3" fill="#6f5ca5"><title>(9, 8) · 32.51%</title></rect>
+<rect x="570" y="329" width="18" height="18" rx="3" fill="#67559b"><title>(10, 8) · 28.84%</title></rect>
+<rect x="370" y="349" width="18" height="18" rx="3" fill="#66549a"><title>(0, 9) · 28.56%</title></rect>
+<rect x="390" y="349" width="18" height="18" rx="3" fill="#6a579e"><title>(1, 9) · 30.06%</title></rect>
+<rect x="410" y="349" width="18" height="18" rx="3" fill="#6c59a1"><title>(2, 9) · 31.22%</title></rect>
+<rect x="430" y="349" width="18" height="18" rx="3" fill="#7560ac"><title>(3, 9) · 34.96%</title></rect>
+<rect x="450" y="349" width="18" height="18" rx="3" fill="#837bc1"><title>(4, 9) · 45.31%</title></rect>
+<rect x="490" y="349" width="18" height="18" rx="3" fill="#7c66b5"><title>(6, 9) · 38.07%</title></rect>
+<rect x="510" y="349" width="18" height="18" rx="3" fill="#7963b1"><title>(7, 9) · 36.70%</title></rect>
+<rect x="530" y="349" width="18" height="18" rx="3" fill="#705ca6"><title>(8, 9) · 32.84%</title></rect>
+<rect x="550" y="349" width="18" height="18" rx="3" fill="#6c59a1"><title>(9, 9) · 30.94%</title></rect>
+<rect x="570" y="349" width="18" height="18" rx="3" fill="#625194"><title>(10, 9) · 26.60%</title></rect>
+<rect x="370" y="369" width="18" height="18" rx="3" fill="#5a4b8b"><title>(0, 10) · 23.38%</title></rect>
+<rect x="390" y="369" width="18" height="18" rx="3" fill="#625195"><title>(1, 10) · 26.82%</title></rect>
+<rect x="410" y="369" width="18" height="18" rx="3" fill="#6c59a1"><title>(2, 10) · 30.90%</title></rect>
+<rect x="430" y="369" width="18" height="18" rx="3" fill="#6b589f"><title>(3, 10) · 30.47%</title></rect>
+<rect x="450" y="369" width="18" height="18" rx="3" fill="#665499"><title>(4, 10) · 28.33%</title></rect>
+<rect x="490" y="369" width="18" height="18" rx="3" fill="#6e5aa3"><title>(6, 10) · 31.71%</title></rect>
+<rect x="510" y="369" width="18" height="18" rx="3" fill="#6e5aa3"><title>(7, 10) · 31.89%</title></rect>
+<rect x="530" y="369" width="18" height="18" rx="3" fill="#635296"><title>(8, 10) · 27.28%</title></rect>
+<rect x="550" y="369" width="18" height="18" rx="3" fill="#635296"><title>(9, 10) · 27.03%</title></rect>
+<rect x="570" y="369" width="18" height="18" rx="3" fill="#5e4f91"><title>(10, 10) · 25.31%</title></rect>
+<text x="779" y="121" text-anchor="middle" fill="#f4f4ff" font-weight="630" font-size="21">East doorway</text>
+<rect x="670" y="169" width="18" height="18" rx="3" fill="#2a2642"><title>(0, 0) · 0.52%</title></rect>
+<rect x="690" y="169" width="18" height="18" rx="3" fill="#2e2948"><title>(1, 0) · 2.28%</title></rect>
+<rect x="710" y="169" width="18" height="18" rx="3" fill="#2f2a4a"><title>(2, 0) · 3.16%</title></rect>
+<rect x="730" y="169" width="18" height="18" rx="3" fill="#342d51"><title>(3, 0) · 5.25%</title></rect>
+<rect x="750" y="169" width="18" height="18" rx="3" fill="#39325a"><title>(4, 0) · 7.90%</title></rect>
+<rect x="790" y="169" width="18" height="18" rx="3" fill="#493e74"><title>(6, 0) · 15.67%</title></rect>
+<rect x="810" y="169" width="18" height="18" rx="3" fill="#3b335d"><title>(7, 0) · 8.81%</title></rect>
+<rect x="830" y="169" width="18" height="18" rx="3" fill="#403766"><title>(8, 0) · 11.40%</title></rect>
+<rect x="850" y="169" width="18" height="18" rx="3" fill="#312c4e"><title>(9, 0) · 4.12%</title></rect>
+<rect x="870" y="169" width="18" height="18" rx="3" fill="#2d2847"><title>(10, 0) · 2.10%</title></rect>
+<rect x="670" y="189" width="18" height="18" rx="3" fill="#2c2845"><title>(0, 1) · 1.59%</title></rect>
+<rect x="690" y="189" width="18" height="18" rx="3" fill="#332d51"><title>(1, 1) · 5.06%</title></rect>
+<rect x="710" y="189" width="18" height="18" rx="3" fill="#3d3561"><title>(2, 1) · 9.99%</title></rect>
+<rect x="730" y="189" width="18" height="18" rx="3" fill="#463c6e"><title>(3, 1) · 14.08%</title></rect>
+<rect x="750" y="189" width="18" height="18" rx="3" fill="#605093"><title>(4, 1) · 26.15%</title></rect>
+<circle cx="779" cy="198" r="3" fill="#454657"/>
+<rect x="790" y="189" width="18" height="18" rx="3" fill="#837cc1"><title>(6, 1) · 45.71%</title></rect>
+<rect x="810" y="189" width="18" height="18" rx="3" fill="#a2e5c2"><title>(7, 1) · 86.40%</title></rect>
+<rect x="830" y="189" width="18" height="18" rx="3" fill="#87add3"><title>(8, 1) · 60.56%</title></rect>
+<rect x="850" y="189" width="18" height="18" rx="3" fill="#87b8d0"><title>(9, 1) · 64.84%</title></rect>
+<rect x="870" y="189" width="18" height="18" rx="3" fill="#3b335d"><title>(10, 1) · 8.78%</title></rect>
+<rect x="670" y="209" width="18" height="18" rx="3" fill="#2c2744"><title>(0, 2) · 1.26%</title></rect>
+<rect x="690" y="209" width="18" height="18" rx="3" fill="#312b4c"><title>(1, 2) · 3.69%</title></rect>
+<rect x="710" y="209" width="18" height="18" rx="3" fill="#373057"><title>(2, 2) · 6.86%</title></rect>
+<rect x="730" y="209" width="18" height="18" rx="3" fill="#3c335e"><title>(3, 2) · 9.06%</title></rect>
+<rect x="750" y="209" width="18" height="18" rx="3" fill="#423868"><title>(4, 2) · 12.10%</title></rect>
+<rect x="790" y="209" width="18" height="18" rx="3" fill="#88d5c5"><title>(6, 2) · 76.72%</title></rect>
+<rect x="810" y="209" width="18" height="18" rx="3" fill="#c2eec2"><title>(7, 2) · 94.48%</title></rect>
+<rect x="830" y="209" width="18" height="18" rx="3" fill="#cef2c2"><title>(8, 2) · 97.58%</title></rect>
+<rect x="850" y="209" width="18" height="18" rx="3" fill="#ccf1c2"><title>(9, 2) · 97.08%</title></rect>
+<rect x="870" y="209" width="18" height="18" rx="3" fill="#869bce"><title>(10, 2) · 55.02%</title></rect>
+<rect x="670" y="229" width="18" height="18" rx="3" fill="#2c2745"><title>(0, 3) · 1.52%</title></rect>
+<rect x="690" y="229" width="18" height="18" rx="3" fill="#2e2948"><title>(1, 3) · 2.43%</title></rect>
+<rect x="710" y="229" width="18" height="18" rx="3" fill="#302a4b"><title>(2, 3) · 3.22%</title></rect>
+<rect x="730" y="229" width="18" height="18" rx="3" fill="#322c4e"><title>(3, 3) · 4.29%</title></rect>
+<rect x="750" y="229" width="18" height="18" rx="3" fill="#39325a"><title>(4, 3) · 8.01%</title></rect>
+<rect x="790" y="229" width="18" height="18" rx="3" fill="#aee9c2"><title>(6, 3) · 89.61%</title></rect>
+<rect x="810" y="229" width="18" height="18" rx="3" fill="#d7f5c2"><title>(7, 3) · 99.77%</title></rect>
+<rect x="830" y="229" width="18" height="18" rx="3" fill="#d8f5c2"><title>(8, 3) · 99.97%</title></rect>
+<rect x="850" y="229" width="18" height="18" rx="3" fill="#d2f3c2"><title>(9, 3) · 98.40%</title></rect>
+<rect x="870" y="229" width="18" height="18" rx="3" fill="#99e2c2"><title>(10, 3) · 84.23%</title></rect>
+<rect x="670" y="249" width="18" height="18" rx="3" fill="#2a2642"><title>(0, 4) · 0.60%</title></rect>
+<rect x="690" y="249" width="18" height="18" rx="3" fill="#2e2948"><title>(1, 4) · 2.44%</title></rect>
+<rect x="710" y="249" width="18" height="18" rx="3" fill="#2c2745"><title>(2, 4) · 1.47%</title></rect>
+<rect x="730" y="249" width="18" height="18" rx="3" fill="#2c2745"><title>(3, 4) · 1.52%</title></rect>
+<rect x="750" y="249" width="18" height="18" rx="3" fill="#2b2643"><title>(4, 4) · 0.92%</title></rect>
+<rect x="790" y="249" width="18" height="18" rx="3" fill="#c9f1c2"><title>(6, 4) · 96.37%</title></rect>
+<rect x="810" y="249" width="18" height="18" rx="3" fill="#d8f5c2"><title>(7, 4) · 100.00%</title></rect>
+<rect x="830" y="249" width="18" height="18" rx="3" fill="#d8f5c2"><title>(8, 4) · 100.00%</title></rect>
+<rect x="850" y="249" width="18" height="18" rx="3" fill="#cff2c2"><title>(9, 4) · 97.72%</title></rect>
+<rect x="870" y="249" width="18" height="18" rx="3" fill="#d7f5c2"><title>(10, 4) · 99.85%</title></rect>
+<circle cx="699" cy="278" r="3" fill="#454657"/>
+<circle cx="839" cy="278" r="7" fill="#ffcd78"/>
+<rect x="670" y="289" width="18" height="18" rx="3" fill="#2b2643"><title>(0, 6) · 0.90%</title></rect>
+<rect x="690" y="289" width="18" height="18" rx="3" fill="#2e2948"><title>(1, 6) · 2.27%</title></rect>
+<rect x="710" y="289" width="18" height="18" rx="3" fill="#332d50"><title>(2, 6) · 4.79%</title></rect>
+<rect x="730" y="289" width="18" height="18" rx="3" fill="#2e2949"><title>(3, 6) · 2.58%</title></rect>
+<rect x="750" y="289" width="18" height="18" rx="3" fill="#2f2a4a"><title>(4, 6) · 3.04%</title></rect>
+<rect x="790" y="289" width="18" height="18" rx="3" fill="#c8f0c2"><title>(6, 6) · 96.10%</title></rect>
+<rect x="810" y="289" width="18" height="18" rx="3" fill="#d8f5c2"><title>(7, 6) · 100.00%</title></rect>
+<rect x="830" y="289" width="18" height="18" rx="3" fill="#d7f5c2"><title>(8, 6) · 99.74%</title></rect>
+<rect x="850" y="289" width="18" height="18" rx="3" fill="#d3f4c2"><title>(9, 6) · 98.79%</title></rect>
+<rect x="870" y="289" width="18" height="18" rx="3" fill="#d8f5c2"><title>(10, 6) · 99.99%</title></rect>
+<rect x="670" y="309" width="18" height="18" rx="3" fill="#2d2846"><title>(0, 7) · 1.88%</title></rect>
+<rect x="690" y="309" width="18" height="18" rx="3" fill="#312b4d"><title>(1, 7) · 3.83%</title></rect>
+<rect x="710" y="309" width="18" height="18" rx="3" fill="#352e53"><title>(2, 7) · 5.84%</title></rect>
+<rect x="730" y="309" width="18" height="18" rx="3" fill="#3e3662"><title>(3, 7) · 10.36%</title></rect>
+<rect x="750" y="309" width="18" height="18" rx="3" fill="#453b6d"><title>(4, 7) · 13.49%</title></rect>
+<rect x="790" y="309" width="18" height="18" rx="3" fill="#c4efc2"><title>(6, 7) · 95.02%</title></rect>
+<rect x="810" y="309" width="18" height="18" rx="3" fill="#d1f3c2"><title>(7, 7) · 98.14%</title></rect>
+<rect x="830" y="309" width="18" height="18" rx="3" fill="#d8f5c2"><title>(8, 7) · 99.94%</title></rect>
+<rect x="850" y="309" width="18" height="18" rx="3" fill="#d8f5c2"><title>(9, 7) · 99.96%</title></rect>
+<rect x="870" y="309" width="18" height="18" rx="3" fill="#cef2c2"><title>(10, 7) · 97.43%</title></rect>
+<rect x="670" y="329" width="18" height="18" rx="3" fill="#2d2846"><title>(0, 8) · 1.72%</title></rect>
+<rect x="690" y="329" width="18" height="18" rx="3" fill="#362f54"><title>(1, 8) · 6.13%</title></rect>
+<rect x="710" y="329" width="18" height="18" rx="3" fill="#403765"><title>(2, 8) · 11.06%</title></rect>
+<rect x="730" y="329" width="18" height="18" rx="3" fill="#6d59a2"><title>(3, 8) · 31.30%</title></rect>
+<rect x="750" y="329" width="18" height="18" rx="3" fill="#8382c4"><title>(4, 8) · 47.40%</title></rect>
+<circle cx="779" cy="338" r="3" fill="#454657"/>
+<rect x="790" y="329" width="18" height="18" rx="3" fill="#99e2c2"><title>(6, 8) · 84.26%</title></rect>
+<rect x="810" y="329" width="18" height="18" rx="3" fill="#d6f5c2"><title>(7, 8) · 99.62%</title></rect>
+<rect x="830" y="329" width="18" height="18" rx="3" fill="#d8f5c2"><title>(8, 8) · 99.99%</title></rect>
+<rect x="850" y="329" width="18" height="18" rx="3" fill="#d4f4c2"><title>(9, 8) · 99.04%</title></rect>
+<rect x="870" y="329" width="18" height="18" rx="3" fill="#7f67b7"><title>(10, 8) · 39.06%</title></rect>
+<rect x="670" y="349" width="18" height="18" rx="3" fill="#2c2744"><title>(0, 9) · 1.27%</title></rect>
+<rect x="690" y="349" width="18" height="18" rx="3" fill="#312b4d"><title>(1, 9) · 3.81%</title></rect>
+<rect x="710" y="349" width="18" height="18" rx="3" fill="#352e53"><title>(2, 9) · 5.82%</title></rect>
+<rect x="730" y="349" width="18" height="18" rx="3" fill="#393159"><title>(3, 9) · 7.58%</title></rect>
+<rect x="750" y="349" width="18" height="18" rx="3" fill="#443a6b"><title>(4, 9) · 13.10%</title></rect>
+<rect x="790" y="349" width="18" height="18" rx="3" fill="#87b0d3"><title>(6, 9) · 61.47%</title></rect>
+<rect x="810" y="349" width="18" height="18" rx="3" fill="#88d5c5"><title>(7, 9) · 76.93%</title></rect>
+<rect x="830" y="349" width="18" height="18" rx="3" fill="#87b7d0"><title>(8, 9) · 64.50%</title></rect>
+<rect x="850" y="349" width="18" height="18" rx="3" fill="#87abd3"><title>(9, 9) · 59.58%</title></rect>
+<rect x="870" y="349" width="18" height="18" rx="3" fill="#322c4f"><title>(10, 9) · 4.58%</title></rect>
+<rect x="670" y="369" width="18" height="18" rx="3" fill="#2a2642"><title>(0, 10) · 0.50%</title></rect>
+<rect x="690" y="369" width="18" height="18" rx="3" fill="#2c2745"><title>(1, 10) · 1.47%</title></rect>
+<rect x="710" y="369" width="18" height="18" rx="3" fill="#2e2947"><title>(2, 10) · 2.23%</title></rect>
+<rect x="730" y="369" width="18" height="18" rx="3" fill="#2e2948"><title>(3, 10) · 2.57%</title></rect>
+<rect x="750" y="369" width="18" height="18" rx="3" fill="#332d50"><title>(4, 10) · 4.92%</title></rect>
+<rect x="790" y="369" width="18" height="18" rx="3" fill="#5f4f91"><title>(6, 10) · 25.39%</title></rect>
+<rect x="810" y="369" width="18" height="18" rx="3" fill="#453b6e"><title>(7, 10) · 13.85%</title></rect>
+<rect x="830" y="369" width="18" height="18" rx="3" fill="#332d51"><title>(8, 10) · 5.01%</title></rect>
+<rect x="850" y="369" width="18" height="18" rx="3" fill="#373057"><title>(9, 10) · 6.83%</title></rect>
+<rect x="870" y="369" width="18" height="18" rx="3" fill="#2c2846"><title>(10, 10) · 1.69%</title></rect>
+<text x="36" y="431" text-anchor="start" fill="#c5c6d7" font-weight="620" font-size="19">Selected set</text>
+<path d="M193 425H922" stroke="#333548"/>
+<rect x="70" y="449" width="18" height="18" rx="3" fill="#6b589f"><title>(0, 0) · 30.51%</title></rect>
+<rect x="90" y="449" width="18" height="18" rx="3" fill="#8169b9"><title>(1, 0) · 39.79%</title></rect>
+<rect x="110" y="449" width="18" height="18" rx="3" fill="#8380c3"><title>(2, 0) · 47.01%</title></rect>
+<rect x="130" y="449" width="18" height="18" rx="3" fill="#837dc2"><title>(3, 0) · 45.89%</title></rect>
+<rect x="150" y="449" width="18" height="18" rx="3" fill="#605093"><title>(4, 0) · 25.93%</title></rect>
+<rect x="190" y="449" width="18" height="18" rx="3" fill="#594a8a"><title>(6, 0) · 22.81%</title></rect>
+<rect x="210" y="449" width="18" height="18" rx="3" fill="#5b4c8d"><title>(7, 0) · 23.96%</title></rect>
+<rect x="230" y="449" width="18" height="18" rx="3" fill="#574988"><title>(8, 0) · 22.28%</title></rect>
+<rect x="250" y="449" width="18" height="18" rx="3" fill="#584a89"><title>(9, 0) · 22.60%</title></rect>
+<rect x="270" y="449" width="18" height="18" rx="3" fill="#4b4077"><title>(10, 0) · 16.64%</title></rect>
+<rect x="70" y="469" width="18" height="18" rx="3" fill="#8490c9"><title>(0, 1) · 51.59%</title></rect>
+<rect x="90" y="469" width="18" height="18" rx="3" fill="#87b0d3"><title>(1, 1) · 61.60%</title></rect>
+<rect x="110" y="469" width="18" height="18" rx="3" fill="#b1e9c2"><title>(2, 1) · 90.20%</title></rect>
+<rect x="130" y="469" width="18" height="18" rx="3" fill="#87c1cc"><title>(3, 1) · 68.51%</title></rect>
+<rect x="150" y="469" width="18" height="18" rx="3" fill="#69579d"><title>(4, 1) · 29.78%</title></rect>
+<circle cx="179" cy="478" r="3" fill="#454657"/>
+<rect x="190" y="469" width="18" height="18" rx="3" fill="#66549a"><title>(6, 1) · 28.48%</title></rect>
+<rect x="210" y="469" width="18" height="18" rx="3" fill="#655499"><title>(7, 1) · 28.17%</title></rect>
+<rect x="230" y="469" width="18" height="18" rx="3" fill="#69579e"><title>(8, 1) · 29.88%</title></rect>
+<rect x="250" y="469" width="18" height="18" rx="3" fill="#5d4d8f"><title>(9, 1) · 24.56%</title></rect>
+<rect x="270" y="469" width="18" height="18" rx="3" fill="#564886"><title>(10, 1) · 21.54%</title></rect>
+<rect x="70" y="489" width="18" height="18" rx="3" fill="#c1eec2"><title>(0, 2) · 94.17%</title></rect>
+<rect x="90" y="489" width="18" height="18" rx="3" fill="#d3f4c2"><title>(1, 2) · 98.86%</title></rect>
+<rect x="110" y="489" width="18" height="18" rx="3" fill="#cef2c2"><title>(2, 2) · 97.62%</title></rect>
+<rect x="130" y="489" width="18" height="18" rx="3" fill="#88c9c9"><title>(3, 2) · 71.76%</title></rect>
+<rect x="150" y="489" width="18" height="18" rx="3" fill="#88d1c6"><title>(4, 2) · 75.07%</title></rect>
+<rect x="190" y="489" width="18" height="18" rx="3" fill="#655499"><title>(6, 2) · 28.06%</title></rect>
+<rect x="210" y="489" width="18" height="18" rx="3" fill="#625194"><title>(7, 2) · 26.60%</title></rect>
+<rect x="230" y="489" width="18" height="18" rx="3" fill="#5f4f92"><title>(8, 2) · 25.69%</title></rect>
+<rect x="250" y="489" width="18" height="18" rx="3" fill="#635296"><title>(9, 2) · 27.21%</title></rect>
+<rect x="270" y="489" width="18" height="18" rx="3" fill="#574988"><title>(10, 2) · 22.28%</title></rect>
+<rect x="70" y="509" width="18" height="18" rx="3" fill="#d8f5c2"><title>(0, 3) · 99.95%</title></rect>
+<rect x="90" y="509" width="18" height="18" rx="3" fill="#d8f5c2"><title>(1, 3) · 100.00%</title></rect>
+<rect x="110" y="509" width="18" height="18" rx="3" fill="#9be3c2"><title>(2, 3) · 84.69%</title></rect>
+<rect x="130" y="509" width="18" height="18" rx="3" fill="#d8f5c2"><title>(3, 3) · 99.98%</title></rect>
+<rect x="150" y="509" width="18" height="18" rx="3" fill="#88cfc7"><title>(4, 3) · 74.20%</title></rect>
+<rect x="190" y="509" width="18" height="18" rx="3" fill="#5c4d8e"><title>(6, 3) · 24.28%</title></rect>
+<rect x="210" y="509" width="18" height="18" rx="3" fill="#584989"><title>(7, 3) · 22.37%</title></rect>
+<rect x="230" y="509" width="18" height="18" rx="3" fill="#625195"><title>(8, 3) · 26.63%</title></rect>
+<rect x="250" y="509" width="18" height="18" rx="3" fill="#615093"><title>(9, 3) · 26.18%</title></rect>
+<rect x="270" y="509" width="18" height="18" rx="3" fill="#564887"><title>(10, 3) · 21.85%</title></rect>
+<rect x="70" y="529" width="18" height="18" rx="3" fill="#d6f4c2"><title>(0, 4) · 99.41%</title></rect>
+<rect x="90" y="529" width="18" height="18" rx="3" fill="#d8f5c2"><title>(1, 4) · 100.00%</title></rect>
+<rect x="110" y="529" width="18" height="18" rx="3" fill="#d8f5c2"><title>(2, 4) · 99.94%</title></rect>
+<rect x="130" y="529" width="18" height="18" rx="3" fill="#d4f4c2"><title>(3, 4) · 98.98%</title></rect>
+<rect x="150" y="529" width="18" height="18" rx="3" fill="#88d3c6"><title>(4, 4) · 75.77%</title></rect>
+<rect x="190" y="529" width="18" height="18" rx="3" fill="#4b4077"><title>(6, 4) · 16.68%</title></rect>
+<rect x="210" y="529" width="18" height="18" rx="3" fill="#574988"><title>(7, 4) · 22.30%</title></rect>
+<rect x="230" y="529" width="18" height="18" rx="3" fill="#5e4e90"><title>(8, 4) · 25.14%</title></rect>
+<rect x="250" y="529" width="18" height="18" rx="3" fill="#564887"><title>(9, 4) · 21.64%</title></rect>
+<rect x="270" y="529" width="18" height="18" rx="3" fill="#4c4179"><title>(10, 4) · 17.21%</title></rect>
+<circle cx="99" cy="558" r="7" fill="#ffcd78"/>
+<circle cx="239" cy="558" r="3" fill="#454657"/>
+<rect x="70" y="569" width="18" height="18" rx="3" fill="#d8f5c2"><title>(0, 6) · 100.00%</title></rect>
+<rect x="90" y="569" width="18" height="18" rx="3" fill="#d8f5c2"><title>(1, 6) · 100.00%</title></rect>
+<rect x="110" y="569" width="18" height="18" rx="3" fill="#d8f5c2"><title>(2, 6) · 99.97%</title></rect>
+<rect x="130" y="569" width="18" height="18" rx="3" fill="#d8f5c2"><title>(3, 6) · 99.99%</title></rect>
+<rect x="150" y="569" width="18" height="18" rx="3" fill="#88cbc9"><title>(4, 6) · 72.72%</title></rect>
+<rect x="190" y="569" width="18" height="18" rx="3" fill="#5f4f91"><title>(6, 6) · 25.46%</title></rect>
+<rect x="210" y="569" width="18" height="18" rx="3" fill="#67559b"><title>(7, 6) · 29.00%</title></rect>
+<rect x="230" y="569" width="18" height="18" rx="3" fill="#5d4e90"><title>(8, 6) · 24.86%</title></rect>
+<rect x="250" y="569" width="18" height="18" rx="3" fill="#534683"><title>(9, 6) · 20.47%</title></rect>
+<rect x="270" y="569" width="18" height="18" rx="3" fill="#4c4179"><title>(10, 6) · 17.28%</title></rect>
+<rect x="70" y="589" width="18" height="18" rx="3" fill="#d8f5c2"><title>(0, 7) · 99.95%</title></rect>
+<rect x="90" y="589" width="18" height="18" rx="3" fill="#d8f5c2"><title>(1, 7) · 100.00%</title></rect>
+<rect x="110" y="589" width="18" height="18" rx="3" fill="#d4f4c2"><title>(2, 7) · 98.94%</title></rect>
+<rect x="130" y="589" width="18" height="18" rx="3" fill="#c5efc2"><title>(3, 7) · 95.13%</title></rect>
+<rect x="150" y="589" width="18" height="18" rx="3" fill="#88d8c4"><title>(4, 7) · 77.86%</title></rect>
+<rect x="190" y="589" width="18" height="18" rx="3" fill="#655499"><title>(6, 7) · 28.26%</title></rect>
+<rect x="210" y="589" width="18" height="18" rx="3" fill="#735ea9"><title>(7, 7) · 33.83%</title></rect>
+<rect x="230" y="589" width="18" height="18" rx="3" fill="#635297"><title>(8, 7) · 27.37%</title></rect>
+<rect x="250" y="589" width="18" height="18" rx="3" fill="#68569c"><title>(9, 7) · 29.35%</title></rect>
+<rect x="270" y="589" width="18" height="18" rx="3" fill="#594a8a"><title>(10, 7) · 22.90%</title></rect>
+<rect x="70" y="609" width="18" height="18" rx="3" fill="#d6f4c2"><title>(0, 8) · 99.44%</title></rect>
+<rect x="90" y="609" width="18" height="18" rx="3" fill="#d6f5c2"><title>(1, 8) · 99.59%</title></rect>
+<rect x="110" y="609" width="18" height="18" rx="3" fill="#d8f5c2"><title>(2, 8) · 99.92%</title></rect>
+<rect x="130" y="609" width="18" height="18" rx="3" fill="#cff2c2"><title>(3, 8) · 97.87%</title></rect>
+<rect x="150" y="609" width="18" height="18" rx="3" fill="#88c5cb"><title>(4, 8) · 70.08%</title></rect>
+<circle cx="179" cy="618" r="3" fill="#454657"/>
+<rect x="190" y="609" width="18" height="18" rx="3" fill="#6a579e"><title>(6, 8) · 30.17%</title></rect>
+<rect x="210" y="609" width="18" height="18" rx="3" fill="#7a64b2"><title>(7, 8) · 37.10%</title></rect>
+<rect x="230" y="609" width="18" height="18" rx="3" fill="#6a579e"><title>(8, 8) · 30.12%</title></rect>
+<rect x="250" y="609" width="18" height="18" rx="3" fill="#604f92"><title>(9, 8) · 25.76%</title></rect>
+<rect x="270" y="609" width="18" height="18" rx="3" fill="#554785"><title>(10, 8) · 21.24%</title></rect>
+<rect x="70" y="629" width="18" height="18" rx="3" fill="#848fc9"><title>(0, 9) · 51.42%</title></rect>
+<rect x="90" y="629" width="18" height="18" rx="3" fill="#88d3c6"><title>(1, 9) · 75.99%</title></rect>
+<rect x="110" y="629" width="18" height="18" rx="3" fill="#88cac9"><title>(2, 9) · 72.19%</title></rect>
+<rect x="130" y="629" width="18" height="18" rx="3" fill="#87bacf"><title>(3, 9) · 65.79%</title></rect>
+<rect x="150" y="629" width="18" height="18" rx="3" fill="#8594cb"><title>(4, 9) · 52.83%</title></rect>
+<rect x="190" y="629" width="18" height="18" rx="3" fill="#705ca6"><title>(6, 9) · 32.87%</title></rect>
+<rect x="210" y="629" width="18" height="18" rx="3" fill="#67559b"><title>(7, 9) · 29.10%</title></rect>
+<rect x="230" y="629" width="18" height="18" rx="3" fill="#725ea9"><title>(8, 9) · 33.79%</title></rect>
+<rect x="250" y="629" width="18" height="18" rx="3" fill="#5c4d8e"><title>(9, 9) · 24.31%</title></rect>
+<rect x="270" y="629" width="18" height="18" rx="3" fill="#564887"><title>(10, 9) · 21.67%</title></rect>
+<rect x="70" y="649" width="18" height="18" rx="3" fill="#68569d"><title>(0, 10) · 29.49%</title></rect>
+<rect x="90" y="649" width="18" height="18" rx="3" fill="#6f5ba4"><title>(1, 10) · 32.30%</title></rect>
+<rect x="110" y="649" width="18" height="18" rx="3" fill="#645397"><title>(2, 10) · 27.59%</title></rect>
+<rect x="130" y="649" width="18" height="18" rx="3" fill="#837dc2"><title>(3, 10) · 46.11%</title></rect>
+<rect x="150" y="649" width="18" height="18" rx="3" fill="#5f4f92"><title>(4, 10) · 25.59%</title></rect>
+<rect x="190" y="649" width="18" height="18" rx="3" fill="#5c4d8e"><title>(6, 10) · 24.37%</title></rect>
+<rect x="210" y="649" width="18" height="18" rx="3" fill="#6a589f"><title>(7, 10) · 30.30%</title></rect>
+<rect x="230" y="649" width="18" height="18" rx="3" fill="#5d4d8f"><title>(8, 10) · 24.72%</title></rect>
+<rect x="250" y="649" width="18" height="18" rx="3" fill="#544785"><title>(9, 10) · 20.93%</title></rect>
+<rect x="270" y="649" width="18" height="18" rx="3" fill="#4f437d"><title>(10, 10) · 18.56%</title></rect>
+<rect x="370" y="449" width="18" height="18" rx="3" fill="#625295"><title>(0, 0) · 26.96%</title></rect>
+<rect x="390" y="449" width="18" height="18" rx="3" fill="#68569c"><title>(1, 0) · 29.21%</title></rect>
+<rect x="410" y="449" width="18" height="18" rx="3" fill="#6d5aa3"><title>(2, 0) · 31.63%</title></rect>
+<rect x="430" y="449" width="18" height="18" rx="3" fill="#6f5ba5"><title>(3, 0) · 32.32%</title></rect>
+<rect x="450" y="449" width="18" height="18" rx="3" fill="#7e67b7"><title>(4, 0) · 38.89%</title></rect>
+<rect x="490" y="449" width="18" height="18" rx="3" fill="#8169ba"><title>(6, 0) · 39.92%</title></rect>
+<rect x="510" y="449" width="18" height="18" rx="3" fill="#735ea9"><title>(7, 0) · 34.04%</title></rect>
+<rect x="530" y="449" width="18" height="18" rx="3" fill="#6a579e"><title>(8, 0) · 30.02%</title></rect>
+<rect x="550" y="449" width="18" height="18" rx="3" fill="#655499"><title>(9, 0) · 28.18%</title></rect>
+<rect x="570" y="449" width="18" height="18" rx="3" fill="#605093"><title>(10, 0) · 26.14%</title></rect>
+<rect x="370" y="469" width="18" height="18" rx="3" fill="#665499"><title>(0, 1) · 28.31%</title></rect>
+<rect x="390" y="469" width="18" height="18" rx="3" fill="#6c59a1"><title>(1, 1) · 30.92%</title></rect>
+<rect x="410" y="469" width="18" height="18" rx="3" fill="#6e5aa3"><title>(2, 1) · 31.82%</title></rect>
+<rect x="430" y="469" width="18" height="18" rx="3" fill="#816dbc"><title>(3, 1) · 41.21%</title></rect>
+<rect x="450" y="469" width="18" height="18" rx="3" fill="#837ac1"><title>(4, 1) · 45.17%</title></rect>
+<circle cx="479" cy="478" r="3" fill="#454657"/>
+<rect x="490" y="469" width="18" height="18" rx="3" fill="#837bc1"><title>(6, 1) · 45.24%</title></rect>
+<rect x="510" y="469" width="18" height="18" rx="3" fill="#837ac1"><title>(7, 1) · 45.03%</title></rect>
+<rect x="530" y="469" width="18" height="18" rx="3" fill="#7862af"><title>(8, 1) · 36.19%</title></rect>
+<rect x="550" y="469" width="18" height="18" rx="3" fill="#715da7"><title>(9, 1) · 33.09%</title></rect>
+<rect x="570" y="469" width="18" height="18" rx="3" fill="#635297"><title>(10, 1) · 27.35%</title></rect>
+<rect x="370" y="489" width="18" height="18" rx="3" fill="#6c59a1"><title>(0, 2) · 31.08%</title></rect>
+<rect x="390" y="489" width="18" height="18" rx="3" fill="#6e5ba4"><title>(1, 2) · 32.00%</title></rect>
+<rect x="410" y="489" width="18" height="18" rx="3" fill="#725ea8"><title>(2, 2) · 33.72%</title></rect>
+<rect x="430" y="489" width="18" height="18" rx="3" fill="#7660ad"><title>(3, 2) · 35.20%</title></rect>
+<rect x="450" y="489" width="18" height="18" rx="3" fill="#7e67b7"><title>(4, 2) · 38.91%</title></rect>
+<rect x="490" y="489" width="18" height="18" rx="3" fill="#7862af"><title>(6, 2) · 36.20%</title></rect>
+<rect x="510" y="489" width="18" height="18" rx="3" fill="#7f67b7"><title>(7, 2) · 39.02%</title></rect>
+<rect x="530" y="489" width="18" height="18" rx="3" fill="#7a64b2"><title>(8, 2) · 37.05%</title></rect>
+<rect x="550" y="489" width="18" height="18" rx="3" fill="#6e5aa3"><title>(9, 2) · 31.79%</title></rect>
+<rect x="570" y="489" width="18" height="18" rx="3" fill="#645398"><title>(10, 2) · 27.84%</title></rect>
+<rect x="370" y="509" width="18" height="18" rx="3" fill="#6c59a1"><title>(0, 3) · 30.95%</title></rect>
+<rect x="390" y="509" width="18" height="18" rx="3" fill="#826fbc"><title>(1, 3) · 41.87%</title></rect>
+<rect x="410" y="509" width="18" height="18" rx="3" fill="#7963b0"><title>(2, 3) · 36.48%</title></rect>
+<rect x="430" y="509" width="18" height="18" rx="3" fill="#7560ab"><title>(3, 3) · 34.78%</title></rect>
+<rect x="450" y="509" width="18" height="18" rx="3" fill="#6f5ba4"><title>(4, 3) · 32.29%</title></rect>
+<rect x="490" y="509" width="18" height="18" rx="3" fill="#7b64b3"><title>(6, 3) · 37.43%</title></rect>
+<rect x="510" y="509" width="18" height="18" rx="3" fill="#7761ae"><title>(7, 3) · 35.57%</title></rect>
+<rect x="530" y="509" width="18" height="18" rx="3" fill="#8277c0"><title>(8, 3) · 44.30%</title></rect>
+<rect x="550" y="509" width="18" height="18" rx="3" fill="#745faa"><title>(9, 3) · 34.46%</title></rect>
+<rect x="570" y="509" width="18" height="18" rx="3" fill="#66549a"><title>(10, 3) · 28.61%</title></rect>
+<rect x="370" y="529" width="18" height="18" rx="3" fill="#7e66b6"><title>(0, 4) · 38.57%</title></rect>
+<rect x="390" y="529" width="18" height="18" rx="3" fill="#8272be"><title>(1, 4) · 42.75%</title></rect>
+<rect x="410" y="529" width="18" height="18" rx="3" fill="#7e67b7"><title>(2, 4) · 38.82%</title></rect>
+<rect x="430" y="529" width="18" height="18" rx="3" fill="#745faa"><title>(3, 4) · 34.39%</title></rect>
+<rect x="450" y="529" width="18" height="18" rx="3" fill="#605093"><title>(4, 4) · 26.10%</title></rect>
+<rect x="490" y="529" width="18" height="18" rx="3" fill="#7c65b4"><title>(6, 4) · 37.91%</title></rect>
+<rect x="510" y="529" width="18" height="18" rx="3" fill="#7b65b3"><title>(7, 4) · 37.53%</title></rect>
+<rect x="530" y="529" width="18" height="18" rx="3" fill="#8486c5"><title>(8, 4) · 48.69%</title></rect>
+<rect x="550" y="529" width="18" height="18" rx="3" fill="#8169ba"><title>(9, 4) · 39.93%</title></rect>
+<rect x="570" y="529" width="18" height="18" rx="3" fill="#6c59a1"><title>(10, 4) · 30.91%</title></rect>
+<circle cx="399" cy="558" r="3" fill="#454657"/>
+<circle cx="539" cy="558" r="3" fill="#454657"/>
+<rect x="370" y="569" width="18" height="18" rx="3" fill="#816cbb"><title>(0, 6) · 40.90%</title></rect>
+<rect x="390" y="569" width="18" height="18" rx="3" fill="#8272be"><title>(1, 6) · 42.75%</title></rect>
+<rect x="410" y="569" width="18" height="18" rx="3" fill="#8068b8"><title>(2, 6) · 39.39%</title></rect>
+<rect x="430" y="569" width="18" height="18" rx="3" fill="#715da7"><title>(3, 6) · 33.20%</title></rect>
+<rect x="450" y="569" width="18" height="18" rx="3" fill="#7660ad"><title>(4, 6) · 35.27%</title></rect>
+<rect x="490" y="569" width="18" height="18" rx="3" fill="#816cbb"><title>(6, 6) · 40.76%</title></rect>
+<rect x="510" y="569" width="18" height="18" rx="3" fill="#837bc1"><title>(7, 6) · 45.44%</title></rect>
+<rect x="530" y="569" width="18" height="18" rx="3" fill="#848ec9"><title>(8, 6) · 51.18%</title></rect>
+<rect x="550" y="569" width="18" height="18" rx="3" fill="#8276bf"><title>(9, 6) · 43.98%</title></rect>
+<rect x="570" y="569" width="18" height="18" rx="3" fill="#6a579f"><title>(10, 6) · 30.21%</title></rect>
+<rect x="370" y="589" width="18" height="18" rx="3" fill="#715da7"><title>(0, 7) · 33.39%</title></rect>
+<rect x="390" y="589" width="18" height="18" rx="3" fill="#8270bd"><title>(1, 7) · 42.05%</title></rect>
+<rect x="410" y="589" width="18" height="18" rx="3" fill="#7560ab"><title>(2, 7) · 34.74%</title></rect>
+<rect x="430" y="589" width="18" height="18" rx="3" fill="#7560ac"><title>(3, 7) · 34.92%</title></rect>
+<rect x="450" y="589" width="18" height="18" rx="3" fill="#8068b9"><title>(4, 7) · 39.72%</title></rect>
+<rect x="490" y="589" width="18" height="18" rx="3" fill="#8277bf"><title>(6, 7) · 44.09%</title></rect>
+<rect x="510" y="589" width="18" height="18" rx="3" fill="#7f68b8"><title>(7, 7) · 39.28%</title></rect>
+<rect x="530" y="589" width="18" height="18" rx="3" fill="#8279c0"><title>(8, 7) · 44.88%</title></rect>
+<rect x="550" y="589" width="18" height="18" rx="3" fill="#715ca6"><title>(9, 7) · 32.99%</title></rect>
+<rect x="570" y="589" width="18" height="18" rx="3" fill="#6d5aa2"><title>(10, 7) · 31.51%</title></rect>
+<rect x="370" y="609" width="18" height="18" rx="3" fill="#6d5aa2"><title>(0, 8) · 31.46%</title></rect>
+<rect x="390" y="609" width="18" height="18" rx="3" fill="#725da8"><title>(1, 8) · 33.42%</title></rect>
+<rect x="410" y="609" width="18" height="18" rx="3" fill="#7761ae"><title>(2, 8) · 35.79%</title></rect>
+<rect x="430" y="609" width="18" height="18" rx="3" fill="#7c66b5"><title>(3, 8) · 38.06%</title></rect>
+<rect x="450" y="609" width="18" height="18" rx="3" fill="#8382c4"><title>(4, 8) · 47.50%</title></rect>
+<circle cx="479" cy="618" r="3" fill="#454657"/>
+<rect x="490" y="609" width="18" height="18" rx="3" fill="#848cc8"><title>(6, 8) · 50.48%</title></rect>
+<rect x="510" y="609" width="18" height="18" rx="3" fill="#826fbc"><title>(7, 8) · 41.67%</title></rect>
+<rect x="530" y="609" width="18" height="18" rx="3" fill="#826fbc"><title>(8, 8) · 41.79%</title></rect>
+<rect x="550" y="609" width="18" height="18" rx="3" fill="#705ca6"><title>(9, 8) · 32.81%</title></rect>
+<rect x="570" y="609" width="18" height="18" rx="3" fill="#67559b"><title>(10, 8) · 29.07%</title></rect>
+<rect x="370" y="629" width="18" height="18" rx="3" fill="#66559a"><title>(0, 9) · 28.62%</title></rect>
+<rect x="390" y="629" width="18" height="18" rx="3" fill="#6a579f"><title>(1, 9) · 30.27%</title></rect>
+<rect x="410" y="629" width="18" height="18" rx="3" fill="#6d5aa2"><title>(2, 9) · 31.59%</title></rect>
+<rect x="430" y="629" width="18" height="18" rx="3" fill="#7660ad"><title>(3, 9) · 35.20%</title></rect>
+<rect x="450" y="629" width="18" height="18" rx="3" fill="#837bc1"><title>(4, 9) · 45.32%</title></rect>
+<rect x="490" y="629" width="18" height="18" rx="3" fill="#7d66b5"><title>(6, 9) · 38.34%</title></rect>
+<rect x="510" y="629" width="18" height="18" rx="3" fill="#7a63b1"><title>(7, 9) · 36.88%</title></rect>
+<rect x="530" y="629" width="18" height="18" rx="3" fill="#705ca6"><title>(8, 9) · 32.94%</title></rect>
+<rect x="550" y="629" width="18" height="18" rx="3" fill="#6c59a1"><title>(9, 9) · 31.09%</title></rect>
+<rect x="570" y="629" width="18" height="18" rx="3" fill="#625195"><title>(10, 9) · 26.71%</title></rect>
+<rect x="370" y="649" width="18" height="18" rx="3" fill="#5c4d8e"><title>(0, 10) · 24.28%</title></rect>
+<rect x="390" y="649" width="18" height="18" rx="3" fill="#625296"><title>(1, 10) · 26.97%</title></rect>
+<rect x="410" y="649" width="18" height="18" rx="3" fill="#6c59a1"><title>(2, 10) · 31.01%</title></rect>
+<rect x="430" y="649" width="18" height="18" rx="3" fill="#6c59a1"><title>(3, 10) · 31.08%</title></rect>
+<rect x="450" y="649" width="18" height="18" rx="3" fill="#66559a"><title>(4, 10) · 28.67%</title></rect>
+<rect x="490" y="649" width="18" height="18" rx="3" fill="#6f5ba4"><title>(6, 10) · 32.19%</title></rect>
+<rect x="510" y="649" width="18" height="18" rx="3" fill="#6e5ba4"><title>(7, 10) · 32.04%</title></rect>
+<rect x="530" y="649" width="18" height="18" rx="3" fill="#655398"><title>(8, 10) · 28.03%</title></rect>
+<rect x="550" y="649" width="18" height="18" rx="3" fill="#645398"><title>(9, 10) · 27.70%</title></rect>
+<rect x="570" y="649" width="18" height="18" rx="3" fill="#5f4f91"><title>(10, 10) · 25.45%</title></rect>
+<rect x="670" y="449" width="18" height="18" rx="3" fill="#50437e"><title>(0, 0) · 18.78%</title></rect>
+<rect x="690" y="449" width="18" height="18" rx="3" fill="#5a4b8c"><title>(1, 0) · 23.58%</title></rect>
+<rect x="710" y="449" width="18" height="18" rx="3" fill="#50437e"><title>(2, 0) · 18.84%</title></rect>
+<rect x="730" y="449" width="18" height="18" rx="3" fill="#5f4f92"><title>(3, 0) · 25.69%</title></rect>
+<rect x="750" y="449" width="18" height="18" rx="3" fill="#635296"><title>(4, 0) · 27.30%</title></rect>
+<rect x="790" y="449" width="18" height="18" rx="3" fill="#725da8"><title>(6, 0) · 33.56%</title></rect>
+<rect x="810" y="449" width="18" height="18" rx="3" fill="#7e66b6"><title>(7, 0) · 38.54%</title></rect>
+<rect x="830" y="449" width="18" height="18" rx="3" fill="#827ac0"><title>(8, 0) · 44.98%</title></rect>
+<rect x="850" y="449" width="18" height="18" rx="3" fill="#483d72"><title>(9, 0) · 15.17%</title></rect>
+<rect x="870" y="449" width="18" height="18" rx="3" fill="#4e427b"><title>(10, 0) · 17.92%</title></rect>
+<rect x="670" y="469" width="18" height="18" rx="3" fill="#5c4d8e"><title>(0, 1) · 24.24%</title></rect>
+<rect x="690" y="469" width="18" height="18" rx="3" fill="#5c4d8e"><title>(1, 1) · 24.25%</title></rect>
+<rect x="710" y="469" width="18" height="18" rx="3" fill="#6b58a0"><title>(2, 1) · 30.65%</title></rect>
+<rect x="730" y="469" width="18" height="18" rx="3" fill="#745faa"><title>(3, 1) · 34.29%</title></rect>
+<rect x="750" y="469" width="18" height="18" rx="3" fill="#68569d"><title>(4, 1) · 29.47%</title></rect>
+<circle cx="779" cy="478" r="3" fill="#454657"/>
+<rect x="790" y="469" width="18" height="18" rx="3" fill="#87b9cf"><title>(6, 1) · 65.50%</title></rect>
+<rect x="810" y="469" width="18" height="18" rx="3" fill="#a6e6c2"><title>(7, 1) · 87.44%</title></rect>
+<rect x="830" y="469" width="18" height="18" rx="3" fill="#88cfc7"><title>(8, 1) · 74.16%</title></rect>
+<rect x="850" y="469" width="18" height="18" rx="3" fill="#88dac3"><title>(9, 1) · 78.84%</title></rect>
+<rect x="870" y="469" width="18" height="18" rx="3" fill="#725ea8"><title>(10, 1) · 33.62%</title></rect>
+<rect x="670" y="489" width="18" height="18" rx="3" fill="#4f437e"><title>(0, 2) · 18.75%</title></rect>
+<rect x="690" y="489" width="18" height="18" rx="3" fill="#615194"><title>(1, 2) · 26.45%</title></rect>
+<rect x="710" y="489" width="18" height="18" rx="3" fill="#725da8"><title>(2, 2) · 33.49%</title></rect>
+<rect x="730" y="489" width="18" height="18" rx="3" fill="#7a64b2"><title>(3, 2) · 37.06%</title></rect>
+<rect x="750" y="489" width="18" height="18" rx="3" fill="#5e4f91"><title>(4, 2) · 25.30%</title></rect>
+<rect x="790" y="489" width="18" height="18" rx="3" fill="#89ddc2"><title>(6, 2) · 80.21%</title></rect>
+<rect x="810" y="489" width="18" height="18" rx="3" fill="#ccf1c2"><title>(7, 2) · 97.02%</title></rect>
+<rect x="830" y="489" width="18" height="18" rx="3" fill="#d1f3c2"><title>(8, 2) · 98.22%</title></rect>
+<rect x="850" y="489" width="18" height="18" rx="3" fill="#d2f3c2"><title>(9, 2) · 98.41%</title></rect>
+<rect x="870" y="489" width="18" height="18" rx="3" fill="#87b2d2"><title>(10, 2) · 62.53%</title></rect>
+<rect x="670" y="509" width="18" height="18" rx="3" fill="#5e4e90"><title>(0, 3) · 25.00%</title></rect>
+<rect x="690" y="509" width="18" height="18" rx="3" fill="#5c4d8e"><title>(1, 3) · 24.22%</title></rect>
+<rect x="710" y="509" width="18" height="18" rx="3" fill="#645398"><title>(2, 3) · 27.79%</title></rect>
+<rect x="730" y="509" width="18" height="18" rx="3" fill="#705ca5"><title>(3, 3) · 32.60%</title></rect>
+<rect x="750" y="509" width="18" height="18" rx="3" fill="#7862af"><title>(4, 3) · 36.15%</title></rect>
+<rect x="790" y="509" width="18" height="18" rx="3" fill="#b5ebc2"><title>(6, 3) · 91.37%</title></rect>
+<rect x="810" y="509" width="18" height="18" rx="3" fill="#d7f5c2"><title>(7, 3) · 99.77%</title></rect>
+<rect x="830" y="509" width="18" height="18" rx="3" fill="#d8f5c2"><title>(8, 3) · 99.98%</title></rect>
+<rect x="850" y="509" width="18" height="18" rx="3" fill="#d1f3c2"><title>(9, 3) · 98.36%</title></rect>
+<rect x="870" y="509" width="18" height="18" rx="3" fill="#b0e9c2"><title>(10, 3) · 90.10%</title></rect>
+<rect x="670" y="529" width="18" height="18" rx="3" fill="#4c4079"><title>(0, 4) · 17.15%</title></rect>
+<rect x="690" y="529" width="18" height="18" rx="3" fill="#5f4f91"><title>(1, 4) · 25.46%</title></rect>
+<rect x="710" y="529" width="18" height="18" rx="3" fill="#5a4b8c"><title>(2, 4) · 23.41%</title></rect>
+<rect x="730" y="529" width="18" height="18" rx="3" fill="#574988"><title>(3, 4) · 22.20%</title></rect>
+<rect x="750" y="529" width="18" height="18" rx="3" fill="#473c70"><title>(4, 4) · 14.61%</title></rect>
+<rect x="790" y="529" width="18" height="18" rx="3" fill="#b6ebc2"><title>(6, 4) · 91.49%</title></rect>
+<rect x="810" y="529" width="18" height="18" rx="3" fill="#d8f5c2"><title>(7, 4) · 100.00%</title></rect>
+<rect x="830" y="529" width="18" height="18" rx="3" fill="#d8f5c2"><title>(8, 4) · 100.00%</title></rect>
+<rect x="850" y="529" width="18" height="18" rx="3" fill="#d0f2c2"><title>(9, 4) · 97.88%</title></rect>
+<rect x="870" y="529" width="18" height="18" rx="3" fill="#d7f5c2"><title>(10, 4) · 99.85%</title></rect>
+<circle cx="699" cy="558" r="3" fill="#454657"/>
+<circle cx="839" cy="558" r="7" fill="#ffcd78"/>
+<rect x="670" y="569" width="18" height="18" rx="3" fill="#50447f"><title>(0, 6) · 19.14%</title></rect>
+<rect x="690" y="569" width="18" height="18" rx="3" fill="#605093"><title>(1, 6) · 25.96%</title></rect>
+<rect x="710" y="569" width="18" height="18" rx="3" fill="#67559b"><title>(2, 6) · 28.99%</title></rect>
+<rect x="730" y="569" width="18" height="18" rx="3" fill="#564886"><title>(3, 6) · 21.53%</title></rect>
+<rect x="750" y="569" width="18" height="18" rx="3" fill="#5f4f91"><title>(4, 6) · 25.37%</title></rect>
+<rect x="790" y="569" width="18" height="18" rx="3" fill="#ccf1c2"><title>(6, 6) · 96.92%</title></rect>
+<rect x="810" y="569" width="18" height="18" rx="3" fill="#d8f5c2"><title>(7, 6) · 100.00%</title></rect>
+<rect x="830" y="569" width="18" height="18" rx="3" fill="#d7f5c2"><title>(8, 6) · 99.74%</title></rect>
+<rect x="850" y="569" width="18" height="18" rx="3" fill="#d3f4c2"><title>(9, 6) · 98.79%</title></rect>
+<rect x="870" y="569" width="18" height="18" rx="3" fill="#d8f5c2"><title>(10, 6) · 99.99%</title></rect>
+<rect x="670" y="589" width="18" height="18" rx="3" fill="#514581"><title>(0, 7) · 19.74%</title></rect>
+<rect x="690" y="589" width="18" height="18" rx="3" fill="#6b589f"><title>(1, 7) · 30.47%</title></rect>
+<rect x="710" y="589" width="18" height="18" rx="3" fill="#69579d"><title>(2, 7) · 29.72%</title></rect>
+<rect x="730" y="589" width="18" height="18" rx="3" fill="#6b58a0"><title>(3, 7) · 30.65%</title></rect>
+<rect x="750" y="589" width="18" height="18" rx="3" fill="#7e67b7"><title>(4, 7) · 38.87%</title></rect>
+<rect x="790" y="589" width="18" height="18" rx="3" fill="#cef2c2"><title>(6, 7) · 97.60%</title></rect>
+<rect x="810" y="589" width="18" height="18" rx="3" fill="#c7f0c2"><title>(7, 7) · 95.84%</title></rect>
+<rect x="830" y="589" width="18" height="18" rx="3" fill="#d8f5c2"><title>(8, 7) · 99.94%</title></rect>
+<rect x="850" y="589" width="18" height="18" rx="3" fill="#d8f5c2"><title>(9, 7) · 99.99%</title></rect>
+<rect x="870" y="589" width="18" height="18" rx="3" fill="#c2eec2"><title>(10, 7) · 94.54%</title></rect>
+<rect x="670" y="609" width="18" height="18" rx="3" fill="#584a8a"><title>(0, 8) · 22.69%</title></rect>
+<rect x="690" y="609" width="18" height="18" rx="3" fill="#655499"><title>(1, 8) · 28.14%</title></rect>
+<rect x="710" y="609" width="18" height="18" rx="3" fill="#7661ad"><title>(2, 8) · 35.43%</title></rect>
+<rect x="730" y="609" width="18" height="18" rx="3" fill="#848dc8"><title>(3, 8) · 50.68%</title></rect>
+<rect x="750" y="609" width="18" height="18" rx="3" fill="#8590c9"><title>(4, 8) · 51.68%</title></rect>
+<circle cx="779" cy="618" r="3" fill="#454657"/>
+<rect x="790" y="609" width="18" height="18" rx="3" fill="#8ddec2"><title>(6, 8) · 81.16%</title></rect>
+<rect x="810" y="609" width="18" height="18" rx="3" fill="#d7f5c2"><title>(7, 8) · 99.64%</title></rect>
+<rect x="830" y="609" width="18" height="18" rx="3" fill="#d8f5c2"><title>(8, 8) · 99.99%</title></rect>
+<rect x="850" y="609" width="18" height="18" rx="3" fill="#d4f4c2"><title>(9, 8) · 99.04%</title></rect>
+<rect x="870" y="609" width="18" height="18" rx="3" fill="#8598cc"><title>(10, 8) · 53.94%</title></rect>
+<rect x="670" y="629" width="18" height="18" rx="3" fill="#514480"><title>(0, 9) · 19.43%</title></rect>
+<rect x="690" y="629" width="18" height="18" rx="3" fill="#655499"><title>(1, 9) · 28.10%</title></rect>
+<rect x="710" y="629" width="18" height="18" rx="3" fill="#635296"><title>(2, 9) · 27.22%</title></rect>
+<rect x="730" y="629" width="18" height="18" rx="3" fill="#705ca6"><title>(3, 9) · 32.90%</title></rect>
+<rect x="750" y="629" width="18" height="18" rx="3" fill="#594a8a"><title>(4, 9) · 22.78%</title></rect>
+<rect x="790" y="629" width="18" height="18" rx="3" fill="#90dfc2"><title>(6, 9) · 81.97%</title></rect>
+<rect x="810" y="629" width="18" height="18" rx="3" fill="#88d1c6"><title>(7, 9) · 75.12%</title></rect>
+<rect x="830" y="629" width="18" height="18" rx="3" fill="#88c9c9"><title>(8, 9) · 71.70%</title></rect>
+<rect x="850" y="629" width="18" height="18" rx="3" fill="#88c9c9"><title>(9, 9) · 71.86%</title></rect>
+<rect x="870" y="629" width="18" height="18" rx="3" fill="#5d4d8f"><title>(10, 9) · 24.70%</title></rect>
+<rect x="670" y="649" width="18" height="18" rx="3" fill="#493e73"><title>(0, 10) · 15.48%</title></rect>
+<rect x="690" y="649" width="18" height="18" rx="3" fill="#5a4b8c"><title>(1, 10) · 23.41%</title></rect>
+<rect x="710" y="649" width="18" height="18" rx="3" fill="#725ea9"><title>(2, 10) · 33.81%</title></rect>
+<rect x="730" y="649" width="18" height="18" rx="3" fill="#574987"><title>(3, 10) · 21.95%</title></rect>
+<rect x="750" y="649" width="18" height="18" rx="3" fill="#6f5ba4"><title>(4, 10) · 32.19%</title></rect>
+<rect x="790" y="649" width="18" height="18" rx="3" fill="#8068b8"><title>(6, 10) · 39.40%</title></rect>
+<rect x="810" y="649" width="18" height="18" rx="3" fill="#8069b9"><title>(7, 10) · 39.77%</title></rect>
+<rect x="830" y="649" width="18" height="18" rx="3" fill="#5a4b8c"><title>(8, 10) · 23.42%</title></rect>
+<rect x="850" y="649" width="18" height="18" rx="3" fill="#8276bf"><title>(9, 10) · 43.75%</title></rect>
+<rect x="870" y="649" width="18" height="18" rx="3" fill="#705ca6"><title>(10, 10) · 32.85%</title></rect>
+<circle cx="52" cy="724" r="8" fill="#ffcd78"/>
+<text x="72" y="730" text-anchor="start" fill="#e4e4ee" font-weight="500" font-size="18">Previous goal</text>
+<rect x="341" y="715" width="5.2" height="18" fill="#292540"/>
+<rect x="346" y="715" width="5.2" height="18" fill="#2b2743"/>
+<rect x="351" y="715" width="5.2" height="18" fill="#2d2847"/>
+<rect x="356" y="715" width="5.2" height="18" fill="#2f2a4a"/>
+<rect x="361" y="715" width="5.2" height="18" fill="#312b4d"/>
+<rect x="366" y="715" width="5.2" height="18" fill="#332d50"/>
+<rect x="371" y="715" width="5.2" height="18" fill="#352f54"/>
+<rect x="376" y="715" width="5.2" height="18" fill="#373057"/>
+<rect x="381" y="715" width="5.2" height="18" fill="#39325a"/>
+<rect x="386" y="715" width="5.2" height="18" fill="#3b335e"/>
+<rect x="391" y="715" width="5.2" height="18" fill="#3e3561"/>
+<rect x="396" y="715" width="5.2" height="18" fill="#403764"/>
+<rect x="401" y="715" width="5.2" height="18" fill="#423868"/>
+<rect x="406" y="715" width="5.2" height="18" fill="#443a6b"/>
+<rect x="411" y="715" width="5.2" height="18" fill="#463b6e"/>
+<rect x="416" y="715" width="5.2" height="18" fill="#483d72"/>
+<rect x="421" y="715" width="5.2" height="18" fill="#4a3f75"/>
+<rect x="426" y="715" width="5.2" height="18" fill="#4c4078"/>
+<rect x="431" y="715" width="5.2" height="18" fill="#4e427b"/>
+<rect x="436" y="715" width="5.2" height="18" fill="#50437f"/>
+<rect x="441" y="715" width="5.2" height="18" fill="#524582"/>
+<rect x="446" y="715" width="5.2" height="18" fill="#544785"/>
+<rect x="451" y="715" width="5.2" height="18" fill="#574988"/>
+<rect x="456" y="715" width="5.2" height="18" fill="#594a8a"/>
+<rect x="461" y="715" width="5.2" height="18" fill="#5b4c8d"/>
+<rect x="466" y="715" width="5.2" height="18" fill="#5e4e90"/>
+<rect x="471" y="715" width="5.2" height="18" fill="#605093"/>
+<rect x="476" y="715" width="5.2" height="18" fill="#625296"/>
+<rect x="481" y="715" width="5.2" height="18" fill="#655398"/>
+<rect x="486" y="715" width="5.2" height="18" fill="#67559b"/>
+<rect x="491" y="715" width="5.2" height="18" fill="#6a579e"/>
+<rect x="496" y="715" width="5.2" height="18" fill="#6c59a1"/>
+<rect x="501" y="715" width="5.2" height="18" fill="#6e5ba4"/>
+<rect x="506" y="715" width="5.2" height="18" fill="#715ca6"/>
+<rect x="511" y="715" width="5.2" height="18" fill="#735ea9"/>
+<rect x="516" y="715" width="5.2" height="18" fill="#7560ac"/>
+<rect x="521" y="715" width="5.2" height="18" fill="#7862af"/>
+<rect x="526" y="715" width="5.2" height="18" fill="#7a64b2"/>
+<rect x="531" y="715" width="5.2" height="18" fill="#7c65b4"/>
+<rect x="536" y="715" width="5.2" height="18" fill="#7f67b7"/>
+<rect x="541" y="715" width="5.2" height="18" fill="#8169ba"/>
+<rect x="546" y="715" width="5.2" height="18" fill="#816cbb"/>
+<rect x="551" y="715" width="5.2" height="18" fill="#8270bd"/>
+<rect x="556" y="715" width="5.2" height="18" fill="#8273be"/>
+<rect x="561" y="715" width="5.2" height="18" fill="#8276bf"/>
+<rect x="566" y="715" width="5.2" height="18" fill="#827ac0"/>
+<rect x="571" y="715" width="5.2" height="18" fill="#837dc2"/>
+<rect x="576" y="715" width="5.2" height="18" fill="#8380c3"/>
+<rect x="581" y="715" width="5.2" height="18" fill="#8384c4"/>
+<rect x="586" y="715" width="5.2" height="18" fill="#8487c6"/>
+<rect x="591" y="715" width="5.2" height="18" fill="#848ac7"/>
+<rect x="596" y="715" width="5.2" height="18" fill="#848ec8"/>
+<rect x="601" y="715" width="5.2" height="18" fill="#8591ca"/>
+<rect x="606" y="715" width="5.2" height="18" fill="#8595cb"/>
+<rect x="611" y="715" width="5.2" height="18" fill="#8598cc"/>
+<rect x="616" y="715" width="5.2" height="18" fill="#869bce"/>
+<rect x="621" y="715" width="5.2" height="18" fill="#869fcf"/>
+<rect x="626" y="715" width="5.2" height="18" fill="#86a2d0"/>
+<rect x="631" y="715" width="5.2" height="18" fill="#86a5d1"/>
+<rect x="636" y="715" width="5.2" height="18" fill="#87a9d3"/>
+<rect x="641" y="715" width="5.2" height="18" fill="#87acd4"/>
+<rect x="646" y="715" width="5.2" height="18" fill="#87aed3"/>
+<rect x="651" y="715" width="5.2" height="18" fill="#87b1d2"/>
+<rect x="656" y="715" width="5.2" height="18" fill="#87b3d1"/>
+<rect x="661" y="715" width="5.2" height="18" fill="#87b6d0"/>
+<rect x="666" y="715" width="5.2" height="18" fill="#87b8d0"/>
+<rect x="671" y="715" width="5.2" height="18" fill="#87bbcf"/>
+<rect x="676" y="715" width="5.2" height="18" fill="#87bdce"/>
+<rect x="681" y="715" width="5.2" height="18" fill="#87c0cd"/>
+<rect x="686" y="715" width="5.2" height="18" fill="#87c2cc"/>
+<rect x="691" y="715" width="5.2" height="18" fill="#88c4cb"/>
+<rect x="696" y="715" width="5.2" height="18" fill="#88c7ca"/>
+<rect x="701" y="715" width="5.2" height="18" fill="#88c9c9"/>
+<rect x="706" y="715" width="5.2" height="18" fill="#88ccc8"/>
+<rect x="711" y="715" width="5.2" height="18" fill="#88cec7"/>
+<rect x="716" y="715" width="5.2" height="18" fill="#88d1c6"/>
+<rect x="721" y="715" width="5.2" height="18" fill="#88d3c6"/>
+<rect x="726" y="715" width="5.2" height="18" fill="#88d6c5"/>
+<rect x="731" y="715" width="5.2" height="18" fill="#88d8c4"/>
+<rect x="736" y="715" width="5.2" height="18" fill="#88dbc3"/>
+<rect x="741" y="715" width="5.2" height="18" fill="#88ddc2"/>
+<rect x="746" y="715" width="5.2" height="18" fill="#8cdec2"/>
+<rect x="751" y="715" width="5.2" height="18" fill="#90dfc2"/>
+<rect x="756" y="715" width="5.2" height="18" fill="#94e1c2"/>
+<rect x="761" y="715" width="5.2" height="18" fill="#98e2c2"/>
+<rect x="766" y="715" width="5.2" height="18" fill="#9ce3c2"/>
+<rect x="771" y="715" width="5.2" height="18" fill="#a0e4c2"/>
+<rect x="776" y="715" width="5.2" height="18" fill="#a4e5c2"/>
+<rect x="781" y="715" width="5.2" height="18" fill="#a8e7c2"/>
+<rect x="786" y="715" width="5.2" height="18" fill="#ace8c2"/>
+<rect x="791" y="715" width="5.2" height="18" fill="#b0e9c2"/>
+<rect x="796" y="715" width="5.2" height="18" fill="#b4eac2"/>
+<rect x="801" y="715" width="5.2" height="18" fill="#b8ebc2"/>
+<rect x="806" y="715" width="5.2" height="18" fill="#bcedc2"/>
+<rect x="811" y="715" width="5.2" height="18" fill="#c0eec2"/>
+<rect x="816" y="715" width="5.2" height="18" fill="#c4efc2"/>
+<rect x="821" y="715" width="5.2" height="18" fill="#c8f0c2"/>
+<rect x="826" y="715" width="5.2" height="18" fill="#ccf1c2"/>
+<rect x="831" y="715" width="5.2" height="18" fill="#d0f3c2"/>
+<rect x="836" y="715" width="5.2" height="18" fill="#d4f4c2"/>
+<rect x="841" y="715" width="5.2" height="18" fill="#d8f5c2"/>
+<text x="343" y="761" text-anchor="middle" fill="#c5c6d7" font-weight="500" font-size="16">0%</text>
+<text x="468" y="761" text-anchor="middle" fill="#c5c6d7" font-weight="500" font-size="16">25%</text>
+<text x="593" y="761" text-anchor="middle" fill="#c5c6d7" font-weight="500" font-size="16">50%</text>
+<text x="718" y="761" text-anchor="middle" fill="#c5c6d7" font-weight="500" font-size="16">75%</text>
+<text x="843" y="761" text-anchor="middle" fill="#c5c6d7" font-weight="500" font-size="16">100%</text>
+</svg>

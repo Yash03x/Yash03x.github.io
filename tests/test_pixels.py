@@ -13,7 +13,7 @@ torch = pytest.importorskip("torch")
 from options_lab import pixels as px  # noqa: E402
 
 
-@pytest.mark.parametrize("game", ["Seaquest", "Asterix"])
+@pytest.mark.parametrize("game", px.GAMES)
 def test_ale_stacks_and_encoder(game):
     with closing(px.make_env(game, 2)) as env:
         obs, _ = env.reset(seed=3)

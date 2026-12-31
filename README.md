@@ -32,6 +32,14 @@ This [evaluator](options_lab/measure.py) sums probabilities over every possible 
 
 Try the same three skills [in the browser](https://yash03x.github.io/options/#trained). With 0, 2 and 6 the chance of finishing in 100 moves is **58.70%**. Switch to [0, 1 and 3](https://yash03x.github.io/options/?skills=11#trained) and it becomes **96.69%**. The page recomputes both the hit probability and the expected number of decisions directly from the trained tables.
 
+## What did the old goal teach the actor?
+
+I trained an actor to reach a doorway, moved its goal and gave it 10,000 moves to adapt. Moving the *first* goal from west to east flipped the side where the actor did well. Without pretraining, most of that contrast disappeared. Each square is a destination. The gold dot marks the original goal.
+
+[![Heatmaps for all 100 destinations. Changing the first goal from west to east flips the two highest-scoring rooms.](docs/room-check.svg)](docs/room-check.md)
+
+With the east doorway as the original goal, the full set of eight skills averaged **37.47%** success. Choosing a subset using the known map, goal and other starting areas raised that to **51.80%**. Without pretraining, the gain was just 0.27 percentage points. [Inspect the 1,200 fits and controls.](docs/room-check.md)
+
 ## What changed across tasks?
 
 | Experiment | What I changed | What happened |
@@ -42,7 +50,7 @@ Try the same three skills [in the browser](https://yash03x.github.io/options/#tr
 | [Continuous Pinball](docs/pinball.md) | Override the stopping rule of a four-option agent. | Learned stopping and choosing every move both finished 511 of 512 tests within 100 moves. Keeping the first option finished only 221 in time. |
 | [Seven arcade games](docs/arcade.md) | Learn from RAM with one policy or eight. Discourage early stopping, then force a fresh choice each step. | With a stopping margin of 0.01, eight beat one on median score in five games. Reselecting every move also improved the eight-option median in five games. |
 | [Discounting future decisions](docs/cost.md) | Include the cost of stopping in the critic’s training target. | The median skill lasted longer in six games. Median game scores improved in two. |
-| [Learning from pixels](docs/pixels.md) | Train a convolutional network with a replay critic from stacks of four frames. | At 65,536 training moves the two Seaquest options showed little sign of specializing in up versus down commands. |
+| [Learning from pixels](docs/pixels.md) | Train 42 convolutional agents across all seven games with four frames as input and a replay critic. | At 65,536 training moves the two Seaquest options showed little sign of specializing in up versus down commands. |
 | [Remove a skill](docs/sets.md) | Restrict the available options without retraining. | The busiest skill carried much of the score in Seaquest. In Asterix the mean score went up when I removed it. |
 
 The games are **Amidar, Asterix, Breakout, H.E.R.O., Ms. Pac-Man, Seaquest and Zaxxon**, drawn from [Bacon, Harb and Precup (2017)](https://cdn.aaai.org/ojs/10916/10916-13-14444-1-2-20201228.pdf) and [Harb et al. (2018)](https://cdn.aaai.org/ojs/11831/11831-13-15359-1-2-20201228.pdf). My runs are short experiments with different training budgets. Each write-up explains its inputs, controls, failure cases and reproduction commands. The [paper notes](docs/papers.md) cover the original options framework, intra-option updates and the price of making a decision.
