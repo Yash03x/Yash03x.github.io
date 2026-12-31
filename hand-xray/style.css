@@ -1,0 +1,318 @@
+:root {
+  --accent: var(--mint);
+}
+#lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(38px, 5vw, 76px);
+  align-items: center;
+  padding-bottom: 53px;
+}
+.example {
+  min-width: 0;
+  align-self: center;
+}
+.plot {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.04;
+  border: 1px solid #303442;
+  border-radius: 17px;
+  background: #090b10;
+}
+canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  inset: 0;
+  user-select: none;
+}
+.annotations {
+  position: absolute;
+  inset: 14px 15px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  pointer-events: none;
+}
+.annotations span {
+  background: #0b0e14dd;
+  color: #d7dbe9;
+  padding: 5px 10px;
+  font:
+    550 12px/1.55 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.01em;
+  border-radius: 6px;
+}
+.annotations span + span {
+  color: var(--mint);
+}
+#marker {
+  position: absolute;
+  width: 2px;
+  top: 0;
+  bottom: 0;
+  background: #ebf5ff;
+  left: 43%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 16px #0008;
+}
+#marker span {
+  position: absolute;
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #eef3ff;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px #0007;
+}
+#marker svg {
+  fill: none;
+  stroke: #151825;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  width: 65%;
+}
+.plot #wipe {
+  cursor: ew-resize;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.plot:has(#wipe:focus-visible) {
+  outline: 3px solid var(--mint);
+  outline-offset: 5px;
+}
+.example figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.digit strong {
+  color: var(--fg);
+  margin-left: 3px;
+  font-weight: 600;
+}
+.miss {
+  --ink: var(--gold);
+}
+.extra {
+  --ink: var(--rose);
+}
+.settings {
+  max-width: 485px;
+  width: 100%;
+  padding-right: 10px;
+}
+.control {
+  padding: 21px 0 10px;
+}
+.control label,
+.settings h3 {
+  font-size: 17px;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+}
+#current,
+.metric {
+  font-size: clamp(27px, 2.6vw, 37px);
+  line-height: 1.2;
+  font-weight: 570;
+  letter-spacing: -0.055em;
+  color: var(--mint);
+}
+.range-ends {
+  font: 12px/1.35 var(--mono);
+  color: var(--muted);
+  margin-top: -4px;
+}
+.suggestion {
+  min-height: 44px;
+}
+.scene .rail {
+  margin-top: 13px;
+}
+.curve {
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 21px;
+}
+#curve {
+  margin: 6px 0;
+  width: 100%;
+  height: auto;
+  max-height: 119px;
+}
+#score {
+  font-size: 28px;
+  color: var(--fg);
+}
+.table p {
+  margin-top: 12px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-block: 18px;
+}
+th,
+td {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child {
+  text-align: left;
+}
+th {
+  font-weight: 550;
+}
+thead th {
+  color: var(--muted);
+  font-size: 13px;
+}
+tbody tr:last-child {
+  color: var(--mint);
+}
+.story p.hint {
+  color: var(--muted);
+}
+.audit p:first-child {
+  margin-top: 0;
+}
+@media (max-width: 940px) {
+  #lab {
+    gap: 28px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .settings {
+    padding: 0;
+  }
+  .settings .rail button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .legend {
+    gap: 11px;
+  }
+}
+@media (max-width: 800px) {
+  #lab {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 560px;
+    margin: auto;
+    gap: 23px;
+  }
+  .example {
+    width: 100%;
+  }
+  .settings {
+    max-width: none;
+  }
+  .plot {
+    max-height: min(55svh, 525px);
+    margin: auto;
+    aspect-ratio: 1;
+  }
+  .control {
+    padding-top: 17px;
+  }
+}
+@media (max-width: 480px) {
+  #lab {
+    gap: 17px;
+    padding-bottom: 35px;
+  }
+  .plot {
+    max-height: 45svh;
+    min-height: 242px;
+    width: 100%;
+    border-radius: 13px;
+  }
+  .annotations {
+    inset: 8px 8px auto;
+  }
+  .annotations span {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+  .example figcaption {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .legend {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .legend span {
+    gap: 5px;
+  }
+  .control label,
+  .settings h3 {
+    font-size: 16px;
+  }
+  #current,
+  #score {
+    font-size: 26px;
+  }
+  .settings .rail button {
+    padding-inline: 6px;
+  }
+  .curve {
+    margin-top: 21px;
+    padding-top: 18px;
+  }
+  th,
+  td {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .settings .rail button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .legend,
+  .example figcaption {
+    font-size: 11px;
+  }
+  .legend {
+    gap: 7px;
+  }
+  .swatch {
+    width: 6px;
+    height: 6px;
+  }
+  .digit strong {
+    margin: 0;
+  }
+  .control {
+    padding-top: 12px;
+  }
+  .suggestion {
+    gap: 3px;
+  }
+  .hint {
+    font-size: 12.5px;
+  }
+}

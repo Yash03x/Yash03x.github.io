@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Can one number trace a hand? · Yash Mailapalli</title>
+  <meta name="description" content="Compare a brightness cutoff with a trained U-Net. Move a divider on a simulated hand and explore aggregate results from 59 held-out X-rays.">
+  <meta name="theme-color" content="#08090d">
+  <link rel="canonical" href="https://yash03x.github.io/hand-xray/">
+  <meta property="og:url" content="https://yash03x.github.io/hand-xray/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can one number trace a hand?">
+  <meta property="og:description" content="Compare a brightness cutoff with a trained U-Net. Move a divider on a simulated hand and explore aggregate results from 59 held-out X-rays.">
+  <meta property="og:image" content="https://yash03x.github.io/hand-xray/preview.png">
+  <meta property="og:image:alt" content="The mask of a simulated hand next to a brightness slider.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to experiment</a>
+  <header class="wrap top">
+    <a class="back" href="https://yash03x.github.io/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Yash Mailapalli</a>
+    <nav aria-label="Project links">
+      <a class="sibling" href="https://yash03x.github.io/options/">Four rooms</a>
+      <a href="https://github.com/Yash03x/hand-xray-segmentation">View code <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <h1>Can one number trace a hand<em>?</em></h1>
+      <p>Pick the dimmest pixel you’d count as hand. Then try a U-Net I trained on 252 X-rays.</p>
+    </div>
+    <noscript><p>Enable JavaScript to use the sliders. The measured results are below.</p><img src="preview.png" width="100%" alt="A split view of a simulated scan and its predicted hand mask."></noscript>
+    <section aria-label="Segmentation experiment" id="lab" hidden>
+      <figure class="example">
+        <div class="plot" id="scan">
+          <canvas width="512" height="512" id="hand" role="img" aria-label="Simulated scan and mask"></canvas>
+          <div class="annotations"><span>Simulated scan</span><span>Prediction</span></div>
+          <div id="marker" aria-hidden="true"><span><svg viewBox="0 0 30 16"><path d="m10 3-5 5 5 5m10-10 5 5-5 5"/></svg></span></div>
+          <input type="range" id="wipe" min="0" max="100" value="43" aria-label="Reveal the simulated scan" aria-describedby="scan-hint">
+        </div>
+        <figcaption>
+          <div class="legend">
+            <span><i class="swatch"></i>Correct</span>
+            <span><i class="swatch miss"></i>Missed</span>
+            <span><i class="swatch extra"></i>Extra</span>
+          </div>
+          <span class="digit">Demo Dice <strong id="local-score">—</strong></span>
+        </figcaption>
+        <p class="sr" id="scan-hint">Move the divider left for more of the mask. The input is a simulation. Outline errors are shown on the prediction side.</p>
+      </figure>
+      <div class="settings">
+        <div class="rail" id="models" role="group" aria-label="Segmentation method">
+          <button type="button" data-model="0" aria-pressed="true">Brightness rule</button>
+          <button type="button" data-model="1" aria-pressed="false">U-Net</button>
+        </div>
+        <div class="control">
+          <div class="row">
+            <label for="cut" id="cut-label">Brightness cutoff</label>
+            <output for="cut" id="current">86</output>
+          </div>
+          <input id="cut" type="range" value="86" min="1" max="255" aria-describedby="rule">
+          <div class="row range-ends"><span id="low">1</span><span id="high">255</span></div>
+          <div class="row suggestion"><span class="hint" id="rule">Start low to keep faint edges.</span><button id="use" class="quiet" type="button">Try 46</button></div>
+        </div>
+        <div class="scene">
+          <h3>Change the simulated scan</h3>
+          <div class="rail" id="conditions" role="group" aria-label="Simulation">
+            <button type="button" data-case="0" aria-pressed="true">Neutral</button>
+            <button type="button" data-case="1" aria-pressed="false">Faint fingers</button>
+            <button type="button" data-case="2" aria-pressed="false">Uneven light</button>
+          </div>
+        </div>
+        <div class="curve">
+          <div class="row"><h3>Mean Dice on 59 real X-rays</h3><span class="metric" id="score">—</span></div>
+          <svg id="curve" viewBox="-10 0 410 105" role="img" aria-label="Mean Dice across the cutoff range">
+            <defs><linearGradient id="shade" x2="0" y2="1"><stop offset="0" stop-color="#73e0c5" stop-opacity=".24"/><stop offset="1" stop-color="#73e0c5" stop-opacity=".01"/></linearGradient></defs>
+            <path d="M8 9H392M8 46H392M8 83H392" stroke="#333645" stroke-dasharray="3 4"/>
+            <g fill="#a2a6b8" font-size="11" font-family="inherit"><text x="-8" y="13">1</text><text x="-8" y="86">0</text><text id="chartLow" x="8" y="101">1</text><text x="200" text-anchor="middle" y="101">Cutoff</text><text id="chartHigh" x="392" text-anchor="end" y="101">255</text></g>
+            <path id="area" fill="url(#shade)"/><path id="graph" fill="none" stroke="#73e0c5" stroke-width="2"/>
+            <path id="line" stroke="#b0a7c8" stroke-dasharray="3 3"/>
+            <circle id="point" r="5.4" fill="#73e0c5" stroke="#08090d" stroke-width="2.5"/>
+          </svg>
+          <p class="hint">Each point is the mean for one cutoff. Changing the simulated lighting only affects the demo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="story">
+      <div>
+        <h2>The faint fingers problem</h2>
+        <p>I revisited my BTech research on hand X-ray segmentation with a new experiment. The hard part is keeping a faint fingertip without also picking up the bright background next to it.</p>
+        <p>A single cutoff sees one pixel at a time. A U-Net uses information from the area around it. Try <strong>Uneven light</strong>, then switch methods.</p>
+        <p>What if I gave the brightness rule the answers? Even with the best possible cutoff for each test image, it averaged <strong>0.962 Dice</strong>. The U-Net scored higher on all 59.</p>
+        <p>I made the hand above from simple shapes. The network actually ran on each simulation. The browser applies your cutoff to its saved scores.</p>
+      </div>
+      <div class="table">
+        <h3>How well did the outlines match?</h3>
+        <p>Dice measures the overlap between two masks. A perfect match scores 1. I fixed the cutoffs on a separate validation set before scoring these 59 images.</p>
+        <table>
+          <thead><tr><th>Method</th><th>Mean Dice</th><th>Mean IoU</th></tr></thead>
+          <tbody>
+            <tr><th>Otsu per image</th><td>0.733</td><td>0.581</td></tr>
+            <tr><th>Brightness ≥ 46</th><td>0.855</td><td>0.779</td></tr>
+            <tr><th>U-Net ≥ 0.33</th><td>0.987</td><td>0.975</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">The chart lets you explore the test set. A cutoff picked by looking at it would need fresh data for a fair evaluation.</p>
+      </div>
+    </section>
+    <section class="story audit">
+      <div><h2>400 scans. 400 masks.<br>Only 375 pairs.</h2></div>
+      <div>
+        <p>Sorting the two folders and pairing by position would match only <strong>32 filenames</strong>. I used exact names, checked dimensions and kept repeated file prefixes together.</p>
+        <p>The training split had 252 images, validation had 64 and testing had 59. The prefixes are a grouping aid. The public files don’t establish that every group is a different person.</p>
+        <a class="go" href="https://github.com/Yash03x/hand-xray-segmentation/blob/main/results/pairing.json">See the pairing audit ↗</a>
+      </div>
+    </section>
+    <details class="math">
+      <summary>What the experiment can tell us</summary>
+      <p>The <a href="https://github.com/yaufan/Hand-X-ray-Segmentation-Database">CGMH database</a> supplies image-processed reference masks. They include the hand and part of the forearm. This benchmark measures agreement with those outlines. It does not estimate age or sex, identify individual bones or support clinical decisions.</p>
+      <p>I trained a <a href="https://arxiv.org/abs/1505.04597">U-Net</a> variant with 368,649 parameters at 256 × 256 resolution. I excluded padding from the loss and metrics. Intersection over union (IoU) divides the common area by the combined area. Dice doubles the common area and divides it by the sum of the two areas.</p>
+      <p>In a <a href="https://github.com/Yash03x/hand-xray-segmentation/blob/main/results/classical.json">follow-up</a>, I set a different threshold for each image from its histogram, kept the largest connected shape and filled its holes. That raised mean Dice to 0.962. Across <a href="https://github.com/Yash03x/hand-xray-segmentation/blob/main/results/seeds.json">three training seeds</a> on this split, the U-Net averaged 0.986.</p>
+      <p><a href="https://github.com/Yash03x/hand-xray-segmentation">Run the experiment</a> or <a href="https://github.com/Yash03x/hand-xray-segmentation/blob/main/results/evaluation.json">inspect the aggregate results</a>. The original student project and this new benchmark are separate.</p>
+    </details>
+  </main>
+  <footer class="wrap bottom">
+    <a href="https://yash03x.github.io/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+    <a href="https://yash03x.github.io/options/">Try the other experiment · Four rooms <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </footer>
+</body>
+</html>

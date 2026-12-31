@@ -110,6 +110,18 @@
         </a>
       </div>
       <div class="grid">
+        <article class="project revisit">
+          <img loading="lazy" src="assets/rooms.png" alt="" width="460" height="460">
+          <h3><a href="/options/">Options in RL <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>One actor makes 13 decisions, the other makes 2. Give them different skills in a maze, then try Pinball and seven arcade games.</p>
+          <ul aria-label="Project and topic"><li>BTech revisit</li><li>Option-Critic</li></ul>
+        </article>
+        <article class="project revisit">
+          <img loading="lazy" src="assets/hand-mask.png" alt="" width="460" height="460">
+          <h3><a href="/hand-xray/">Hand X-rays <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>Can one brightness cutoff pick out a faint fingertip? Try it on my simulated hand, then switch to a U-Net.</p>
+          <ul aria-label="Project and topic"><li>BTech revisit</li><li>Segmentation</li></ul>
+        </article>
         <article class="project vox">
           <img loading="lazy" src="assets/wave.webp" alt="" width="600" height="600">
           <h3><a href="https://github.com/Yash03x/voxrouter">VoxRouter <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
@@ -149,6 +161,36 @@
             <a class="more" hidden href="?view=compare&amp;dot=1618#diffusion" data-follow="1618">Follow dot 1,618</a>
             <a class="more" hidden href="?view=compare&amp;dot=101#diffusion" data-follow="101">Try dot 101</a>
             <a class="more" href="https://github.com/Yash03x/3d-point-cloud-diffusion/blob/main/model.py">See the sampler <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </details>
+        <details id="doorways">
+          <summary>Why would I take away a shortcut?</summary>
+          <p>I let an actor in a maze pick “walk to the door” as a single decision. That’s handy until the actor gets within a step of the goal, picks a door and heads straight back across the room.</p>
+          <p>I tried switching off the shortcuts in the goal room and at its two entrances. For each square in that room, I ran both versions 32 times and counted how often the actor reached the goal in 20,000 moves.</p>
+          <p>Taking away the shortcuts raised the median count for 24 of the 25 squares. The exception was two squares from a door. There’s a catch, though. My rule gives the actor a clue about which room to search.</p>
+          <div class="resources">
+            <a class="more" href="/options/#map">Find the exception</a>
+            <a class="more" href="https://github.com/Yash03x/Yash03x.github.io/tree/research/options-in-rl">Options in RL code <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </details>
+        <details id="options">
+          <summary>Did my Seaquest agent need all eight skills?</summary>
+          <p>I froze the weights, counted which skill the actor used most, then changed which ones it could choose. I scored each combination on a fresh set of episodes.</p>
+          <p>The full set averaged 290 points. With only the busiest skill it scored 287.5. Take that one away and it fell to 145.8. In Asterix, removing the busiest skill actually helped on average.</p>
+          <p>I trained three actors per game. You can switch between them in the results to see how much the answers vary.</p>
+          <div class="resources">
+            <a class="more" href="/options/#games">Compare seven games</a>
+            <a class="more" href="/options/#pinball">Replay Pinball</a>
+            <a class="more" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/sets.md">Try the weights <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </details>
+        <details id="pairs">
+          <summary>How did 400 X-rays and 400 masks make just 375 pairs?</summary>
+          <p>Each mask marks the outline I wanted the model to learn. I checked what would happen if I sorted both folders and paired the first X-ray with the first mask, the second with the second, and so on. Only 32 filenames lined up.</p>
+          <p>Matching by exact filename gave me 375 pairs. I checked their dimensions and kept files with the same prefix together when splitting the data. That left 252 pairs for training, 64 for choosing settings and 59 for the final test.</p>
+          <div class="resources">
+            <a class="more" href="/hand-xray/">Try tracing a hand</a>
+            <a class="more" href="https://github.com/Yash03x/hand-xray-segmentation">Hand segmentation code <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </details>
         <details id="map">

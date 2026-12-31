@@ -10,6 +10,15 @@ Run `python3 -m http.server 3000 --bind 127.0.0.1` from the repository root, the
 
 The introduction and projects are in `index.html`. The images, typeface, and recorded samples live in `assets/`. With JavaScript disabled, the page shows still images of the black hole and the final helix.
 
+## Two questions from my BTech
+
+I came back to these questions with two new experiments. The code, measurements and demos are from the revisits.
+
+- [Options in RL](https://yash03x.github.io/options/) lets two actors tackle the same maze. Move the goal from a doorway to a corner and watch what happens to the actor that can only walk to doors. The [options in reinforcement learning project](https://github.com/Yash03x/Yash03x.github.io/tree/research/options-in-rl) includes trained policies and tests of which skills to keep. [Replay a Pinball episode](https://yash03x.github.io/options/#pinball) or [compare seven arcade games](https://yash03x.github.io/options/#games) across individual training seeds.
+- [Hand X-rays](https://yash03x.github.io/hand-xray/) lets you compare a brightness cutoff with a trained U-Net on a simulated hand. The chart shows aggregate scores on 59 held-out X-rays. The [segmentation repository](https://github.com/Yash03x/hand-xray-segmentation) includes the pairing checks, training code and evaluation.
+
+Each project’s `demo/` directory is served here under `options/` or `hand-xray/`. For local previews, start the server at the site root so both paths work. I captured the project thumbnails from the maze and the simulated hand in the demos.
+
 ## Diffusion demo
 
 The [CS726 project](https://github.com/Yash03x/3d-point-cloud-diffusion) was a team effort. The viewer replays one sampling run from each of our saved checkpoints. Both runs start with the same Gaussian noise. The helix uses a quadratic noise schedule and the sine surface uses a linear schedule. See our [experiment report](https://github.com/Yash03x/3d-point-cloud-diffusion/blob/main/report.pdf) for the comparison of all five schedules.

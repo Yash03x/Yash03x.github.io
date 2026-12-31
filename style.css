@@ -293,6 +293,17 @@ footer .arrow { transform: rotate(180deg); }
   nav { font-size: 13px; gap: 11px; }
   .brand img { width: 36px; }
 }
+/* Keep the maze route and fingertips visible as the cards narrow. */
+.project.revisit img {
+  right: 2%;
+  width: min(36%, 210px);
+  mask-image: radial-gradient(ellipse 68% 67%, black 58%, transparent 100%);
+  mask-composite: add;
+}
+@media (max-width: 500px), (min-width: 761px) and (max-width: 1000px) {
+  .project.revisit img { right: 1%; width: 33%; }
+  .project.revisit p { max-width: 63%; }
+}
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
 }
