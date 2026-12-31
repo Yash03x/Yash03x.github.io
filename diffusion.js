@@ -13,12 +13,16 @@ const turn = viewer.querySelector('#turn');
 const tabs = viewer.querySelectorAll('[data-model]');
 const message = viewer.querySelector('#viewer-status');
 const cover = viewer.querySelector('#sample-cover');
+const labels = viewer.querySelector('.comparison-labels');
+const hint = document.querySelector('#compare-hint');
 const data = new Map();
+const descriptions = { helix: 'Helix', sine: 'Sine surface', both: 'Helix on the left and sine surface on the right' };
 
 // Orthographic views. Each tuple gives azimuth, elevation and roll in degrees.
 const views = {
   helix: [[0, -25, 0], [120, 14, 55], [0, 90, 0], [0, 0, 85]],
   sine: [[38, 22, 0], [0, 0, 90], [0, 90, 0], [90, 25, 0]],
+  both: [[35, 21, 0], [120, 14, 55], [0, 90, 0], [90, 25, 0]],
 };
 const palette = Array.from({ length: 32 }, (_, i) =>
   'hsla(' + (195 + i * 4.2) + ', 100%, 70%, 0.79)');
@@ -61,27 +65,32 @@ function render() {
   const ce = Math.cos(elevation), se = Math.sin(elevation);
   const cr = Math.cos(roll), sr = Math.sin(roll);
 
-  const bins = palette.map(() => new Path2D());
-  const fit = .48 * Math.min(width, height) / extents[frame];
-  const radius = Math.max(1.02, Math.min(1.55, width / 330));
+  // Both panels use the same rotation and scale, including at the initial frame.
+  const panelWidth = width / samples.length;
+  const fit = .48 * Math.min(panelWidth, height) / extents[frame];
+  const radius = Math.max(.74, Math.min(1.55, panelWidth / 245));
   const start = frame * points * 3;
-  for (let i = start; i < start + points * 3; i += 3) {
-    const x = samples[i] / scale;
-    const y = samples[i + 1] / scale;
-    const z = samples[i + 2] / scale;
-    const horizontal = ca * x - sa * y;
-    const vertical = ce * z - se * (sa * x + ca * y);
-    const u = width / 2 + (cr * horizontal + sr * vertical) * fit;
-    const v = height / 2 - (cr * vertical - sr * horizontal) * fit;
-    const bin = Math.max(0, Math.min(31, Math.floor(16 + z * 8)));
-    const path = bins[bin];
-    path.moveTo(u + radius, v);
-    path.arc(u, v, radius, 0, 2 * Math.PI);
-  }
   context.globalCompositeOperation = 'lighter';
-  bins.forEach((path, i) => {
-    context.fillStyle = palette[i];
-    context.fill(path);
+  samples.forEach((trajectory, panel) => {
+    const bins = palette.map(() => new Path2D());
+    const centre = (panel + .5) * panelWidth;
+    for (let i = start; i < start + points * 3; i += 3) {
+      const x = trajectory[i] / scale;
+      const y = trajectory[i + 1] / scale;
+      const z = trajectory[i + 2] / scale;
+      const horizontal = ca * x - sa * y;
+      const vertical = ce * z - se * (sa * x + ca * y);
+      const u = centre + (cr * horizontal + sr * vertical) * fit;
+      const v = height / 2 - (cr * vertical - sr * horizontal) * fit;
+      const bin = Math.max(0, Math.min(31, Math.floor(16 + z * 8)));
+      const path = bins[bin];
+      path.moveTo(u + radius, v);
+      path.arc(u, v, radius, 0, 2 * Math.PI);
+    }
+    bins.forEach((path, i) => {
+      context.fillStyle = palette[i];
+      context.fill(path);
+    });
   });
 }
 
@@ -91,7 +100,7 @@ function setFrame(next) {
   timeline.style.setProperty('--progress', next + '%');
   timeline.setAttribute('aria-valuetext', next + ' of ' + steps + ' denoising steps');
   frameText.textContent = next;
-  canvas.setAttribute('aria-label', (model === 'helix' ? 'Helix' : 'Sine surface') +
+  canvas.setAttribute('aria-label', descriptions[model] +
     ', step ' + next + ' of 100, view ' + (view + 1) + ' of 4');
   if (!animation) play.setAttribute('aria-label', next === steps ? 'Replay denoising' : 'Play denoising');
   render();
@@ -155,10 +164,20 @@ async function selectModel(name) {
   message.textContent = 'Loading samples…';
   tabs.forEach(tab => tab.setAttribute('aria-disabled', 'true'));
   try {
-    if (!data.has(name)) data.set(name, await loadSamples(name));
-    samples = data.get(name);
-    extents = cameraBounds(samples);
+    const names = name === 'both' ? ['helix', 'sine'] : [name];
+    for (const key of names) {
+      if (!data.has(key)) data.set(key, await loadSamples(key));
+    }
+    pause();
+    samples = names.map(key => data.get(key));
+    extents = cameraBounds(samples[0]);
+    if (samples.length > 1) {
+      const other = cameraBounds(samples[1]);
+      for (let i = 0; i <= steps; i++) extents[i] = Math.max(extents[i], other[i]);
+    }
     model = name;
+    labels.hidden = name !== 'both';
+    hint.hidden = false;
     view = 0;
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.model === name)));
     viewer.classList.remove('waiting');

@@ -34,6 +34,8 @@ The exporter calls the original model’s sampling method on CPU using seed 1618
 
 One canvas draws all 2,048 points with an orthographic projection. It groups marks by height into 32 paths and caps pixel density at 2×. At 500 × 250 CSS pixels, the canvas uses about 2 MB for the backing store. It redraws on playback, resize, and interaction. The camera adjusts its scale gently to keep every point visible, so screen distance varies across steps.
 
+Use **Compare** to view both recordings at the same step. The panels share the same rotation and camera scale, using the larger radius of the two point clouds at each step. The two runs use different trained models and noise schedules, so the replay illustrates the shapes they generate. See the report for the controlled schedule comparison.
+
 The first sample file loads when the viewer enters the viewport and the second loads on request. Each file is about 1.2 MiB. Browsers that advertise data saver mode wait for a click. Native buttons and a range slider handle touch and keyboard input. Playback starts on request and pauses offscreen.
 
 ## Course archive

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yash Mailapalli — Data Scientist</title>
-  <meta name="description" content="Yash Mailapalli, data scientist. Explore diffusion models, computer vision, and group film recommendations.">
+  <meta name="description" content="Yash Mailapalli, data scientist at Hilti Deutschland and IIT Bombay graduate. Compare two 3D diffusion models and explore my computer vision and software projects.">
   <meta name="theme-color" content="#08090d">
   <link rel="canonical" href="https://yash03x.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yash Mailapalli — Data Scientist">
-  <meta property="og:description" content="Projects in generative modeling, computer vision, and recommendation systems.">
+  <meta property="og:description" content="Data scientist at Hilti Deutschland. Watch two models turn the same 2,048 points into a helix and a rippled surface.">
   <meta property="og:url" content="https://yash03x.github.io/">
   <meta property="og:image" content="https://yash03x.github.io/assets/data-scientist.jpg">
   <meta property="og:image:alt" content="Yash Mailapalli beside a violet accretion disk around a black hole.">
@@ -48,11 +48,11 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="name">
       <div class="intro">
-        <p class="eyebrow">Data scientist</p>
+        <p class="eyebrow">Data scientist · Hilti Deutschland</p>
         <h1 id="name">Yash <br>Mailapalli<span>.</span></h1>
-        <p class="lead">I build models that generate 3D point clouds and map land cover from spectral images. I studied computer science at <strong>IIT Bombay</strong>.</p>
+        <p class="lead">I build models that turn noise into 3D shapes and spectral images into land cover maps. I studied computer science at <strong>IIT Bombay</strong>.</p>
         <div class="actions">
-          <a class="primary" href="#projects">View projects <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="primary" href="#diffusion">Try 3D diffusion <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="social" href="https://www.linkedin.com/in/yashmailapalli/">
             <svg class="logo" aria-hidden="true"><use href="#linkedin"/></svg>
             LinkedIn <svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
@@ -62,14 +62,17 @@
       <figure class="orbit">
         <img id="disk" src="assets/view-8.5.webp" width="1560" height="1040" fetchpriority="high"
              alt="A black hole seen just above its disk, with bands of blue and violet light curving around the shadow.">
-        <button id="rotate" hidden type="button" aria-controls="disk">
-          <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M18 7c2.4.9 4 2.2 4 4 0 3-4.5 5.5-10 5.5S2 14 2 11s4.5-5.5 10-5.5h1.5M10 2l3.5 3.5L10 9"/>
-            <path d="M8.5 13 12 16.5 8.5 20"/>
-          </svg>
-          Change view
-        </button>
-        <span class="sr-only" aria-live="polite" id="view-status"></span>
+        <figcaption class="orbit-actions">
+          <a href="https://github.com/Yash03x/cosmic-simulation" aria-label="Cosmic Simulation, the C++ project that inspired this illustration">Cosmic Simulation <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          <button id="rotate" hidden type="button" aria-controls="disk">
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M18 7c2.4.9 4 2.2 4 4 0 3-4.5 5.5-10 5.5S2 14 2 11s4.5-5.5 10-5.5h1.5M10 2l3.5 3.5L10 9"/>
+              <path d="M8.5 13 12 16.5 8.5 20"/>
+            </svg>
+            Change view
+          </button>
+          <span class="sr-only" aria-live="polite" id="view-status"></span>
+        </figcaption>
       </figure>
     </section>
     <section class="work wrap" id="projects" aria-labelledby="projects-title">
@@ -81,26 +84,26 @@
       </div>
       <article id="diffusion" class="experiment">
         <div class="experiment-copy">
-          <p class="eyebrow">CS 726 · IIT Bombay</p>
+          <p class="eyebrow">PyTorch · CS 726 · IIT Bombay</p>
           <h3>3D diffusion models</h3>
-          <p>How does a cloud of random points become a helix? Replay 100 denoising steps from our trained models, starting with the same 2,048 points.</p>
-          <p>Our team tested five noise schedules. A quadratic schedule produced the closest match to the helix. A linear one worked best for the sine surface.</p>
-          <div class="resources">
-            <a class="more" href="https://github.com/Yash03x/CS726_DDPM">Source code <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
-            <a class="more" href="https://github.com/Yash03x/CS726_DDPM/blob/main/report.pdf">Read report <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
-          </div>
+          <p>I built this viewer to compare two models our team trained. Both runs start with the same 2,048 random points. <span id="compare-hint" hidden>Select <strong>Compare</strong> and press play to follow all 100 steps.</span></p>
         </div>
         <figure class="viewer" aria-label="Recorded diffusion samples">
           <div class="view-options" hidden>
             <div class="datasets" role="group" aria-label="Dataset">
               <button type="button" data-model="helix" aria-pressed="true">Helix</button>
               <button type="button" data-model="sine" aria-pressed="false">Sine</button>
+              <button type="button" data-model="both" aria-pressed="false">Compare</button>
             </div>
-            <button type="button" id="turn" title="Rotate the point cloud" aria-controls="samples">
+            <button type="button" id="turn" aria-label="Rotate" title="Rotate the point cloud" aria-controls="samples">
               <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M16 6.4c3.5.8 6 2.5 6 4.6 0 2.8-4.5 5-10 5S2 13.8 2 11c0-2.7 4.5-5 10-5m-4 6 4 4-4 4"/>
-              </svg> Rotate
+              </svg> <span>Rotate</span>
             </button>
+          </div>
+          <div class="comparison-labels" hidden aria-hidden="true">
+            <span>Helix <small>Quadratic</small></span>
+            <span>Sine <small>Linear</small></span>
           </div>
           <div class="plot">
             <img id="sample-cover" src="assets/helix.webp" loading="lazy" width="1000" height="500" alt="The model’s output forms a helix after 100 denoising steps.">
@@ -117,8 +120,15 @@
             <span class="step-readout" aria-hidden="true">Step <span id="frame">100</span> / 100</span>
           </div>
           <p id="viewer-status" role="status"></p>
-          <figcaption class="sr-only" id="samples-note">The 2,048 samples start as Gaussian noise. By step 100 they form a helix or a rippled surface. Blue points have low z coordinates and pink points have high ones. The view zooms to keep all points visible.</figcaption>
+          <figcaption class="sr-only" id="samples-note">The 2,048 samples start as Gaussian noise. By step 100 they form a helix or a rippled surface. Compare shows the helix on the left and the sine surface on the right, with the same camera and scale. Blue points have low z coordinates and pink points have high ones. The view zooms to keep all points visible.</figcaption>
         </figure>
+        <div class="experiment-result">
+          <p>We tested five noise schedules. Negative log-likelihood barely changed, so we used Earth mover’s distance to compare the results. The quadratic schedule gave the closest match to the helix, and the linear schedule to the sine surface.</p>
+          <div class="resources">
+            <a class="more" href="https://github.com/Yash03x/CS726_DDPM">Source code <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="more" href="https://github.com/Yash03x/CS726_DDPM/blob/main/report.pdf">Read report <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
       </article>
       <div class="grid">
         <article class="project">
@@ -167,7 +177,8 @@
     <section id="about" class="about wrap" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
       <div>
-        <p>One question I keep coming back to is what to measure. In our diffusion experiments, negative log-likelihood barely changed across models. Earth mover’s distance gave us a clearer answer. The simplest network we tested performed best on both datasets.</p>
+        <p>I started at Hilti as a summer intern in Pune, India, and returned as a software engineer. In February 2025, I moved into data science at Hilti Deutschland in Bavaria, Germany.</p>
+        <p>At IIT Bombay I studied computer science and engineering with a minor in AI and data science. For a summer project, I used the positions of joints to <a href="https://github.com/Yash03x/Yoga-Pose-Estimation">recognise yoga poses</a>.</p>
         <p>For <a href="https://github.com/Yash03x/spyboxd">Spyboxd</a>, the question was how to pick a film for a group when one friend has rated thousands of movies and another has only logged a few. I gave each person’s watchlist equal weight in the ranking.</p>
         <a class="more" href="https://www.linkedin.com/in/yashmailapalli/">Connect on LinkedIn <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
