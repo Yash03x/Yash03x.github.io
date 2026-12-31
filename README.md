@@ -1,6 +1,6 @@
 # Yash Mailapalli
 
-[Portfolio](https://yash03x.github.io/) · [Diffusion demo](https://yash03x.github.io/#diffusion) · [GitHub profile](https://github.com/Yash03x)
+[Portfolio](https://yash03x.github.io/) · [Diffusion demo](https://yash03x.github.io/#diffusion) · [Technical notes](https://yash03x.github.io/#notes) · [Résumé](https://yash03x.github.io/resume/) · [GitHub profile](https://github.com/Yash03x)
 
 I’m a data scientist. This site collects my machine learning projects at IIT Bombay and the tools I build in my spare time. The black hole illustration was inspired by [Cosmic Simulation](https://github.com/Yash03x/cosmic-simulation).
 
@@ -37,6 +37,10 @@ One canvas draws all 2,048 points with an orthographic projection. It groups mar
 Use **Compare** or [open both recordings directly](https://yash03x.github.io/?view=compare#diffusion) to view them at the same step. The panels share the same rotation and camera scale, using the larger radius of the two point clouds at each step. The two runs use different trained models and noise schedules, so the replay illustrates the shapes they generate. See the report for the controlled schedule comparison.
 
 By default the first file loads when the viewer enters the viewport and the second loads on request. The comparison link requests both when the viewer enters the viewport. Each file is about 1.2 MiB. Browsers that advertise data saver mode wait for a click. Native buttons and a range slider handle touch and keyboard input. Playback starts on request and pauses offscreen.
+
+## Résumé
+
+Edit [resume/index.html](resume/index.html) and open [the local résumé](http://127.0.0.1:3000/resume/) in Chromium. Print to PDF on A4 at 100% with headers and footers off. Save the single page as `resume/Yash-Mailapalli-Resume.pdf` and check its links. Both the profile and portfolio use that file.
 
 ## Course archive
 

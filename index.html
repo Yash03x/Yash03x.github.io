@@ -39,9 +39,10 @@
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
-      <a class="profile-link" href="https://github.com/Yash03x">
+      <a href="resume/">Résumé</a>
+      <a class="profile-link" aria-label="GitHub" href="https://github.com/Yash03x">
         <svg class="logo" aria-hidden="true"><use href="#github"/></svg>
-        GitHub <svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+        <span>GitHub</span> <svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
       </a>
     </nav>
   </header>
@@ -134,7 +135,7 @@
         <article class="project">
           <img loading="lazy" src="assets/spectral.webp" alt="" width="600" height="600">
           <h3><a href="https://github.com/Yash03x/hyperspectral-land-cover">Land cover mapping <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
-          <p>We reduced the Indian Pines hyperspectral data to 40 components with kernel PCA, then trained an SVM to classify pixels.</p>
+          <p>Our SVM reached 80.24% accuracy on held-out pixels from the Indian Pines scene after kernel PCA reduced the data to 40 features.</p>
           <ul aria-label="Course and tools"><li>GNR 602</li><li>scikit-learn</li></ul>
         </article>
         <article class="project">
@@ -151,13 +152,13 @@
         <article class="project spyboxd">
           <img loading="lazy" src="assets/film.webp" alt="" width="600" height="600">
           <h3><a href="https://github.com/Yash03x/spyboxd">Spyboxd <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
-          <p>Compare Letterboxd histories with friends and find a film nobody in the group has seen.</p>
+          <p>Find a film nobody in the group has seen. Each friend’s Letterboxd watchlist gets equal weight.</p>
           <ul aria-label="Built with"><li>Python</li><li>Next.js</li><li>PostgreSQL</li></ul>
         </article>
         <article class="project vox">
           <img loading="lazy" src="assets/wave.webp" alt="" width="600" height="600">
           <h3><a href="https://github.com/Yash03x/voxrouter">VoxRouter <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
-          <p>Give Claude Code or Codex a task by voice. If one hits its limit, the other takes over.</p>
+          <p>Route spoken tasks to Claude Code or Codex. A local journal carries progress across a switch.</p>
           <ul aria-label="Built with"><li>Swift</li><li>macOS</li></ul>
         </article>
         <article class="project cosmic">
@@ -174,13 +175,24 @@
         </article>
       </div>
     </section>
+    <section id="notes" class="notes wrap" aria-labelledby="notes-title">
+      <h2 id="notes-title">Technical notes</h2>
+      <ul>
+        <li><a href="https://github.com/Yash03x/3d-point-cloud-diffusion/blob/main/docs/replay.md">Why two diffusion models share one camera <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></li>
+        <li><a href="https://github.com/Yash03x/hyperspectral-land-cover/blob/main/docs/reading-the-map.md">Why a land cover map can look better than its score <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></li>
+        <li><a href="https://github.com/Yash03x/voxrouter/blob/main/docs/handoff.md">What survives a switch between coding agents? <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></li>
+      </ul>
+    </section>
     <section id="about" class="about wrap" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
       <div>
         <p>I started at Hilti as a summer intern in Pune, India, and returned as a software engineer. In February 2025, I moved into data science at Hilti Deutschland in Bavaria, Germany.</p>
-        <p>At IIT Bombay I studied computer science and engineering with a minor in AI and data science. For a summer project, I used the positions of joints to <a href="https://github.com/Yash03x/Yoga-Pose-Estimation">recognise yoga poses</a>.</p>
+        <p>I graduated with honours in computer science and engineering from IIT Bombay, with a minor in AI and data science. For a summer project, I used the positions of joints to <a href="https://github.com/Yash03x/Yoga-Pose-Estimation">recognise yoga poses</a>.</p>
         <p>For <a href="https://github.com/Yash03x/spyboxd">Spyboxd</a>, the question was how to pick a film for a group when one friend has rated thousands of movies and another has only logged a few. I gave each person’s watchlist equal weight in the ranking.</p>
-        <a class="more" href="https://www.linkedin.com/in/yashmailapalli/">Connect on LinkedIn <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+        <div class="contact">
+          <a class="more" href="https://www.linkedin.com/in/yashmailapalli/">Connect on LinkedIn <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="more" href="resume/Yash-Mailapalli-Resume.pdf" download>Download résumé (PDF) <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
