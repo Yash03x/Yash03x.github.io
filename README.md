@@ -14,7 +14,17 @@ The introduction and projects are in `index.html`. The images, typeface, and rec
 
 The [CS726 project](https://github.com/Yash03x/3d-point-cloud-diffusion) was a team effort. The viewer replays one sampling run from each of our saved checkpoints. Both runs start with the same Gaussian noise. The helix uses a quadratic noise schedule and the sine surface uses a linear schedule. See our [experiment report](https://github.com/Yash03x/3d-point-cloud-diffusion/blob/main/report.pdf) for the comparison of all five schedules.
 
-Each file stores 101 frames of 2,048 points in XYZ order. Frame zero contains the starting noise and frame 100 contains the final model output. Each coordinate is a signed little-endian 16-bit integer divided by 4,096. The maximum rounding error is 1/8,192 in standardized coordinates.
+Each full recording stores 101 frames of 2,048 points in XYZ order. Frame zero contains the starting noise and frame 100 contains the final model output. Each coordinate is a signed little-endian 16-bit integer divided by 4,096. The maximum rounding error is 1/8,192 in standardized coordinates.
+
+### Follow a dot
+
+Click a point or choose **Follow a dot**. The viewer matches the same row in both recordings and draws its earlier positions in gold. Enter any number from 1 to 2,048 to follow a particular dot. Try 1,618 and 101 at step 100. The distance below the slider uses all three coordinates, so rotating the camera leaves it unchanged. This measurement describes one pair of samples and says nothing about the quality of the models.
+
+A link such as [dot 1,618](https://yash03x.github.io/?view=compare&dot=1618#diffusion) opens a specific comparison at step 100. Tracing loads both full recordings, about 2.4 MiB in total, and holds the camera scale fixed for the entire path. With reduced motion enabled, choosing a dot shows its path without starting playback. The slider and Play button work either way.
+
+### Check the recordings
+
+Run `python3 tools/check_samples.py` with Python 3.8 or later. The script uses only the standard library. It checks the frame counts, compares the starting points byte for byte, verifies each lightweight preview against the final recording and verifies the three distances quoted in the dot example. It prints the camera radii at steps 0, 50 and 100. See [the camera calculation](https://github.com/Yash03x/3d-point-cloud-diffusion/blob/main/docs/replay.md) for the expected values.
 
 ### Recreate the samples
 
@@ -36,7 +46,9 @@ One canvas draws all 2,048 points with an orthographic projection. It groups mar
 
 Use **Compare** or [open both recordings directly](https://yash03x.github.io/?view=compare#diffusion) to view them at the same step. The panels share the same rotation and camera scale, using the larger radius of the two point clouds at each step. The two runs use different trained models and noise schedules, so the replay illustrates the shapes they generate. See the report for the controlled schedule comparison.
 
-By default the first file loads when the viewer enters the viewport and the second loads on request. The comparison link requests both when the viewer enters the viewport. Each file is about 1.2 MiB. Browsers that advertise data saver mode wait for a click. Native buttons and a range slider handle touch and keyboard input. Playback starts on request and pauses offscreen.
+The homepage loads only the last helix frame (12 KiB). The comparison link without a selected dot loads the last frame of each model (24 KiB total). The exporter writes each final frame to a separate `-end.bin` file so visitors can rotate the shapes before downloading a full recording. Selecting Play or moving the slider requests the active trajectory or both trajectories for Compare. Each recording is about 1.2 MiB. Browsers with data saver enabled wait for a click before requesting sample data.
+
+Drag horizontally to spin a cloud. Rotate cycles through four fixed viewpoints. Use the arrow keys, Home and End on the slider. Playback starts on request and pauses when the viewer leaves the screen.
 
 ## Résumé
 

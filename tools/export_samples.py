@@ -43,6 +43,7 @@ def export(project):
         encoded = np.rint(xyz * SCALE).astype("<i2")
         assert np.max(np.abs(encoded / SCALE - xyz)) <= 0.5 / SCALE
         encoded.tofile(ASSETS / f"{name}.bin")
+        encoded[-1].tofile(ASSETS / f"{name}-end.bin")
 
 
 if __name__ == "__main__":
