@@ -164,6 +164,21 @@ function arcadeScores(runs, seed = null) {
   return { scores, main, share: mean(shares), episodes: sum(rows.map((r) => r.scores.full.length)) };
 }
 
+// Look up one actor only. The integer IDs have no shared meaning across fits.
+function arcadeMenu(run, mask) {
+  if (!Number.isInteger(mask) || mask < 1 || mask > 255) throw RangeError("Invalid skill set");
+  const mean = (values) => values.reduce((a, b) => a + b, 0) / values.length;
+  const scores = run.menus[mask - 1], full = run.menus[254];
+  const ids = run.steps.map((_, i) => i).filter((i) => mask & (1 << i));
+  const picked = run.steps.map((_, i) => i).filter((i) => run.masks.selected & (1 << i));
+  return {
+    ids, scores, full, picked, mean: mean(scores), baseline: mean(full),
+    wins: scores.filter((s, i) => s > full[i]).length,
+    ties: scores.filter((s, i) => s === full[i]).length,
+    fresh: mean(run.test.selected), freshAll: mean(run.test.full),
+  };
+}
+
 // A decision is recorded at the start of a move. State t follows t moves.
 function pinballFrame(run, move) {
   if (!Number.isInteger(move) || move < 0 || move > run.steps) throw new RangeError("unknown move");

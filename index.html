@@ -176,11 +176,12 @@
         </details>
         <details id="options">
           <summary>Did my Seaquest agent need all eight skills?</summary>
-          <p>I froze the weights, counted which skill the actor used most, then changed which ones it could choose. I scored each combination on a fresh set of episodes.</p>
+          <p>I counted which skill each actor used most, then froze the weights and restricted the choices. I scored each set on the same eight new episodes for each of three actors.</p>
           <p>The full set averaged 290 points. With only the busiest skill it scored 287.5. Take that one away and it fell to 145.8. In Asterix, removing the busiest skill actually helped on average.</p>
-          <p>I trained three actors per game. You can switch between them in the results to see how much the answers vary.</p>
+          <p>In one Seaquest episode the actor made seven decisions and picked the same skill every time. In H.E.R.O. the actor tried a different skill on move 115. You can step through those choices and try all 255 sets for each actor.</p>
           <div class="resources">
             <a class="more" href="/options/#games">Compare seven games</a>
+            <a class="more" href="/options/?game=Hero&amp;actor=2&amp;decision=49#games">Follow decision 49</a>
             <a class="more" href="/options/#pinball">Replay Pinball</a>
             <a class="more" href="https://github.com/Yash03x/Yash03x.github.io/blob/research/options-in-rl/docs/sets.md">Try the weights <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
           </div>

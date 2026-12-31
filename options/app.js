@@ -547,6 +547,14 @@
     if (Number.isInteger(skillMask) && skillMask > 0 && skillMask <= 255 && skillMask !== 69)
       p.set("skills", skillMask);
     if (["each", "never"].includes(extra.get("stop"))) p.set("stop", extra.get("stop"));
+    const game = extra.get("game");
+    if (Object.hasOwn(D.arcade, game) && game !== "Seaquest") p.set("game", game);
+    if (["0", "1", "2"].includes(extra.get("actor"))) {
+      p.set("actor", extra.get("actor"));
+      const keep = Number(extra.get("keep"));
+      if (Number.isInteger(keep) && keep >= 1 && keep < 255) p.set("keep", keep);
+      else if (/^[1-9][0-9]{0,2}$/.test(extra.get("decision"))) p.set("decision", extra.get("decision"));
+    }
     const url = location.pathname + (p.size ? "?" + p : "") + location.hash;
     if (url !== location.pathname + location.search + location.hash)
       history.replaceState(null, "", url);
@@ -653,7 +661,10 @@
   for (const id of Object.keys(games).sort()) {
     $("game").add(new Option(names[id] || id, id));
   }
-  $("game").value = "Seaquest";
+  const params = new URLSearchParams(location.search);
+  const initial = params.get("game");
+  $("game").value = Object.hasOwn(games, initial) ? initial : "Seaquest";
+  $("gameSeed").value = ["0", "1", "2"].includes(params.get("actor")) ? params.get("actor") : "all";
   const scores = () => {
     const seed = $("gameSeed").value;
     const view = arcadeScores(games[$("game").value], seed === "all" ? null : Number(seed));
@@ -677,8 +688,123 @@
     $("exposure").textContent = detail + ". " + (100 * view.share).toFixed(1) +
       "% of the calibration moves on average. Each score averages " + view.episodes + " new episodes.";
   };
-  $("game").onchange = $("gameSeed").onchange = scores;
-  scores();
+  const boxes = Array.from({ length: 8 }, (_, i) => {
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.setAttribute("aria-label", "Arcade skill " + i);
+    const label = document.createElement("label");
+    label.append(box, String(i));
+    $("gameBoxes").append(label);
+    return box;
+  });
+  function showEpisode(episode, requested) {
+    const slider = $("launchAt"), events = episode.trace;
+    const start = [];
+    let move = 1;
+    for (const event of events) {
+      start.push(move);
+      move += event.moves;
+    }
+    const count = (n, one, many) => n + " " + (n === 1 ? one : many);
+    $("decisionTitle").textContent = "Episode 1 · " +
+      count(events.length, "decision", "decisions") + ", " +
+      count(episode.switches, "switch", "switches");
+    const n = Number(requested);
+    const linked = Number.isInteger(n) && n >= 1 && n <= events.length;
+    slider.max = events.length;
+    slider.disabled = events.length === 1;
+    slider.value = linked ? n : 1;
+    $("fullEpisode").open = linked;
+    function show(write = true) {
+      const j = Number(slider.value) - 1;
+      const event = events[j], prev = events[j - 1];
+      const next = events.findIndex((e, i) => i > j && e.option !== event.option);
+      $("launchPosition").textContent = (j + 1) + " of " + events.length;
+      $("launchRange").textContent = event.moves === 1 ? "Move " + start[j] :
+        "Moves " + start[j] + "–" + (start[j] + event.moves - 1);
+      const state = !prev ? "Start" : prev.option === event.option ? "Reselect" : "Switch";
+      $("launchSkill").textContent = state + " · Skill " + event.option;
+      const stop = !prev ? "" : "Skill " + prev.option + " stopped with probability " +
+        (event.stop_probability * 100).toFixed(2) + "%. ";
+      const choose = event.explore ? "The actor explored. Its greedy choice was " +
+        event.greedy + ". " : "The actor chose the highest-valued skill. ";
+      $("launchDetail").textContent = stop + choose + "It scored " +
+        count(event.score, "point", "points") + " before this run of the skill ended.";
+      slider.setAttribute("aria-valuetext", $("launchPosition").textContent + ". " +
+        $("launchSkill").textContent + ". " + $("launchRange").textContent);
+      $("nextSwitch").hidden = !episode.switches;
+      $("nextSwitch").textContent = next < 0 ? "Back to the start" : "Next switch";
+      $("nextSwitch").onclick = () => { slider.value = next < 0 ? 1 : next + 1; show(); };
+      if (!write || !/^https?:$/.test(location.protocol)) return;
+      const link = new URL(location.href);
+      link.searchParams.set("decision", j + 1);
+      link.hash = "games";
+      history.replaceState(null, "", link);
+    }
+    slider.oninput = () => show();
+    show(false);
+  }
+  function refresh(mask, write = true) {
+    const game = $("game").value, actor = $("gameSeed").value;
+    scores();
+    $("arcadeMenu").hidden = actor === "all";
+    $("openActor").hidden = actor !== "all";
+    if (actor !== "all") {
+      const run = games[game][Number(actor)];
+      const result = arcadeMenu(run, mask);
+      $("fullEpisode").hidden = mask !== 255;
+      if (mask === 255) showEpisode(run.episode, write ? null : params.get("decision"));
+      boxes.forEach((box, i) => {
+        box.checked = Boolean(mask & (1 << i));
+        box.disabled = box.checked && result.ids.length === 1;
+      });
+      $("mainSkill").onclick = () => refresh(1 << run.steps.indexOf(Math.max(...run.steps)));
+      $("searchPick").onclick = () => refresh(run.masks.selected);
+      $("yourScore").textContent = result.mean.toFixed(2);
+      $("fullScore").textContent = result.baseline.toFixed(2);
+      $("gamePaired").textContent = "Compared with all eight skills, your set scored higher in " +
+        result.wins + " episodes, tied in " + result.ties + " and scored lower in " +
+        (result.scores.length - result.wins - result.ties) + ".";
+      $("gameFresh").textContent = "On 32 fresh episodes, the top set (" + result.picked.join(", ") +
+        ") averaged " + result.fresh.toFixed(2) + " points. All eight averaged " +
+        result.freshAll.toFixed(2) + ".";
+      $("setCommand").textContent = "python -m options_lab.sets --game " + game + " --seed " +
+        actor + " --keep " + result.ids.join(" ");
+      const body = $("pairedScores").tBodies[0];
+      body.replaceChildren();
+      result.scores.forEach((value, i) => {
+        const row = body.insertRow();
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = i + 1;
+        row.append(heading);
+        row.insertCell().textContent = value;
+        row.insertCell().textContent = result.full[i];
+      });
+    }
+    if (!write || !/^https?:$/.test(location.protocol)) return;
+    const link = new URL(location.href);
+    for (const field of ["game", "actor", "keep", "decision"]) link.searchParams.delete(field);
+    if (game !== "Seaquest") link.searchParams.set("game", game);
+    if (actor !== "all") {
+      link.searchParams.set("actor", actor);
+      if (mask !== 255) link.searchParams.set("keep", mask);
+    }
+    link.hash = "games";
+    history.replaceState(null, "", link);
+  }
+  $("tryActor").onclick = () => {
+    $("gameSeed").value = "0";
+    refresh(255);
+    boxes[0].focus();
+  };
+  $("allArcadeSkills").onclick = () => refresh(255);
+  $("game").onchange = $("gameSeed").onchange = () => refresh(255);
+  boxes.forEach((box) => {
+    box.onchange = () => refresh(boxes.reduce((m, b, i) => b.checked ? m | (1 << i) : m, 0));
+  });
+  const kept = Number(params.get("keep"));
+  refresh(Number.isInteger(kept) && kept >= 1 && kept <= 255 ? kept : 255, false);
   $("scores").hidden = false;
 
   const { layout, runs } = roomsData.pinball;

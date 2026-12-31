@@ -739,24 +739,24 @@ select:hover {
 #score-only_main::after { background: var(--mint); }
 #score-without_main::after { background: var(--gold); }
 #score-without_opposite::after { background: var(--muted); }
-#trainedMenu fieldset {
+#trainedMenu fieldset, #arcadeMenu fieldset {
   margin: 0;
   border: 0;
   padding: 0;
 }
-#trainedMenu, #trainedMenu fieldset {
+#trainedMenu, #trainedMenu fieldset, #arcadeMenu fieldset {
   min-width: 0;
 }
-#trainedMenu legend {
+#trainedMenu legend, #arcadeMenu legend {
   font-weight: 580;
   margin-bottom: 10px;
 }
-#trainedBoxes {
+#trainedBoxes, #gameBoxes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
 }
-#trainedBoxes label, .trained-presets button {
+#trainedBoxes label, #gameBoxes label, .trained-presets button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -767,12 +767,12 @@ select:hover {
   border: 1px solid var(--line);
   border-radius: 9px;
 }
-#trainedBoxes input {
+#trainedBoxes input, #gameBoxes input {
   width: 16px;
   height: 16px;
   margin: 0;
 }
-#trainedBoxes label:has(:checked) {
+#trainedBoxes label:has(:checked), #gameBoxes label:has(:checked) {
   background: #221d34;
   color: var(--accent);
   border-color: #7a6a9f;
@@ -791,7 +791,24 @@ select:hover {
   padding: 4px 10px;
 }
 .trained-presets button:hover { border-color: var(--accent); }
-#trainedSuccess { color: var(--mint); }
+#trainedSuccess, #yourScore { color: var(--mint); }
+#arcadeMenu { margin-top: 20px; }
+#openActor[hidden] { display: none; }
+#pairedScores {
+  width: 100%;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  border-collapse: collapse;
+}
+#pairedScores th, #pairedScores td { padding: 5px 0; border-bottom: 1px solid var(--line); }
+#pairedScores th:first-child { text-align: left; }
+#gameFresh, #choiceNow { font-size: 15px; }
+#fullEpisode { margin-bottom: 20px; }
+#nextSwitch[hidden] { display: none; }
+#choiceNow { flex-wrap: wrap; }
+#launchSkill { color: var(--mint); }
+#launchRange, #launchPosition { font-variant-numeric: tabular-nums; }
 .command {
   display: block;
   margin-top: 12px;
