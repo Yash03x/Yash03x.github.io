@@ -1,0 +1,7846 @@
+{
+  "training_after_switch": 10000,
+  "horizon": 100,
+  "summary": {
+    "OC4": {
+      "n": 100,
+      "mean_success": {
+        "learned": 0.6007796,
+        "each": 0.6025607,
+        "never": 0.3169343
+      },
+      "mean_calls": {
+        "learned": 44.3563799,
+        "each": 57.2443358,
+        "never": 1.0
+      },
+      "learned_minus_each": -0.0017811,
+      "learned_beats_each": 30,
+      "success_remove_random": 0.5013548,
+      "success_remove_most_harmful": 0.3517725,
+      "any_removal_helps_by_5_points": 17,
+      "any_removal_hurts_by_5_points": 74
+    },
+    "OC8": {
+      "n": 100,
+      "mean_success": {
+        "learned": 0.6916274,
+        "each": 0.6936024,
+        "never": 0.3503398
+      },
+      "mean_calls": {
+        "learned": 37.887034,
+        "each": 49.2741966,
+        "never": 1.0
+      },
+      "learned_minus_each": -0.001975,
+      "learned_beats_each": 27,
+      "success_remove_random": 0.6393831,
+      "success_remove_most_harmful": 0.4559165,
+      "any_removal_helps_by_5_points": 25,
+      "any_removal_hurts_by_5_points": 77
+    }
+  },
+  "runs": [
+    {
+      "seed": 10000,
+      "target": [
+        6,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.35432047,
+          "moves": 80.6356144,
+          "calls": 63.14767397,
+          "effective_options": 3.71941972,
+          "action_divergence": 0.21292286
+        },
+        "each": {
+          "success": 0.35080003,
+          "moves": 81.07293148,
+          "calls": 81.07293148,
+          "effective_options": 3.70524345,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.20138517,
+          "moves": 88.48252518,
+          "calls": 1.0,
+          "effective_options": 3.25274611,
+          "action_divergence": 0.46982375
+        }
+      },
+      "success_without": [
+        0.40141402,
+        0.38872785,
+        0.42292369,
+        0.46785216
+      ]
+    },
+    {
+      "seed": 10000,
+      "target": [
+        6,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999378,
+          "moves": 18.947724,
+          "calls": 12.97588582,
+          "effective_options": 5.03705706,
+          "action_divergence": 0.04227909
+        },
+        "each": {
+          "success": 0.99999574,
+          "moves": 18.59997301,
+          "calls": 18.59997301,
+          "effective_options": 5.04340829,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.4290835,
+          "moves": 76.52248571,
+          "calls": 1.0,
+          "effective_options": 4.9838136,
+          "action_divergence": 0.46829499
+        }
+      },
+      "success_without": [
+        0.55620644,
+        0.7713495,
+        0.99992916,
+        0.88323941,
+        0.99874019,
+        0.99999258,
+        0.99064949,
+        0.99999212
+      ]
+    },
+    {
+      "seed": 10001,
+      "target": [
+        7,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99991209,
+          "moves": 18.22211342,
+          "calls": 11.67499231,
+          "effective_options": 2.63346581,
+          "action_divergence": 0.05481822
+        },
+        "each": {
+          "success": 0.99996402,
+          "moves": 17.63652015,
+          "calls": 17.63652015,
+          "effective_options": 2.66225869,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.52269801,
+          "moves": 66.37713558,
+          "calls": 1.0,
+          "effective_options": 2.04437382,
+          "action_divergence": 0.2975333
+        }
+      },
+      "success_without": [
+        0.96120226,
+        0.99958135,
+        0.9083876,
+        0.99991209
+      ]
+    },
+    {
+      "seed": 10001,
+      "target": [
+        7,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.94333682,
+          "moves": 33.51902888,
+          "calls": 25.20395138,
+          "effective_options": 3.01538984,
+          "action_divergence": 0.03246142
+        },
+        "each": {
+          "success": 0.95749901,
+          "moves": 31.79469354,
+          "calls": 31.79469354,
+          "effective_options": 3.07951004,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.59755151,
+          "moves": 60.26277286,
+          "calls": 1.0,
+          "effective_options": 3.69541029,
+          "action_divergence": 0.38246169
+        }
+      },
+      "success_without": [
+        0.94333682,
+        0.94070662,
+        0.94560741,
+        0.9431472,
+        0.45894588,
+        0.85447775,
+        0.87825719,
+        0.94333682
+      ]
+    },
+    {
+      "seed": 10002,
+      "target": [
+        8,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99917712,
+          "moves": 20.26232382,
+          "calls": 13.76131669,
+          "effective_options": 2.68528902,
+          "action_divergence": 0.01301791
+        },
+        "each": {
+          "success": 0.99922811,
+          "moves": 20.17996571,
+          "calls": 20.17996571,
+          "effective_options": 2.68240852,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.91174718,
+          "moves": 38.1518608,
+          "calls": 1.0,
+          "effective_options": 1.68670934,
+          "action_divergence": 0.25111256
+        }
+      },
+      "success_without": [
+        0.73274586,
+        0.99920315,
+        0.99503288,
+        0.99916759
+      ]
+    },
+    {
+      "seed": 10002,
+      "target": [
+        8,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999689,
+          "moves": 15.86487336,
+          "calls": 11.04655791,
+          "effective_options": 4.61858308,
+          "action_divergence": 0.01775297
+        },
+        "each": {
+          "success": 0.99999713,
+          "moves": 15.7907065,
+          "calls": 15.7907065,
+          "effective_options": 4.60841942,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.83533046,
+          "moves": 40.65002195,
+          "calls": 1.0,
+          "effective_options": 3.63930175,
+          "action_divergence": 0.34497774
+        }
+      },
+      "success_without": [
+        0.9999638,
+        0.9094486,
+        0.99999647,
+        0.9999965,
+        0.99999685,
+        0.99999066,
+        0.99999684,
+        0.97801953
+      ]
+    },
+    {
+      "seed": 10003,
+      "target": [
+        9,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99999748,
+          "moves": 17.76700154,
+          "calls": 12.80412839,
+          "effective_options": 3.36312494,
+          "action_divergence": 0.03930951
+        },
+        "each": {
+          "success": 0.99999839,
+          "moves": 17.43925911,
+          "calls": 17.43925911,
+          "effective_options": 3.34790416,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.52629624,
+          "moves": 67.00624163,
+          "calls": 1.0,
+          "effective_options": 2.87064803,
+          "action_divergence": 0.36885498
+        }
+      },
+      "success_without": [
+        0.95027326,
+        0.94187803,
+        0.99999716,
+        0.97096831
+      ]
+    },
+    {
+      "seed": 10003,
+      "target": [
+        9,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.95562235,
+          "moves": 39.82185608,
+          "calls": 30.34669865,
+          "effective_options": 2.96851088,
+          "action_divergence": 0.02986327
+        },
+        "each": {
+          "success": 0.94811441,
+          "moves": 41.32526541,
+          "calls": 41.32526541,
+          "effective_options": 3.21378871,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.52620773,
+          "moves": 69.36518944,
+          "calls": 1.0,
+          "effective_options": 4.34258319,
+          "action_divergence": 0.4050661
+        }
+      },
+      "success_without": [
+        0.93886132,
+        0.95542569,
+        0.55137152,
+        0.96003092,
+        0.8841054,
+        0.95562235,
+        0.76777776,
+        0.95562235
+      ]
+    },
+    {
+      "seed": 10004,
+      "target": [
+        10,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.92368709,
+          "moves": 46.88344281,
+          "calls": 36.43812678,
+          "effective_options": 3.31687717,
+          "action_divergence": 0.10125051
+        },
+        "each": {
+          "success": 0.94397021,
+          "moves": 44.30961799,
+          "calls": 44.30961799,
+          "effective_options": 3.33366308,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.13248451,
+          "moves": 92.44256058,
+          "calls": 1.0,
+          "effective_options": 2.84818875,
+          "action_divergence": 0.37638295
+        }
+      },
+      "success_without": [
+        0.83177471,
+        0.5259423,
+        0.44972315,
+        0.91339643
+      ]
+    },
+    {
+      "seed": 10004,
+      "target": [
+        10,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99996678,
+          "moves": 21.44349787,
+          "calls": 15.83465802,
+          "effective_options": 7.10471819,
+          "action_divergence": 0.07900536
+        },
+        "each": {
+          "success": 0.99998253,
+          "moves": 20.86627053,
+          "calls": 20.86627053,
+          "effective_options": 7.02320192,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.18559333,
+          "moves": 89.61764743,
+          "calls": 1.0,
+          "effective_options": 4.84693941,
+          "action_divergence": 0.49179865
+        }
+      },
+      "success_without": [
+        0.84547301,
+        0.97261793,
+        0.98356758,
+        0.99995055,
+        0.99993053,
+        0.99979228,
+        0.57707027,
+        0.99402499
+      ]
+    },
+    {
+      "seed": 10005,
+      "target": [
+        6,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99472173,
+          "moves": 27.14829871,
+          "calls": 19.97192847,
+          "effective_options": 3.23601315,
+          "action_divergence": 0.13010436
+        },
+        "each": {
+          "success": 0.99360687,
+          "moves": 26.57340562,
+          "calls": 26.57340562,
+          "effective_options": 3.27893197,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.41226554,
+          "moves": 71.89948319,
+          "calls": 1.0,
+          "effective_options": 3.62616076,
+          "action_divergence": 0.37912868
+        }
+      },
+      "success_without": [
+        0.90586576,
+        0.97317375,
+        0.52183572,
+        0.8257869
+      ]
+    },
+    {
+      "seed": 10005,
+      "target": [
+        6,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99996112,
+          "moves": 20.12008351,
+          "calls": 13.82538865,
+          "effective_options": 4.70951905,
+          "action_divergence": 0.04953311
+        },
+        "each": {
+          "success": 0.99997774,
+          "moves": 19.65392335,
+          "calls": 19.65392335,
+          "effective_options": 4.71273729,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.3888442,
+          "moves": 74.92850333,
+          "calls": 1.0,
+          "effective_options": 2.86310089,
+          "action_divergence": 0.26233009
+        }
+      },
+      "success_without": [
+        0.91221374,
+        0.9176169,
+        0.99996317,
+        0.96404222,
+        0.99838937,
+        0.44698577,
+        0.99996112,
+        0.99994868
+      ]
+    },
+    {
+      "seed": 10006,
+      "target": [
+        7,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99998052,
+          "moves": 19.68756897,
+          "calls": 14.00836899,
+          "effective_options": 2.66154869,
+          "action_divergence": 0.04174847
+        },
+        "each": {
+          "success": 0.99998603,
+          "moves": 19.35172993,
+          "calls": 19.35172993,
+          "effective_options": 2.62021074,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.66994525,
+          "moves": 53.57148191,
+          "calls": 1.0,
+          "effective_options": 2.12651892,
+          "action_divergence": 0.32144214
+        }
+      },
+      "success_without": [
+        0.99992913,
+        0.89599646,
+        0.57359974,
+        0.99998056
+      ]
+    },
+    {
+      "seed": 10006,
+      "target": [
+        7,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999007,
+          "moves": 17.24387134,
+          "calls": 11.77605535,
+          "effective_options": 5.16758373,
+          "action_divergence": 0.03728871
+        },
+        "each": {
+          "success": 0.99999235,
+          "moves": 17.0282828,
+          "calls": 17.0282828,
+          "effective_options": 5.16438586,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.43244291,
+          "moves": 66.90407432,
+          "calls": 1.0,
+          "effective_options": 4.48822073,
+          "action_divergence": 0.41543932
+        }
+      },
+      "success_without": [
+        0.99997904,
+        0.99999007,
+        0.99998883,
+        0.98821153,
+        0.9998762,
+        0.98425214,
+        0.85005058,
+        0.83866228
+      ]
+    },
+    {
+      "seed": 10007,
+      "target": [
+        8,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.98515929,
+          "moves": 27.63555052,
+          "calls": 20.74002105,
+          "effective_options": 2.96953032,
+          "action_divergence": 0.09035547
+        },
+        "each": {
+          "success": 0.98878562,
+          "moves": 26.70531007,
+          "calls": 26.70531007,
+          "effective_options": 2.96467238,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.57978049,
+          "moves": 64.96832652,
+          "calls": 1.0,
+          "effective_options": 2.7594674,
+          "action_divergence": 0.36607035
+        }
+      },
+      "success_without": [
+        0.66007217,
+        0.9313306,
+        0.9787754,
+        0.98515929
+      ]
+    },
+    {
+      "seed": 10007,
+      "target": [
+        8,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999279,
+          "moves": 17.90521329,
+          "calls": 12.86383873,
+          "effective_options": 5.75275981,
+          "action_divergence": 0.03407326
+        },
+        "each": {
+          "success": 0.99999458,
+          "moves": 17.715645,
+          "calls": 17.715645,
+          "effective_options": 5.72794869,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.54218632,
+          "moves": 66.11982971,
+          "calls": 1.0,
+          "effective_options": 4.27097676,
+          "action_divergence": 0.4325345
+        }
+      },
+      "success_without": [
+        0.93781859,
+        0.99815318,
+        0.99998337,
+        0.92644811,
+        0.85525042,
+        0.99772668,
+        0.99968951,
+        0.99999279
+      ]
+    },
+    {
+      "seed": 10008,
+      "target": [
+        9,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99439066,
+          "moves": 30.16487678,
+          "calls": 23.33523831,
+          "effective_options": 3.50782137,
+          "action_divergence": 0.06196673
+        },
+        "each": {
+          "success": 0.99583443,
+          "moves": 29.22680807,
+          "calls": 29.22680807,
+          "effective_options": 3.45564791,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.20501487,
+          "moves": 85.18900655,
+          "calls": 1.0,
+          "effective_options": 3.26031837,
+          "action_divergence": 0.43854063
+        }
+      },
+      "success_without": [
+        0.77915433,
+        0.42231782,
+        0.49816187,
+        0.95965637
+      ]
+    },
+    {
+      "seed": 10008,
+      "target": [
+        9,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99555708,
+          "moves": 28.92061471,
+          "calls": 21.83520003,
+          "effective_options": 5.34304732,
+          "action_divergence": 0.10188263
+        },
+        "each": {
+          "success": 0.99714746,
+          "moves": 27.72690574,
+          "calls": 27.72690574,
+          "effective_options": 5.34364404,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.34401075,
+          "moves": 79.62539728,
+          "calls": 1.0,
+          "effective_options": 5.72192898,
+          "action_divergence": 0.51752929
+        }
+      },
+      "success_without": [
+        0.99461383,
+        0.99324173,
+        0.8260935,
+        0.96975014,
+        0.98605263,
+        0.96483873,
+        0.99555708,
+        0.98966044
+      ]
+    },
+    {
+      "seed": 10009,
+      "target": [
+        10,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.21017964,
+          "moves": 89.31973705,
+          "calls": 67.47080511,
+          "effective_options": 3.5122945,
+          "action_divergence": 0.14133539
+        },
+        "each": {
+          "success": 0.15989797,
+          "moves": 91.2488014,
+          "calls": 91.2488014,
+          "effective_options": 3.54189878,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.10999633,
+          "moves": 92.85784612,
+          "calls": 1.0,
+          "effective_options": 2.43730854,
+          "action_divergence": 0.32296002
+        }
+      },
+      "success_without": [
+        0.28386133,
+        0.19257153,
+        0.17785016,
+        0.11154744
+      ]
+    },
+    {
+      "seed": 10009,
+      "target": [
+        10,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.84582785,
+          "moves": 53.14881756,
+          "calls": 39.16870849,
+          "effective_options": 6.02342738,
+          "action_divergence": 0.21753952
+        },
+        "each": {
+          "success": 0.70820031,
+          "moves": 59.33468196,
+          "calls": 59.33468196,
+          "effective_options": 5.90500902,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.55018636,
+          "moves": 70.96476144,
+          "calls": 1.0,
+          "effective_options": 4.49897199,
+          "action_divergence": 0.54764136
+        }
+      },
+      "success_without": [
+        0.84303847,
+        0.50984272,
+        0.61512921,
+        0.88581127,
+        0.82031941,
+        0.88452169,
+        0.64554873,
+        0.89004031
+      ]
+    },
+    {
+      "seed": 10010,
+      "target": [
+        6,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99993177,
+          "moves": 19.86236747,
+          "calls": 13.76647933,
+          "effective_options": 3.13625461,
+          "action_divergence": 0.06736477
+        },
+        "each": {
+          "success": 0.99997102,
+          "moves": 19.20375322,
+          "calls": 19.20375322,
+          "effective_options": 3.1342253,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.41660564,
+          "moves": 67.19635878,
+          "calls": 1.0,
+          "effective_options": 3.11856501,
+          "action_divergence": 0.3182719
+        }
+      },
+      "success_without": [
+        0.75751345,
+        0.4841702,
+        0.54767836,
+        0.99827069
+      ]
+    },
+    {
+      "seed": 10010,
+      "target": [
+        6,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99513224,
+          "moves": 24.72904022,
+          "calls": 16.93152888,
+          "effective_options": 5.21079437,
+          "action_divergence": 0.07348429
+        },
+        "each": {
+          "success": 0.99618718,
+          "moves": 23.82149477,
+          "calls": 23.82149477,
+          "effective_options": 5.20600271,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.45767313,
+          "moves": 64.41791517,
+          "calls": 1.0,
+          "effective_options": 5.49697999,
+          "action_divergence": 0.54167298
+        }
+      },
+      "success_without": [
+        0.9935115,
+        0.99516055,
+        0.52072564,
+        0.86322047,
+        0.96894823,
+        0.91480796,
+        0.9951047,
+        0.99249502
+      ]
+    },
+    {
+      "seed": 10011,
+      "target": [
+        7,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.55040254,
+          "moves": 68.66717196,
+          "calls": 52.97826769,
+          "effective_options": 3.96977663,
+          "action_divergence": 0.23718731
+        },
+        "each": {
+          "success": 0.55868756,
+          "moves": 67.24307815,
+          "calls": 67.24307815,
+          "effective_options": 3.92046865,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.32988047,
+          "moves": 81.49115853,
+          "calls": 1.0,
+          "effective_options": 3.33711918,
+          "action_divergence": 0.34531715
+        }
+      },
+      "success_without": [
+        0.53153501,
+        0.5146786,
+        0.45555131,
+        0.18802284
+      ]
+    },
+    {
+      "seed": 10011,
+      "target": [
+        7,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99990811,
+          "moves": 20.98471822,
+          "calls": 14.30887034,
+          "effective_options": 6.05198022,
+          "action_divergence": 0.10816616
+        },
+        "each": {
+          "success": 0.99997232,
+          "moves": 19.71725868,
+          "calls": 19.71725868,
+          "effective_options": 5.98454975,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.38495697,
+          "moves": 76.7058681,
+          "calls": 1.0,
+          "effective_options": 3.71867367,
+          "action_divergence": 0.40684497
+        }
+      },
+      "success_without": [
+        0.85790256,
+        0.99987106,
+        0.86375561,
+        0.94320189,
+        0.97426977,
+        0.99990811,
+        0.92069625,
+        0.63963143
+      ]
+    },
+    {
+      "seed": 10012,
+      "target": [
+        8,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99997878,
+          "moves": 19.36488637,
+          "calls": 13.46749491,
+          "effective_options": 3.92265205,
+          "action_divergence": 0.07109031
+        },
+        "each": {
+          "success": 0.99998648,
+          "moves": 18.55419896,
+          "calls": 18.55419896,
+          "effective_options": 3.92716272,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.45240768,
+          "moves": 71.11382846,
+          "calls": 1.0,
+          "effective_options": 2.84930828,
+          "action_divergence": 0.46160319
+        }
+      },
+      "success_without": [
+        0.99823737,
+        0.88584406,
+        0.9203123,
+        0.96063309
+      ]
+    },
+    {
+      "seed": 10012,
+      "target": [
+        8,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999659,
+          "moves": 17.91267708,
+          "calls": 12.66652557,
+          "effective_options": 4.41489384,
+          "action_divergence": 0.04892841
+        },
+        "each": {
+          "success": 0.99999786,
+          "moves": 17.53445162,
+          "calls": 17.53445162,
+          "effective_options": 4.41836455,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.40364955,
+          "moves": 75.1208973,
+          "calls": 1.0,
+          "effective_options": 3.99566503,
+          "action_divergence": 0.3409835
+        }
+      },
+      "success_without": [
+        0.99999659,
+        0.99999659,
+        0.96681522,
+        0.82781987,
+        0.92450521,
+        0.99553325,
+        0.9016286,
+        0.99999659
+      ]
+    },
+    {
+      "seed": 10013,
+      "target": [
+        9,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99537457,
+          "moves": 27.0070887,
+          "calls": 20.56312518,
+          "effective_options": 3.80082516,
+          "action_divergence": 0.07986379
+        },
+        "each": {
+          "success": 0.99669093,
+          "moves": 26.12846441,
+          "calls": 26.12846441,
+          "effective_options": 3.78522877,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.67025951,
+          "moves": 55.89729831,
+          "calls": 1.0,
+          "effective_options": 3.39827696,
+          "action_divergence": 0.37580925
+        }
+      },
+      "success_without": [
+        0.99993056,
+        0.87365748,
+        0.99160836,
+        0.72308544
+      ]
+    },
+    {
+      "seed": 10013,
+      "target": [
+        9,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99995768,
+          "moves": 21.72079909,
+          "calls": 16.12345721,
+          "effective_options": 5.56532223,
+          "action_divergence": 0.06933679
+        },
+        "each": {
+          "success": 0.99997953,
+          "moves": 20.99675147,
+          "calls": 20.99675147,
+          "effective_options": 5.54822881,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.59221617,
+          "moves": 67.916201,
+          "calls": 1.0,
+          "effective_options": 4.96250677,
+          "action_divergence": 0.47151778
+        }
+      },
+      "success_without": [
+        0.99995781,
+        0.8455448,
+        0.99840292,
+        0.83641029,
+        0.99989004,
+        0.95529801,
+        0.69557347,
+        0.9999565
+      ]
+    },
+    {
+      "seed": 10014,
+      "target": [
+        10,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99855195,
+          "moves": 29.05370234,
+          "calls": 22.42891567,
+          "effective_options": 3.20572814,
+          "action_divergence": 0.09080091
+        },
+        "each": {
+          "success": 0.99960481,
+          "moves": 26.62394418,
+          "calls": 26.62394418,
+          "effective_options": 3.26359186,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.22002334,
+          "moves": 87.42489275,
+          "calls": 1.0,
+          "effective_options": 2.60523011,
+          "action_divergence": 0.30519564
+        }
+      },
+      "success_without": [
+        0.74623347,
+        0.34041296,
+        0.78225514,
+        0.85644177
+      ]
+    },
+    {
+      "seed": 10014,
+      "target": [
+        10,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.03594316,
+          "moves": 97.36271153,
+          "calls": 77.76024034,
+          "effective_options": 4.0818587,
+          "action_divergence": 0.14242606
+        },
+        "each": {
+          "success": 0.03036048,
+          "moves": 97.59084525,
+          "calls": 97.59084525,
+          "effective_options": 4.0458136,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.13831772,
+          "moves": 93.41848406,
+          "calls": 1.0,
+          "effective_options": 4.05476104,
+          "action_divergence": 0.38695901
+        }
+      },
+      "success_without": [
+        0.03590486,
+        0.29994264,
+        0.03594316,
+        0.03594027,
+        0.04019579,
+        0.06722938,
+        0.0359813,
+        0.03485631
+      ]
+    },
+    {
+      "seed": 10015,
+      "target": [
+        6,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99329604,
+          "moves": 30.26887853,
+          "calls": 23.59498127,
+          "effective_options": 3.49467337,
+          "action_divergence": 0.13372088
+        },
+        "each": {
+          "success": 0.99814377,
+          "moves": 26.74668322,
+          "calls": 26.74668322,
+          "effective_options": 3.47465551,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.16109313,
+          "moves": 89.60844912,
+          "calls": 1.0,
+          "effective_options": 2.77099976,
+          "action_divergence": 0.40818923
+        }
+      },
+      "success_without": [
+        0.62181582,
+        0.68876999,
+        0.47818976,
+        0.88505694
+      ]
+    },
+    {
+      "seed": 10015,
+      "target": [
+        6,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99990814,
+          "moves": 21.71138913,
+          "calls": 15.95703096,
+          "effective_options": 4.79972287,
+          "action_divergence": 0.13914946
+        },
+        "each": {
+          "success": 0.99998102,
+          "moves": 20.24118091,
+          "calls": 20.24118091,
+          "effective_options": 4.98648716,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.18994191,
+          "moves": 86.7838164,
+          "calls": 1.0,
+          "effective_options": 4.27738573,
+          "action_divergence": 0.49970126
+        }
+      },
+      "success_without": [
+        0.50532156,
+        0.98573772,
+        0.95448292,
+        0.99990851,
+        0.99683253,
+        0.6694198,
+        0.999908,
+        0.9998947
+      ]
+    },
+    {
+      "seed": 10016,
+      "target": [
+        7,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.98231123,
+          "moves": 33.53223766,
+          "calls": 25.12837781,
+          "effective_options": 3.66084095,
+          "action_divergence": 0.13410488
+        },
+        "each": {
+          "success": 0.98130915,
+          "moves": 32.79368907,
+          "calls": 32.79368907,
+          "effective_options": 3.68257455,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.39708467,
+          "moves": 76.77316493,
+          "calls": 1.0,
+          "effective_options": 3.60225363,
+          "action_divergence": 0.48006407
+        }
+      },
+      "success_without": [
+        0.98487961,
+        0.55229805,
+        0.9573417,
+        0.65719517
+      ]
+    },
+    {
+      "seed": 10016,
+      "target": [
+        7,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99982561,
+          "moves": 22.04991645,
+          "calls": 16.07174017,
+          "effective_options": 5.4587274,
+          "action_divergence": 0.12221013
+        },
+        "each": {
+          "success": 0.99994735,
+          "moves": 20.73387457,
+          "calls": 20.73387457,
+          "effective_options": 5.42285789,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.20420855,
+          "moves": 86.40603225,
+          "calls": 1.0,
+          "effective_options": 4.54978504,
+          "action_divergence": 0.4625262
+        }
+      },
+      "success_without": [
+        0.99982561,
+        0.7479186,
+        0.98899399,
+        0.98777936,
+        0.88365505,
+        0.90253474,
+        0.78142336,
+        0.99982561
+      ]
+    },
+    {
+      "seed": 10017,
+      "target": [
+        8,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.4207079,
+          "moves": 78.7573333,
+          "calls": 63.60266311,
+          "effective_options": 3.94787653,
+          "action_divergence": 0.14810577
+        },
+        "each": {
+          "success": 0.38324918,
+          "moves": 80.19759822,
+          "calls": 80.19759822,
+          "effective_options": 3.90523775,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.25717972,
+          "moves": 85.34808739,
+          "calls": 1.0,
+          "effective_options": 3.19554942,
+          "action_divergence": 0.44710648
+        }
+      },
+      "success_without": [
+        0.3581419,
+        0.52870455,
+        0.39508625,
+        0.12216415
+      ]
+    },
+    {
+      "seed": 10017,
+      "target": [
+        8,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.95748018,
+          "moves": 36.68986034,
+          "calls": 28.29264794,
+          "effective_options": 5.3074097,
+          "action_divergence": 0.18180019
+        },
+        "each": {
+          "success": 0.98058243,
+          "moves": 32.48135828,
+          "calls": 32.48135828,
+          "effective_options": 5.42818104,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.25120609,
+          "moves": 83.77714864,
+          "calls": 1.0,
+          "effective_options": 4.82916182,
+          "action_divergence": 0.47452197
+        }
+      },
+      "success_without": [
+        0.37211855,
+        0.74198367,
+        0.61557747,
+        0.90117388,
+        0.99347335,
+        0.95724172,
+        0.7477919,
+        0.95748018
+      ]
+    },
+    {
+      "seed": 10018,
+      "target": [
+        9,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.8139046,
+          "moves": 56.34394027,
+          "calls": 42.95206771,
+          "effective_options": 2.93716928,
+          "action_divergence": 0.12679372
+        },
+        "each": {
+          "success": 0.81339243,
+          "moves": 55.22153181,
+          "calls": 55.22153181,
+          "effective_options": 2.91850663,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.16076231,
+          "moves": 89.70617669,
+          "calls": 1.0,
+          "effective_options": 2.31530952,
+          "action_divergence": 0.2886298
+        }
+      },
+      "success_without": [
+        0.44231432,
+        0.26422915,
+        0.68657413,
+        0.81219272
+      ]
+    },
+    {
+      "seed": 10018,
+      "target": [
+        9,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.14057537,
+          "moves": 92.49918516,
+          "calls": 70.84022437,
+          "effective_options": 6.34810259,
+          "action_divergence": 0.25487572
+        },
+        "each": {
+          "success": 0.11790541,
+          "moves": 93.42217857,
+          "calls": 93.42217857,
+          "effective_options": 5.9856996,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.23649488,
+          "moves": 86.09761476,
+          "calls": 1.0,
+          "effective_options": 5.28388627,
+          "action_divergence": 0.46356357
+        }
+      },
+      "success_without": [
+        0.13508726,
+        0.14169183,
+        0.18639302,
+        0.09182683,
+        0.12097831,
+        0.13900526,
+        0.12721624,
+        0.22088373
+      ]
+    },
+    {
+      "seed": 10019,
+      "target": [
+        10,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.0815137,
+          "moves": 94.10343972,
+          "calls": 69.8261769,
+          "effective_options": 3.68588623,
+          "action_divergence": 0.27471555
+        },
+        "each": {
+          "success": 0.12343832,
+          "moves": 92.17350708,
+          "calls": 92.17350708,
+          "effective_options": 3.64524965,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.18002106,
+          "moves": 90.21909316,
+          "calls": 1.0,
+          "effective_options": 3.46792834,
+          "action_divergence": 0.40912925
+        }
+      },
+      "success_without": [
+        0.59325035,
+        0.15600151,
+        0.04085217,
+        0.09241924
+      ]
+    },
+    {
+      "seed": 10019,
+      "target": [
+        10,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.03681463,
+          "moves": 97.47131351,
+          "calls": 80.48269251,
+          "effective_options": 4.91271721,
+          "action_divergence": 0.13988735
+        },
+        "each": {
+          "success": 0.03221266,
+          "moves": 97.70388647,
+          "calls": 97.70388647,
+          "effective_options": 4.9465798,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.23054561,
+          "moves": 88.49062786,
+          "calls": 1.0,
+          "effective_options": 5.56328271,
+          "action_divergence": 0.40008725
+        }
+      },
+      "success_without": [
+        0.04048459,
+        0.06509504,
+        0.03789822,
+        0.03684081,
+        0.05008796,
+        0.05652475,
+        0.0313328,
+        0.03876383
+      ]
+    },
+    {
+      "seed": 10020,
+      "target": [
+        6,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.0684216,
+          "moves": 95.41654292,
+          "calls": 73.73878666,
+          "effective_options": 3.40935723,
+          "action_divergence": 0.26403699
+        },
+        "each": {
+          "success": 0.06874653,
+          "moves": 95.61944826,
+          "calls": 95.61944826,
+          "effective_options": 3.30942959,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.07638945,
+          "moves": 95.60285129,
+          "calls": 1.0,
+          "effective_options": 3.30029901,
+          "action_divergence": 0.31391017
+        }
+      },
+      "success_without": [
+        0.11776824,
+        0.02513961,
+        0.04296336,
+        0.09088489
+      ]
+    },
+    {
+      "seed": 10020,
+      "target": [
+        6,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.04903994,
+          "moves": 96.45627248,
+          "calls": 78.76609607,
+          "effective_options": 4.54260813,
+          "action_divergence": 0.20521602
+        },
+        "each": {
+          "success": 0.0605725,
+          "moves": 95.83769142,
+          "calls": 95.83769142,
+          "effective_options": 4.4493731,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.09920648,
+          "moves": 94.3856545,
+          "calls": 1.0,
+          "effective_options": 3.95594232,
+          "action_divergence": 0.38038832
+        }
+      },
+      "success_without": [
+        0.05063209,
+        0.08318431,
+        0.09529478,
+        0.02301172,
+        0.04903994,
+        0.04758329,
+        0.01960132,
+        0.0386151
+      ]
+    },
+    {
+      "seed": 10021,
+      "target": [
+        7,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.12281246,
+          "moves": 92.98521044,
+          "calls": 72.38773716,
+          "effective_options": 3.76672649,
+          "action_divergence": 0.19472446
+        },
+        "each": {
+          "success": 0.10496228,
+          "moves": 94.15627536,
+          "calls": 94.15627536,
+          "effective_options": 3.84176956,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.11973763,
+          "moves": 93.36379737,
+          "calls": 1.0,
+          "effective_options": 3.06963327,
+          "action_divergence": 0.4625424
+        }
+      },
+      "success_without": [
+        0.12408416,
+        0.14597192,
+        0.0892605,
+        0.12154171
+      ]
+    },
+    {
+      "seed": 10021,
+      "target": [
+        7,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.08820303,
+          "moves": 95.18894013,
+          "calls": 70.23010024,
+          "effective_options": 6.1087276,
+          "action_divergence": 0.26489757
+        },
+        "each": {
+          "success": 0.1075767,
+          "moves": 94.4862005,
+          "calls": 94.4862005,
+          "effective_options": 5.98633778,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.18847882,
+          "moves": 89.61739407,
+          "calls": 1.0,
+          "effective_options": 4.37366021,
+          "action_divergence": 0.51293116
+        }
+      },
+      "success_without": [
+        0.24270165,
+        0.0857877,
+        0.08898791,
+        0.0928459,
+        0.09292193,
+        0.02514579,
+        0.07347046,
+        0.08820303
+      ]
+    },
+    {
+      "seed": 10022,
+      "target": [
+        8,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.06986313,
+          "moves": 96.76822404,
+          "calls": 76.8007441,
+          "effective_options": 3.66755217,
+          "action_divergence": 0.25543814
+        },
+        "each": {
+          "success": 0.04825614,
+          "moves": 97.60756634,
+          "calls": 97.60756634,
+          "effective_options": 3.70451863,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.12474092,
+          "moves": 94.52137102,
+          "calls": 1.0,
+          "effective_options": 3.87342684,
+          "action_divergence": 0.48675236
+        }
+      },
+      "success_without": [
+        0.09369165,
+        0.06196243,
+        0.06346861,
+        0.03740216
+      ]
+    },
+    {
+      "seed": 10022,
+      "target": [
+        8,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.03456113,
+          "moves": 97.20505978,
+          "calls": 75.64181392,
+          "effective_options": 5.24696044,
+          "action_divergence": 0.25752817
+        },
+        "each": {
+          "success": 0.03538161,
+          "moves": 97.14981655,
+          "calls": 97.14981655,
+          "effective_options": 4.97533559,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.1705305,
+          "moves": 92.31186212,
+          "calls": 1.0,
+          "effective_options": 5.24725136,
+          "action_divergence": 0.55596848
+        }
+      },
+      "success_without": [
+        0.03459445,
+        0.03941329,
+        0.02178446,
+        0.03456113,
+        0.04986756,
+        0.03456113,
+        0.08664629,
+        0.033946
+      ]
+    },
+    {
+      "seed": 10023,
+      "target": [
+        9,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.01958964,
+          "moves": 98.77886485,
+          "calls": 77.2860626,
+          "effective_options": 3.91802171,
+          "action_divergence": 0.23333009
+        },
+        "each": {
+          "success": 0.01749015,
+          "moves": 98.88961743,
+          "calls": 98.88961743,
+          "effective_options": 3.91240713,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.07490469,
+          "moves": 95.80327467,
+          "calls": 1.0,
+          "effective_options": 3.45409045,
+          "action_divergence": 0.47808355
+        }
+      },
+      "success_without": [
+        0.04040921,
+        0.03625889,
+        0.02083435,
+        0.05687025
+      ]
+    },
+    {
+      "seed": 10023,
+      "target": [
+        9,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.01626796,
+          "moves": 98.89773766,
+          "calls": 76.95791349,
+          "effective_options": 6.56233256,
+          "action_divergence": 0.16910968
+        },
+        "each": {
+          "success": 0.0134535,
+          "moves": 99.02682986,
+          "calls": 99.02682986,
+          "effective_options": 6.56666363,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.21781328,
+          "moves": 90.39547153,
+          "calls": 1.0,
+          "effective_options": 6.57159356,
+          "action_divergence": 0.59072504
+        }
+      },
+      "success_without": [
+        0.02116922,
+        0.01358677,
+        0.01378641,
+        0.01001305,
+        0.06129045,
+        0.01615303,
+        0.01609941,
+        0.08992184
+      ]
+    },
+    {
+      "seed": 10024,
+      "target": [
+        10,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.01791208,
+          "moves": 99.00464987,
+          "calls": 74.38458141,
+          "effective_options": 3.54813761,
+          "action_divergence": 0.26908196
+        },
+        "each": {
+          "success": 0.01662528,
+          "moves": 99.08708571,
+          "calls": 99.08708571,
+          "effective_options": 3.66107826,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.08102854,
+          "moves": 96.26068442,
+          "calls": 1.0,
+          "effective_options": 2.72750293,
+          "action_divergence": 0.39568389
+        }
+      },
+      "success_without": [
+        0.0458713,
+        0.01784191,
+        0.0152681,
+        0.02244299
+      ]
+    },
+    {
+      "seed": 10024,
+      "target": [
+        10,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.00783033,
+          "moves": 99.41258388,
+          "calls": 72.43373801,
+          "effective_options": 5.79497195,
+          "action_divergence": 0.15051854
+        },
+        "each": {
+          "success": 0.00610188,
+          "moves": 99.49697164,
+          "calls": 99.49697164,
+          "effective_options": 5.64818563,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.05308102,
+          "moves": 97.36580923,
+          "calls": 1.0,
+          "effective_options": 4.61175502,
+          "action_divergence": 0.49144874
+        }
+      },
+      "success_without": [
+        0.00843744,
+        0.00804055,
+        0.00768115,
+        0.00789777,
+        0.00802449,
+        0.00773414,
+        0.00544084,
+        0.03110886
+      ]
+    },
+    {
+      "seed": 10025,
+      "target": [
+        6,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.98954864,
+          "moves": 29.51283476,
+          "calls": 21.7899945,
+          "effective_options": 2.31600455,
+          "action_divergence": 0.06647781
+        },
+        "each": {
+          "success": 0.99400384,
+          "moves": 27.38029008,
+          "calls": 27.38029008,
+          "effective_options": 2.32583881,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.62679887,
+          "moves": 60.6647782,
+          "calls": 1.0,
+          "effective_options": 2.89394078,
+          "action_divergence": 0.40220289
+        }
+      },
+      "success_without": [
+        0.99249028,
+        0.989336,
+        0.96730648,
+        0.48531411
+      ]
+    },
+    {
+      "seed": 10025,
+      "target": [
+        6,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999684,
+          "moves": 17.46106496,
+          "calls": 11.62503131,
+          "effective_options": 3.70794821,
+          "action_divergence": 0.04423323
+        },
+        "each": {
+          "success": 0.99999775,
+          "moves": 17.152837,
+          "calls": 17.152837,
+          "effective_options": 3.6677031,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.73194899,
+          "moves": 53.77396081,
+          "calls": 1.0,
+          "effective_options": 4.65957099,
+          "action_divergence": 0.45137613
+        }
+      },
+      "success_without": [
+        0.9999961,
+        0.85533195,
+        0.97305222,
+        0.59856814,
+        0.98981778,
+        0.99943356,
+        0.99999684,
+        0.99999615
+      ]
+    },
+    {
+      "seed": 10026,
+      "target": [
+        7,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.73836555,
+          "moves": 48.11981342,
+          "calls": 36.77659162,
+          "effective_options": 3.39762988,
+          "action_divergence": 0.11431533
+        },
+        "each": {
+          "success": 0.7427889,
+          "moves": 47.58992178,
+          "calls": 47.58992178,
+          "effective_options": 3.39584482,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.52886181,
+          "moves": 62.34746776,
+          "calls": 1.0,
+          "effective_options": 2.77784724,
+          "action_divergence": 0.2956666
+        }
+      },
+      "success_without": [
+        0.52931681,
+        0.73634561,
+        0.53056776,
+        0.6405171
+      ]
+    },
+    {
+      "seed": 10026,
+      "target": [
+        7,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.97201489,
+          "moves": 31.32407324,
+          "calls": 23.76501996,
+          "effective_options": 4.79286091,
+          "action_divergence": 0.09403239
+        },
+        "each": {
+          "success": 0.98266334,
+          "moves": 29.2235474,
+          "calls": 29.2235474,
+          "effective_options": 4.74966272,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.47363933,
+          "moves": 70.12659088,
+          "calls": 1.0,
+          "effective_options": 4.05301157,
+          "action_divergence": 0.40914309
+        }
+      },
+      "success_without": [
+        0.97001417,
+        0.97003814,
+        0.70118095,
+        0.60007459,
+        0.99568594,
+        0.97143784,
+        0.97201489,
+        0.94561648
+      ]
+    },
+    {
+      "seed": 10027,
+      "target": [
+        8,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99908241,
+          "moves": 20.66787658,
+          "calls": 14.55841547,
+          "effective_options": 3.84379863,
+          "action_divergence": 0.02068309
+        },
+        "each": {
+          "success": 0.99915921,
+          "moves": 20.55690604,
+          "calls": 20.55690604,
+          "effective_options": 3.84509155,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.94550648,
+          "moves": 33.26608834,
+          "calls": 1.0,
+          "effective_options": 3.23041647,
+          "action_divergence": 0.28737518
+        }
+      },
+      "success_without": [
+        0.89212683,
+        0.99561216,
+        0.99776139,
+        0.93504429
+      ]
+    },
+    {
+      "seed": 10027,
+      "target": [
+        8,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99918133,
+          "moves": 20.57148354,
+          "calls": 14.43404661,
+          "effective_options": 5.52956406,
+          "action_divergence": 0.01931216
+        },
+        "each": {
+          "success": 0.99923516,
+          "moves": 20.46485372,
+          "calls": 20.46485372,
+          "effective_options": 5.5172653,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.69065169,
+          "moves": 46.0144157,
+          "calls": 1.0,
+          "effective_options": 5.1899491,
+          "action_divergence": 0.38379234
+        }
+      },
+      "success_without": [
+        0.97349189,
+        0.99134471,
+        0.99918133,
+        0.98236871,
+        0.85433961,
+        0.99178951,
+        0.99834519,
+        0.99879572
+      ]
+    },
+    {
+      "seed": 10028,
+      "target": [
+        9,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.9999776,
+          "moves": 18.66912538,
+          "calls": 11.91880833,
+          "effective_options": 2.47890135,
+          "action_divergence": 0.03250026
+        },
+        "each": {
+          "success": 0.99998332,
+          "moves": 18.45180311,
+          "calls": 18.45180311,
+          "effective_options": 2.46216771,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.52914135,
+          "moves": 68.40081189,
+          "calls": 1.0,
+          "effective_options": 1.57529876,
+          "action_divergence": 0.18446137
+        }
+      },
+      "success_without": [
+        0.9999776,
+        0.66102098,
+        0.98174056,
+        0.65322946
+      ]
+    },
+    {
+      "seed": 10028,
+      "target": [
+        9,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999819,
+          "moves": 17.69914042,
+          "calls": 11.92845101,
+          "effective_options": 4.51633556,
+          "action_divergence": 0.0192752
+        },
+        "each": {
+          "success": 0.99999841,
+          "moves": 17.61706446,
+          "calls": 17.61706446,
+          "effective_options": 4.5269494,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.5501266,
+          "moves": 66.36422693,
+          "calls": 1.0,
+          "effective_options": 3.27100867,
+          "action_divergence": 0.45018518
+        }
+      },
+      "success_without": [
+        0.68731075,
+        0.97032964,
+        0.99997902,
+        0.99999816,
+        0.99998528,
+        0.99999819,
+        0.99987416,
+        0.99999819
+      ]
+    },
+    {
+      "seed": 10029,
+      "target": [
+        10,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99470783,
+          "moves": 31.44842639,
+          "calls": 24.16581946,
+          "effective_options": 3.44794647,
+          "action_divergence": 0.07558947
+        },
+        "each": {
+          "success": 0.9958082,
+          "moves": 30.69995395,
+          "calls": 30.69995395,
+          "effective_options": 3.42783714,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.50167231,
+          "moves": 71.69444715,
+          "calls": 1.0,
+          "effective_options": 3.0838562,
+          "action_divergence": 0.47765563
+        }
+      },
+      "success_without": [
+        0.90398687,
+        0.92376879,
+        0.91689956,
+        0.70702989
+      ]
+    },
+    {
+      "seed": 10029,
+      "target": [
+        10,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99548993,
+          "moves": 30.82496512,
+          "calls": 24.74881023,
+          "effective_options": 3.64310591,
+          "action_divergence": 0.04396522
+        },
+        "each": {
+          "success": 0.99607166,
+          "moves": 30.41616387,
+          "calls": 30.41616387,
+          "effective_options": 3.63637271,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.32971603,
+          "moves": 83.1242556,
+          "calls": 1.0,
+          "effective_options": 3.62826989,
+          "action_divergence": 0.4349889
+        }
+      },
+      "success_without": [
+        0.68953079,
+        0.87061862,
+        0.99222405,
+        0.85614376,
+        0.99548993,
+        0.99545559,
+        0.99548993,
+        0.99518304
+      ]
+    },
+    {
+      "seed": 10030,
+      "target": [
+        6,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.27482026,
+          "moves": 84.49818477,
+          "calls": 63.12751378,
+          "effective_options": 3.66621442,
+          "action_divergence": 0.2536519
+        },
+        "each": {
+          "success": 0.28255487,
+          "moves": 83.64275707,
+          "calls": 83.64275707,
+          "effective_options": 3.63156941,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.1177859,
+          "moves": 91.56963786,
+          "calls": 1.0,
+          "effective_options": 3.54378643,
+          "action_divergence": 0.58928612
+        }
+      },
+      "success_without": [
+        0.21617506,
+        0.25224918,
+        0.173375,
+        0.11172931
+      ]
+    },
+    {
+      "seed": 10030,
+      "target": [
+        6,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.52496946,
+          "moves": 70.59634684,
+          "calls": 54.44003933,
+          "effective_options": 5.97645016,
+          "action_divergence": 0.16941271
+        },
+        "each": {
+          "success": 0.50873382,
+          "moves": 70.57856774,
+          "calls": 70.57856774,
+          "effective_options": 5.89972437,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.28071835,
+          "moves": 83.94608697,
+          "calls": 1.0,
+          "effective_options": 3.84319246,
+          "action_divergence": 0.40322484
+        }
+      },
+      "success_without": [
+        0.37685425,
+        0.41424148,
+        0.53365689,
+        0.57108612,
+        0.56246681,
+        0.29182618,
+        0.42030946,
+        0.52496946
+      ]
+    },
+    {
+      "seed": 10031,
+      "target": [
+        7,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99465744,
+          "moves": 24.32864749,
+          "calls": 17.89807116,
+          "effective_options": 3.83934376,
+          "action_divergence": 0.08707791
+        },
+        "each": {
+          "success": 0.96227702,
+          "moves": 27.79660715,
+          "calls": 27.79660715,
+          "effective_options": 3.77048766,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.43823451,
+          "moves": 70.62460886,
+          "calls": 1.0,
+          "effective_options": 3.01229884,
+          "action_divergence": 0.35308591
+        }
+      },
+      "success_without": [
+        0.44790095,
+        0.99017398,
+        0.82333058,
+        0.79213327
+      ]
+    },
+    {
+      "seed": 10031,
+      "target": [
+        7,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.9999912,
+          "moves": 17.56950264,
+          "calls": 12.4661358,
+          "effective_options": 6.25223577,
+          "action_divergence": 0.05946617
+        },
+        "each": {
+          "success": 0.99999542,
+          "moves": 17.15666115,
+          "calls": 17.15666115,
+          "effective_options": 6.2604965,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.49718025,
+          "moves": 69.53561189,
+          "calls": 1.0,
+          "effective_options": 5.07628267,
+          "action_divergence": 0.48025586
+        }
+      },
+      "success_without": [
+        0.99989423,
+        0.9999912,
+        0.99817121,
+        0.99998095,
+        0.97164097,
+        0.93240761,
+        0.99990963,
+        0.99998446
+      ]
+    },
+    {
+      "seed": 10032,
+      "target": [
+        8,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.98327092,
+          "moves": 28.87966866,
+          "calls": 21.28770702,
+          "effective_options": 3.54927512,
+          "action_divergence": 0.10057489
+        },
+        "each": {
+          "success": 0.99108898,
+          "moves": 26.05241379,
+          "calls": 26.05241379,
+          "effective_options": 3.53176623,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.46327565,
+          "moves": 71.05330345,
+          "calls": 1.0,
+          "effective_options": 3.44669378,
+          "action_divergence": 0.50625871
+        }
+      },
+      "success_without": [
+        0.70041357,
+        0.62954147,
+        0.97927951,
+        0.94501627
+      ]
+    },
+    {
+      "seed": 10032,
+      "target": [
+        8,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999716,
+          "moves": 17.12641386,
+          "calls": 11.60536819,
+          "effective_options": 5.07305657,
+          "action_divergence": 0.03962017
+        },
+        "each": {
+          "success": 0.99999775,
+          "moves": 16.90441503,
+          "calls": 16.90441503,
+          "effective_options": 5.03243434,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.63662599,
+          "moves": 51.80118914,
+          "calls": 1.0,
+          "effective_options": 3.6976674,
+          "action_divergence": 0.40886979
+        }
+      },
+      "success_without": [
+        0.85247055,
+        0.99999716,
+        0.99990694,
+        0.99999708,
+        0.99995547,
+        0.99990566,
+        0.95903819,
+        0.85371125
+      ]
+    },
+    {
+      "seed": 10033,
+      "target": [
+        9,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99997962,
+          "moves": 20.00883356,
+          "calls": 13.44124986,
+          "effective_options": 3.41623472,
+          "action_divergence": 0.04360242
+        },
+        "each": {
+          "success": 0.99998594,
+          "moves": 19.61951638,
+          "calls": 19.61951638,
+          "effective_options": 3.41517569,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.53838708,
+          "moves": 66.1940087,
+          "calls": 1.0,
+          "effective_options": 2.55150284,
+          "action_divergence": 0.42235846
+        }
+      },
+      "success_without": [
+        0.81478446,
+        0.94334856,
+        0.95739185,
+        0.996767
+      ]
+    },
+    {
+      "seed": 10033,
+      "target": [
+        9,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99947207,
+          "moves": 24.8973258,
+          "calls": 18.47277403,
+          "effective_options": 3.15098976,
+          "action_divergence": 0.06173829
+        },
+        "each": {
+          "success": 0.99957011,
+          "moves": 24.5183603,
+          "calls": 24.5183603,
+          "effective_options": 3.08573949,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.50964798,
+          "moves": 69.99229842,
+          "calls": 1.0,
+          "effective_options": 4.77737922,
+          "action_divergence": 0.30958737
+        }
+      },
+      "success_without": [
+        0.74290554,
+        0.70316355,
+        0.99947207,
+        0.99913452,
+        0.99826209,
+        0.99947038,
+        0.99823874,
+        0.9991273
+      ]
+    },
+    {
+      "seed": 10034,
+      "target": [
+        10,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.75854906,
+          "moves": 61.03185242,
+          "calls": 48.19262686,
+          "effective_options": 2.83209871,
+          "action_divergence": 0.15554586
+        },
+        "each": {
+          "success": 0.71556863,
+          "moves": 64.76399808,
+          "calls": 64.76399808,
+          "effective_options": 2.79878545,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.24740554,
+          "moves": 87.19301721,
+          "calls": 1.0,
+          "effective_options": 2.60157892,
+          "action_divergence": 0.416535
+        }
+      },
+      "success_without": [
+        0.282757,
+        0.48468053,
+        0.69249655,
+        0.78612909
+      ]
+    },
+    {
+      "seed": 10034,
+      "target": [
+        10,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.9541868,
+          "moves": 41.20896711,
+          "calls": 32.23577126,
+          "effective_options": 6.05635033,
+          "action_divergence": 0.10011961
+        },
+        "each": {
+          "success": 0.96705254,
+          "moves": 38.97529356,
+          "calls": 38.97529356,
+          "effective_options": 6.12469372,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.29710442,
+          "moves": 83.14659909,
+          "calls": 1.0,
+          "effective_options": 5.88588283,
+          "action_divergence": 0.42917987
+        }
+      },
+      "success_without": [
+        0.95790079,
+        0.86828562,
+        0.82327223,
+        0.92517728,
+        0.9541868,
+        0.48000475,
+        0.90905504,
+        0.94314136
+      ]
+    },
+    {
+      "seed": 10035,
+      "target": [
+        6,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99995767,
+          "moves": 19.82951668,
+          "calls": 14.58422841,
+          "effective_options": 3.75171941,
+          "action_divergence": 0.08570071
+        },
+        "each": {
+          "success": 0.99998445,
+          "moves": 19.00517664,
+          "calls": 19.00517664,
+          "effective_options": 3.75699998,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.43635271,
+          "moves": 67.90694297,
+          "calls": 1.0,
+          "effective_options": 3.22520741,
+          "action_divergence": 0.47528801
+        }
+      },
+      "success_without": [
+        0.91247044,
+        0.61664687,
+        0.85571754,
+        0.99930903
+      ]
+    },
+    {
+      "seed": 10035,
+      "target": [
+        6,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.93838397,
+          "moves": 36.07483473,
+          "calls": 26.96197415,
+          "effective_options": 5.52912452,
+          "action_divergence": 0.15171405
+        },
+        "each": {
+          "success": 0.9488527,
+          "moves": 34.61326406,
+          "calls": 34.61326406,
+          "effective_options": 5.617294,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.26027804,
+          "moves": 81.98060883,
+          "calls": 1.0,
+          "effective_options": 5.18994394,
+          "action_divergence": 0.43717031
+        }
+      },
+      "success_without": [
+        0.93628322,
+        0.95059823,
+        0.97804594,
+        0.62662491,
+        0.72617149,
+        0.93138926,
+        0.75626123,
+        0.93832898
+      ]
+    },
+    {
+      "seed": 10036,
+      "target": [
+        7,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99982511,
+          "moves": 23.00045992,
+          "calls": 16.65183205,
+          "effective_options": 3.5488127,
+          "action_divergence": 0.10700188
+        },
+        "each": {
+          "success": 0.99993309,
+          "moves": 21.92892767,
+          "calls": 21.92892767,
+          "effective_options": 3.52803768,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.34817323,
+          "moves": 74.90202605,
+          "calls": 1.0,
+          "effective_options": 3.32808368,
+          "action_divergence": 0.40793072
+        }
+      },
+      "success_without": [
+        0.87526294,
+        0.79018257,
+        0.94434171,
+        0.92336871
+      ]
+    },
+    {
+      "seed": 10036,
+      "target": [
+        7,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999,
+          "moves": 19.04694182,
+          "calls": 13.55436769,
+          "effective_options": 5.13263161,
+          "action_divergence": 0.09189219
+        },
+        "each": {
+          "success": 0.99999678,
+          "moves": 18.1712236,
+          "calls": 18.1712236,
+          "effective_options": 5.19568801,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.4104327,
+          "moves": 67.21297427,
+          "calls": 1.0,
+          "effective_options": 4.43171731,
+          "action_divergence": 0.41124396
+        }
+      },
+      "success_without": [
+        0.99998996,
+        0.99999,
+        0.97065652,
+        0.72573547,
+        0.99627081,
+        0.90526848,
+        0.99999003,
+        0.72932995
+      ]
+    },
+    {
+      "seed": 10037,
+      "target": [
+        8,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.98472214,
+          "moves": 29.42602765,
+          "calls": 23.53368813,
+          "effective_options": 3.44474086,
+          "action_divergence": 0.09171219
+        },
+        "each": {
+          "success": 0.98766227,
+          "moves": 27.80831076,
+          "calls": 27.80831076,
+          "effective_options": 3.43065171,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.27675617,
+          "moves": 80.61083026,
+          "calls": 1.0,
+          "effective_options": 3.47242743,
+          "action_divergence": 0.4224846
+        }
+      },
+      "success_without": [
+        0.97643757,
+        0.199271,
+        0.93522503,
+        0.97388377
+      ]
+    },
+    {
+      "seed": 10037,
+      "target": [
+        8,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.67649226,
+          "moves": 63.03355006,
+          "calls": 49.00719933,
+          "effective_options": 3.98199968,
+          "action_divergence": 0.08581847
+        },
+        "each": {
+          "success": 0.70432728,
+          "moves": 61.12433351,
+          "calls": 61.12433351,
+          "effective_options": 3.97784019,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.22181953,
+          "moves": 84.76380562,
+          "calls": 1.0,
+          "effective_options": 5.10877884,
+          "action_divergence": 0.46384309
+        }
+      },
+      "success_without": [
+        0.42410721,
+        0.81348133,
+        0.6339051,
+        0.67649226,
+        0.66151874,
+        0.66525621,
+        0.60158933,
+        0.612343
+      ]
+    },
+    {
+      "seed": 10038,
+      "target": [
+        9,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.64638449,
+          "moves": 68.51317986,
+          "calls": 54.83119364,
+          "effective_options": 3.62180715,
+          "action_divergence": 0.16801187
+        },
+        "each": {
+          "success": 0.6723878,
+          "moves": 67.18399237,
+          "calls": 67.18399237,
+          "effective_options": 3.5720958,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.28465458,
+          "moves": 84.9644792,
+          "calls": 1.0,
+          "effective_options": 3.61591633,
+          "action_divergence": 0.50765532
+        }
+      },
+      "success_without": [
+        0.60665178,
+        0.16278579,
+        0.53203254,
+        0.46181382
+      ]
+    },
+    {
+      "seed": 10038,
+      "target": [
+        9,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.98551397,
+          "moves": 32.95970865,
+          "calls": 24.82653894,
+          "effective_options": 5.24691851,
+          "action_divergence": 0.1449991
+        },
+        "each": {
+          "success": 0.98383273,
+          "moves": 33.13439063,
+          "calls": 33.13439063,
+          "effective_options": 4.99011007,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.48735061,
+          "moves": 74.10902911,
+          "calls": 1.0,
+          "effective_options": 4.27882004,
+          "action_divergence": 0.39568994
+        }
+      },
+      "success_without": [
+        0.94646963,
+        0.96268636,
+        0.89412287,
+        0.88700487,
+        0.98312479,
+        0.97826965,
+        0.7361671,
+        0.98551397
+      ]
+    },
+    {
+      "seed": 10039,
+      "target": [
+        10,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.09347558,
+          "moves": 95.07566564,
+          "calls": 74.441965,
+          "effective_options": 3.84129674,
+          "action_divergence": 0.22352463
+        },
+        "each": {
+          "success": 0.09383804,
+          "moves": 94.92244637,
+          "calls": 94.92244637,
+          "effective_options": 3.96613196,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.11522392,
+          "moves": 94.3961654,
+          "calls": 1.0,
+          "effective_options": 3.19610265,
+          "action_divergence": 0.39082388
+        }
+      },
+      "success_without": [
+        0.11780296,
+        0.11597807,
+        0.07618758,
+        0.15741087
+      ]
+    },
+    {
+      "seed": 10039,
+      "target": [
+        10,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.08439557,
+          "moves": 94.7886516,
+          "calls": 72.6165459,
+          "effective_options": 6.370984,
+          "action_divergence": 0.32109317
+        },
+        "each": {
+          "success": 0.07632145,
+          "moves": 95.0750262,
+          "calls": 95.0750262,
+          "effective_options": 5.73494521,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.23786624,
+          "moves": 87.68902965,
+          "calls": 1.0,
+          "effective_options": 5.80832219,
+          "action_divergence": 0.58176966
+        }
+      },
+      "success_without": [
+        0.13343821,
+        0.10278384,
+        0.07182829,
+        0.06689682,
+        0.08258311,
+        0.08555026,
+        0.12584453,
+        0.08011948
+      ]
+    },
+    {
+      "seed": 10040,
+      "target": [
+        6,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.18795928,
+          "moves": 89.5157576,
+          "calls": 70.68359362,
+          "effective_options": 3.16129559,
+          "action_divergence": 0.13474505
+        },
+        "each": {
+          "success": 0.18333148,
+          "moves": 89.67110178,
+          "calls": 89.67110178,
+          "effective_options": 3.15045551,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.09183466,
+          "moves": 93.09948816,
+          "calls": 1.0,
+          "effective_options": 2.12901369,
+          "action_divergence": 0.31024426
+        }
+      },
+      "success_without": [
+        0.18407666,
+        0.10124046,
+        0.1170007,
+        0.15145462
+      ]
+    },
+    {
+      "seed": 10040,
+      "target": [
+        6,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.33611998,
+          "moves": 80.37470796,
+          "calls": 58.61892322,
+          "effective_options": 5.18591577,
+          "action_divergence": 0.31185124
+        },
+        "each": {
+          "success": 0.47931895,
+          "moves": 71.90538593,
+          "calls": 71.90538593,
+          "effective_options": 5.31205306,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.20777459,
+          "moves": 87.76363426,
+          "calls": 1.0,
+          "effective_options": 5.33166837,
+          "action_divergence": 0.55091911
+        }
+      },
+      "success_without": [
+        0.41573361,
+        0.31255234,
+        0.35098024,
+        0.24823745,
+        0.33943413,
+        0.20555881,
+        0.18292656,
+        0.21104367
+      ]
+    },
+    {
+      "seed": 10041,
+      "target": [
+        7,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99997686,
+          "moves": 20.12585647,
+          "calls": 14.40175332,
+          "effective_options": 2.47227837,
+          "action_divergence": 0.07454993
+        },
+        "each": {
+          "success": 0.99999137,
+          "moves": 19.23222501,
+          "calls": 19.23222501,
+          "effective_options": 2.46717968,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.44234133,
+          "moves": 63.00948303,
+          "calls": 1.0,
+          "effective_options": 2.09416957,
+          "action_divergence": 0.27746871
+        }
+      },
+      "success_without": [
+        0.10553809,
+        0.99466807,
+        0.88034838,
+        0.99997651
+      ]
+    },
+    {
+      "seed": 10041,
+      "target": [
+        7,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.66604987,
+          "moves": 64.67386707,
+          "calls": 48.49245372,
+          "effective_options": 4.80295297,
+          "action_divergence": 0.22608198
+        },
+        "each": {
+          "success": 0.7942018,
+          "moves": 54.97839966,
+          "calls": 54.97839966,
+          "effective_options": 4.78641032,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.30357772,
+          "moves": 82.5930236,
+          "calls": 1.0,
+          "effective_options": 4.29395308,
+          "action_divergence": 0.48592653
+        }
+      },
+      "success_without": [
+        0.63747335,
+        0.42426442,
+        0.6661262,
+        0.67302759,
+        0.66718263,
+        0.64952156,
+        0.68269103,
+        0.22393404
+      ]
+    },
+    {
+      "seed": 10042,
+      "target": [
+        8,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.24454496,
+          "moves": 85.29775724,
+          "calls": 65.14460638,
+          "effective_options": 3.36498866,
+          "action_divergence": 0.13280211
+        },
+        "each": {
+          "success": 0.33683609,
+          "moves": 79.29726686,
+          "calls": 79.29726686,
+          "effective_options": 3.24667119,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.0980468,
+          "moves": 92.55835595,
+          "calls": 1.0,
+          "effective_options": 2.26161941,
+          "action_divergence": 0.3206449
+        }
+      },
+      "success_without": [
+        0.27196342,
+        0.13759624,
+        0.15320598,
+        0.24793365
+      ]
+    },
+    {
+      "seed": 10042,
+      "target": [
+        8,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.19569159,
+          "moves": 89.59787129,
+          "calls": 70.9692994,
+          "effective_options": 6.27750264,
+          "action_divergence": 0.26943745
+        },
+        "each": {
+          "success": 0.17362103,
+          "moves": 90.67505998,
+          "calls": 90.67505998,
+          "effective_options": 6.29355037,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.19341486,
+          "moves": 89.66292182,
+          "calls": 1.0,
+          "effective_options": 4.46977569,
+          "action_divergence": 0.48324368
+        }
+      },
+      "success_without": [
+        0.3172369,
+        0.16431056,
+        0.15040305,
+        0.22752036,
+        0.17543754,
+        0.1690922,
+        0.19571727,
+        0.2530887
+      ]
+    },
+    {
+      "seed": 10043,
+      "target": [
+        9,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.12870693,
+          "moves": 91.42543065,
+          "calls": 71.05690934,
+          "effective_options": 3.83294637,
+          "action_divergence": 0.29585689
+        },
+        "each": {
+          "success": 0.14978224,
+          "moves": 90.60687936,
+          "calls": 90.60687936,
+          "effective_options": 3.88567388,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.26814489,
+          "moves": 85.95971813,
+          "calls": 1.0,
+          "effective_options": 3.65633855,
+          "action_divergence": 0.44868945
+        }
+      },
+      "success_without": [
+        0.08204844,
+        0.10460764,
+        0.31793208,
+        0.14581772
+      ]
+    },
+    {
+      "seed": 10043,
+      "target": [
+        9,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.20318294,
+          "moves": 90.47480979,
+          "calls": 71.78702876,
+          "effective_options": 5.14310032,
+          "action_divergence": 0.16089103
+        },
+        "each": {
+          "success": 0.16941979,
+          "moves": 92.04086765,
+          "calls": 92.04086765,
+          "effective_options": 5.31049698,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.43831743,
+          "moves": 78.19039609,
+          "calls": 1.0,
+          "effective_options": 4.87627132,
+          "action_divergence": 0.48682197
+        }
+      },
+      "success_without": [
+        0.19152909,
+        0.20345316,
+        0.22903605,
+        0.16762158,
+        0.20663861,
+        0.18538849,
+        0.1577844,
+        0.20318294
+      ]
+    },
+    {
+      "seed": 10044,
+      "target": [
+        10,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.05036995,
+          "moves": 96.89786365,
+          "calls": 74.05596641,
+          "effective_options": 3.49924749,
+          "action_divergence": 0.24672328
+        },
+        "each": {
+          "success": 0.05376816,
+          "moves": 96.76830441,
+          "calls": 96.76830441,
+          "effective_options": 3.64323858,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.2560994,
+          "moves": 87.19573889,
+          "calls": 1.0,
+          "effective_options": 3.40171892,
+          "action_divergence": 0.39525733
+        }
+      },
+      "success_without": [
+        0.28073169,
+        0.03536451,
+        0.05066853,
+        0.03995848
+      ]
+    },
+    {
+      "seed": 10044,
+      "target": [
+        10,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.27331142,
+          "moves": 87.55824373,
+          "calls": 64.93515094,
+          "effective_options": 5.6266474,
+          "action_divergence": 0.25945727
+        },
+        "each": {
+          "success": 0.31138031,
+          "moves": 85.95087645,
+          "calls": 85.95087645,
+          "effective_options": 5.45946649,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.14117269,
+          "moves": 92.5577541,
+          "calls": 1.0,
+          "effective_options": 4.57921968,
+          "action_divergence": 0.48004081
+        }
+      },
+      "success_without": [
+        0.20296228,
+        0.20180882,
+        0.29034984,
+        0.16634409,
+        0.22676539,
+        0.27057267,
+        0.13601315,
+        0.25126593
+      ]
+    },
+    {
+      "seed": 10045,
+      "target": [
+        6,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.16240715,
+          "moves": 92.9057807,
+          "calls": 69.69356859,
+          "effective_options": 3.79202131,
+          "action_divergence": 0.26998663
+        },
+        "each": {
+          "success": 0.14770506,
+          "moves": 93.68772743,
+          "calls": 93.68772743,
+          "effective_options": 3.89735089,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.06255263,
+          "moves": 96.4850422,
+          "calls": 1.0,
+          "effective_options": 3.97950809,
+          "action_divergence": 0.53043974
+        }
+      },
+      "success_without": [
+        0.0867665,
+        0.17906054,
+        0.16514838,
+        0.03820183
+      ]
+    },
+    {
+      "seed": 10045,
+      "target": [
+        6,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.08462762,
+          "moves": 96.07957278,
+          "calls": 75.7555457,
+          "effective_options": 4.9770464,
+          "action_divergence": 0.18185061
+        },
+        "each": {
+          "success": 0.07361244,
+          "moves": 96.54300546,
+          "calls": 96.54300546,
+          "effective_options": 5.10290197,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.09539835,
+          "moves": 95.01737288,
+          "calls": 1.0,
+          "effective_options": 3.35371131,
+          "action_divergence": 0.47329912
+        }
+      },
+      "success_without": [
+        0.04918715,
+        0.09193016,
+        0.08462762,
+        0.07019966,
+        0.08462762,
+        0.03121164,
+        0.08948398,
+        0.16232338
+      ]
+    },
+    {
+      "seed": 10046,
+      "target": [
+        7,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.0650685,
+          "moves": 96.19090834,
+          "calls": 78.09940346,
+          "effective_options": 3.76598479,
+          "action_divergence": 0.25509345
+        },
+        "each": {
+          "success": 0.07413165,
+          "moves": 95.81891439,
+          "calls": 95.81891439,
+          "effective_options": 3.82734656,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.13504754,
+          "moves": 91.83021522,
+          "calls": 1.0,
+          "effective_options": 3.59975052,
+          "action_divergence": 0.47281101
+        }
+      },
+      "success_without": [
+        0.06962858,
+        0.05012712,
+        0.12394563,
+        0.05072112
+      ]
+    },
+    {
+      "seed": 10046,
+      "target": [
+        7,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.04914424,
+          "moves": 97.18621572,
+          "calls": 71.82097942,
+          "effective_options": 6.93131658,
+          "action_divergence": 0.29236508
+        },
+        "each": {
+          "success": 0.04992334,
+          "moves": 97.18156068,
+          "calls": 97.18156068,
+          "effective_options": 6.87803095,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.21589056,
+          "moves": 89.87741475,
+          "calls": 1.0,
+          "effective_options": 5.1911743,
+          "action_divergence": 0.49577984
+        }
+      },
+      "success_without": [
+        0.03954137,
+        0.05975449,
+        0.05607014,
+        0.05096624,
+        0.04918989,
+        0.17204633,
+        0.04878221,
+        0.04319119
+      ]
+    },
+    {
+      "seed": 10047,
+      "target": [
+        8,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.41411949,
+          "moves": 72.92050561,
+          "calls": 53.96667619,
+          "effective_options": 3.20331033,
+          "action_divergence": 0.26061586
+        },
+        "each": {
+          "success": 0.45844385,
+          "moves": 67.61628087,
+          "calls": 67.61628087,
+          "effective_options": 3.04532883,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.26574097,
+          "moves": 85.61253483,
+          "calls": 1.0,
+          "effective_options": 3.13863947,
+          "action_divergence": 0.42481648
+        }
+      },
+      "success_without": [
+        0.44360389,
+        0.37506806,
+        0.09524593,
+        0.42567139
+      ]
+    },
+    {
+      "seed": 10047,
+      "target": [
+        8,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.65303146,
+          "moves": 67.1128296,
+          "calls": 53.17210888,
+          "effective_options": 7.47022435,
+          "action_divergence": 0.18504139
+        },
+        "each": {
+          "success": 0.6371825,
+          "moves": 66.89280458,
+          "calls": 66.89280458,
+          "effective_options": 7.22074746,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.29187415,
+          "moves": 84.57651919,
+          "calls": 1.0,
+          "effective_options": 5.93458377,
+          "action_divergence": 0.5413048
+        }
+      },
+      "success_without": [
+        0.66255462,
+        0.32560936,
+        0.57357421,
+        0.64680092,
+        0.67140481,
+        0.6198652,
+        0.55222051,
+        0.22218115
+      ]
+    },
+    {
+      "seed": 10048,
+      "target": [
+        9,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.05870184,
+          "moves": 96.2214207,
+          "calls": 69.31606047,
+          "effective_options": 3.26165135,
+          "action_divergence": 0.26746063
+        },
+        "each": {
+          "success": 0.06135317,
+          "moves": 96.17674148,
+          "calls": 96.17674148,
+          "effective_options": 3.29889041,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.09092323,
+          "moves": 93.42493916,
+          "calls": 1.0,
+          "effective_options": 3.01163625,
+          "action_divergence": 0.36143141
+        }
+      },
+      "success_without": [
+        0.03672757,
+        0.07383456,
+        0.0709657,
+        0.07593863
+      ]
+    },
+    {
+      "seed": 10048,
+      "target": [
+        9,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.27913296,
+          "moves": 86.99453241,
+          "calls": 66.32928198,
+          "effective_options": 7.13221852,
+          "action_divergence": 0.246681
+        },
+        "each": {
+          "success": 0.24494732,
+          "moves": 88.09313712,
+          "calls": 88.09313712,
+          "effective_options": 7.20262874,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.21237671,
+          "moves": 88.52741944,
+          "calls": 1.0,
+          "effective_options": 5.17288081,
+          "action_divergence": 0.45624204
+        }
+      },
+      "success_without": [
+        0.2097663,
+        0.2460973,
+        0.13520526,
+        0.30043581,
+        0.19597069,
+        0.38409555,
+        0.20470741,
+        0.23741211
+      ]
+    },
+    {
+      "seed": 10049,
+      "target": [
+        10,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.01281835,
+          "moves": 99.18620425,
+          "calls": 77.50805845,
+          "effective_options": 3.82909494,
+          "action_divergence": 0.22242303
+        },
+        "each": {
+          "success": 0.0141202,
+          "moves": 99.15896667,
+          "calls": 99.15896667,
+          "effective_options": 3.75253647,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.02738517,
+          "moves": 98.52801864,
+          "calls": 1.0,
+          "effective_options": 2.37275975,
+          "action_divergence": 0.34229815
+        }
+      },
+      "success_without": [
+        0.01275679,
+        0.01393339,
+        0.02791483,
+        0.01581416
+      ]
+    },
+    {
+      "seed": 10049,
+      "target": [
+        10,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.01475425,
+          "moves": 99.148044,
+          "calls": 73.06152143,
+          "effective_options": 5.538385,
+          "action_divergence": 0.33400638
+        },
+        "each": {
+          "success": 0.01364973,
+          "moves": 99.19313664,
+          "calls": 99.19313664,
+          "effective_options": 5.31198647,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.05772226,
+          "moves": 97.1503501,
+          "calls": 1.0,
+          "effective_options": 3.39194317,
+          "action_divergence": 0.44750601
+        }
+      },
+      "success_without": [
+        0.01388312,
+        0.02992374,
+        0.01452848,
+        0.01196552,
+        0.0147054,
+        0.01461612,
+        0.10881294,
+        0.02300397
+      ]
+    },
+    {
+      "seed": 10050,
+      "target": [
+        6,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.98458681,
+          "moves": 34.59990066,
+          "calls": 25.99414904,
+          "effective_options": 2.89592239,
+          "action_divergence": 0.04201029
+        },
+        "each": {
+          "success": 0.98609678,
+          "moves": 34.06791274,
+          "calls": 34.06791274,
+          "effective_options": 2.89292508,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.32076311,
+          "moves": 83.62834699,
+          "calls": 1.0,
+          "effective_options": 2.10316161,
+          "action_divergence": 0.30961985
+        }
+      },
+      "success_without": [
+        0.78618543,
+        0.39290144,
+        0.98458681,
+        0.95580896
+      ]
+    },
+    {
+      "seed": 10050,
+      "target": [
+        6,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99996919,
+          "moves": 21.10423326,
+          "calls": 15.55038929,
+          "effective_options": 4.40336695,
+          "action_divergence": 0.06788878
+        },
+        "each": {
+          "success": 0.99998679,
+          "moves": 20.4442832,
+          "calls": 20.4442832,
+          "effective_options": 4.39029666,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.42942229,
+          "moves": 75.04571606,
+          "calls": 1.0,
+          "effective_options": 4.20075906,
+          "action_divergence": 0.47677705
+        }
+      },
+      "success_without": [
+        0.64739954,
+        0.99784298,
+        0.99996919,
+        0.99983825,
+        0.9479047,
+        0.99996746,
+        0.92245276,
+        0.99920446
+      ]
+    },
+    {
+      "seed": 10051,
+      "target": [
+        7,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99999649,
+          "moves": 16.99525259,
+          "calls": 11.74023665,
+          "effective_options": 3.32173983,
+          "action_divergence": 0.0593129
+        },
+        "each": {
+          "success": 0.9999977,
+          "moves": 16.65264996,
+          "calls": 16.65264996,
+          "effective_options": 3.3088422,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.68443691,
+          "moves": 54.81474554,
+          "calls": 1.0,
+          "effective_options": 3.43797584,
+          "action_divergence": 0.42434805
+        }
+      },
+      "success_without": [
+        0.78000785,
+        0.986408,
+        0.99999665,
+        0.95375936
+      ]
+    },
+    {
+      "seed": 10051,
+      "target": [
+        7,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99970519,
+          "moves": 18.80026608,
+          "calls": 12.86512113,
+          "effective_options": 4.30288177,
+          "action_divergence": 0.07097657
+        },
+        "each": {
+          "success": 0.99979922,
+          "moves": 18.09925187,
+          "calls": 18.09925187,
+          "effective_options": 4.18112933,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.75835609,
+          "moves": 48.51521814,
+          "calls": 1.0,
+          "effective_options": 4.04129101,
+          "action_divergence": 0.42606498
+        }
+      },
+      "success_without": [
+        0.61782644,
+        0.99976593,
+        0.99970444,
+        0.99104227,
+        0.99658076,
+        0.99970519,
+        0.99968064,
+        0.99088426
+      ]
+    },
+    {
+      "seed": 10052,
+      "target": [
+        8,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99930081,
+          "moves": 20.10054566,
+          "calls": 14.64700082,
+          "effective_options": 3.70912649,
+          "action_divergence": 0.01566413
+        },
+        "each": {
+          "success": 0.99933069,
+          "moves": 20.01998278,
+          "calls": 20.01998278,
+          "effective_options": 3.70786656,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.67707834,
+          "moves": 52.74507377,
+          "calls": 1.0,
+          "effective_options": 3.1564256,
+          "action_divergence": 0.29224322
+        }
+      },
+      "success_without": [
+        0.99700033,
+        0.91473434,
+        0.97418331,
+        0.98380766
+      ]
+    },
+    {
+      "seed": 10052,
+      "target": [
+        8,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999337,
+          "moves": 16.08962886,
+          "calls": 11.05759768,
+          "effective_options": 5.54037446,
+          "action_divergence": 0.03923236
+        },
+        "each": {
+          "success": 0.99999605,
+          "moves": 15.7785767,
+          "calls": 15.7785767,
+          "effective_options": 5.48504347,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.71431682,
+          "moves": 48.83927982,
+          "calls": 1.0,
+          "effective_options": 3.90267229,
+          "action_divergence": 0.36299911
+        }
+      },
+      "success_without": [
+        0.99997511,
+        0.93183201,
+        0.98698216,
+        0.97566837,
+        0.999992,
+        0.99962969,
+        0.99997988,
+        0.99994
+      ]
+    },
+    {
+      "seed": 10053,
+      "target": [
+        9,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.94916003,
+          "moves": 41.46924874,
+          "calls": 28.33814585,
+          "effective_options": 2.64307687,
+          "action_divergence": 0.03004484
+        },
+        "each": {
+          "success": 0.94530325,
+          "moves": 42.43004644,
+          "calls": 42.43004644,
+          "effective_options": 2.72832811,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.29475602,
+          "moves": 81.33014118,
+          "calls": 1.0,
+          "effective_options": 3.22424476,
+          "action_divergence": 0.4131718
+        }
+      },
+      "success_without": [
+        0.81991755,
+        0.37561446,
+        0.94298964,
+        0.94138543
+      ]
+    },
+    {
+      "seed": 10053,
+      "target": [
+        9,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.999997,
+          "moves": 17.56430681,
+          "calls": 11.96745245,
+          "effective_options": 4.55028534,
+          "action_divergence": 0.06278513
+        },
+        "each": {
+          "success": 0.99999811,
+          "moves": 17.11652808,
+          "calls": 17.11652808,
+          "effective_options": 4.46163817,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.587356,
+          "moves": 66.33032744,
+          "calls": 1.0,
+          "effective_options": 2.99776597,
+          "action_divergence": 0.38194793
+        }
+      },
+      "success_without": [
+        0.99999676,
+        0.81297937,
+        0.99715282,
+        0.99992,
+        0.9771749,
+        0.94130158,
+        0.99999697,
+        0.999997
+      ]
+    },
+    {
+      "seed": 10054,
+      "target": [
+        10,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.93416453,
+          "moves": 44.16636938,
+          "calls": 35.03997761,
+          "effective_options": 2.84638313,
+          "action_divergence": 0.07854656
+        },
+        "each": {
+          "success": 0.94226318,
+          "moves": 43.20894499,
+          "calls": 43.20894499,
+          "effective_options": 2.84088881,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.2472032,
+          "moves": 88.47510585,
+          "calls": 1.0,
+          "effective_options": 2.9171352,
+          "action_divergence": 0.46978329
+        }
+      },
+      "success_without": [
+        0.30605833,
+        0.83967873,
+        0.66107923,
+        0.93416453
+      ]
+    },
+    {
+      "seed": 10054,
+      "target": [
+        10,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99997279,
+          "moves": 22.21434215,
+          "calls": 16.47472637,
+          "effective_options": 6.20092999,
+          "action_divergence": 0.09054479
+        },
+        "each": {
+          "success": 0.99999151,
+          "moves": 21.14378089,
+          "calls": 21.14378089,
+          "effective_options": 6.15601099,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.32641535,
+          "moves": 81.36624655,
+          "calls": 1.0,
+          "effective_options": 5.53886576,
+          "action_divergence": 0.42183243
+        }
+      },
+      "success_without": [
+        0.9986058,
+        0.99997216,
+        0.95591725,
+        0.99643873,
+        0.85545251,
+        0.82366969,
+        0.99994782,
+        0.90421064
+      ]
+    },
+    {
+      "seed": 10055,
+      "target": [
+        6,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.98634435,
+          "moves": 28.42219154,
+          "calls": 19.33898436,
+          "effective_options": 3.27452263,
+          "action_divergence": 0.06516046
+        },
+        "each": {
+          "success": 0.99273179,
+          "moves": 26.45313779,
+          "calls": 26.45313779,
+          "effective_options": 3.26196928,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.6212013,
+          "moves": 57.35424593,
+          "calls": 1.0,
+          "effective_options": 2.65652268,
+          "action_divergence": 0.39564326
+        }
+      },
+      "success_without": [
+        0.90788816,
+        0.83748375,
+        0.90214939,
+        0.60432908
+      ]
+    },
+    {
+      "seed": 10055,
+      "target": [
+        6,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99995728,
+          "moves": 19.41691659,
+          "calls": 13.35626831,
+          "effective_options": 4.40945417,
+          "action_divergence": 0.05205631
+        },
+        "each": {
+          "success": 0.99997449,
+          "moves": 18.95019174,
+          "calls": 18.95019174,
+          "effective_options": 4.3584864,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.55186454,
+          "moves": 66.10855705,
+          "calls": 1.0,
+          "effective_options": 2.67396211,
+          "action_divergence": 0.28010831
+        }
+      },
+      "success_without": [
+        0.99995728,
+        0.8943997,
+        0.99995406,
+        0.99502701,
+        0.99995659,
+        0.70898094,
+        0.93258674,
+        0.7968826
+      ]
+    },
+    {
+      "seed": 10056,
+      "target": [
+        7,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.93077259,
+          "moves": 35.97002616,
+          "calls": 26.90751535,
+          "effective_options": 3.63735627,
+          "action_divergence": 0.15765477
+        },
+        "each": {
+          "success": 0.97312795,
+          "moves": 30.25221022,
+          "calls": 30.25221022,
+          "effective_options": 3.71556027,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.48312583,
+          "moves": 65.02894769,
+          "calls": 1.0,
+          "effective_options": 3.22832472,
+          "action_divergence": 0.28007001
+        }
+      },
+      "success_without": [
+        0.69955559,
+        0.59790003,
+        0.66773095,
+        0.72606792
+      ]
+    },
+    {
+      "seed": 10056,
+      "target": [
+        7,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999626,
+          "moves": 18.0078623,
+          "calls": 12.43029367,
+          "effective_options": 4.67456188,
+          "action_divergence": 0.03953918
+        },
+        "each": {
+          "success": 0.99999735,
+          "moves": 17.71700054,
+          "calls": 17.71700054,
+          "effective_options": 4.6526167,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.36096366,
+          "moves": 74.76310258,
+          "calls": 1.0,
+          "effective_options": 3.23303953,
+          "action_divergence": 0.42223441
+        }
+      },
+      "success_without": [
+        0.95941333,
+        0.99999626,
+        0.9999005,
+        0.9999944,
+        0.99999626,
+        0.9999961,
+        0.90167061,
+        0.60153334
+      ]
+    },
+    {
+      "seed": 10057,
+      "target": [
+        8,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99825124,
+          "moves": 23.7184162,
+          "calls": 16.91122293,
+          "effective_options": 3.46376837,
+          "action_divergence": 0.05559333
+        },
+        "each": {
+          "success": 0.9989094,
+          "moves": 22.83119103,
+          "calls": 22.83119103,
+          "effective_options": 3.45657924,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.81985362,
+          "moves": 45.50422367,
+          "calls": 1.0,
+          "effective_options": 3.25127863,
+          "action_divergence": 0.43301684
+        }
+      },
+      "success_without": [
+        0.99749986,
+        0.92588033,
+        0.87646369,
+        0.83795058
+      ]
+    },
+    {
+      "seed": 10057,
+      "target": [
+        8,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99934439,
+          "moves": 21.68588702,
+          "calls": 15.04887916,
+          "effective_options": 5.42083747,
+          "action_divergence": 0.04061611
+        },
+        "each": {
+          "success": 0.9994837,
+          "moves": 21.40564731,
+          "calls": 21.40564731,
+          "effective_options": 5.36160541,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.60431486,
+          "moves": 53.19602536,
+          "calls": 1.0,
+          "effective_options": 4.65952145,
+          "action_divergence": 0.45717527
+        }
+      },
+      "success_without": [
+        0.91424826,
+        0.9991898,
+        0.99281332,
+        0.76808861,
+        0.99802991,
+        0.99105078,
+        0.99730329,
+        0.99934439
+      ]
+    },
+    {
+      "seed": 10058,
+      "target": [
+        9,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99997276,
+          "moves": 20.66301319,
+          "calls": 14.60558292,
+          "effective_options": 3.52088855,
+          "action_divergence": 0.09151786
+        },
+        "each": {
+          "success": 0.99998899,
+          "moves": 19.76928857,
+          "calls": 19.76928857,
+          "effective_options": 3.55658687,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.58376379,
+          "moves": 62.86954862,
+          "calls": 1.0,
+          "effective_options": 3.21261872,
+          "action_divergence": 0.47423041
+        }
+      },
+      "success_without": [
+        0.88318447,
+        0.93219487,
+        0.99982433,
+        0.94232007
+      ]
+    },
+    {
+      "seed": 10058,
+      "target": [
+        9,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.9999713,
+          "moves": 20.86187496,
+          "calls": 15.15307465,
+          "effective_options": 5.70879112,
+          "action_divergence": 0.07467833
+        },
+        "each": {
+          "success": 0.99998517,
+          "moves": 20.32533398,
+          "calls": 20.32533398,
+          "effective_options": 5.69631326,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.46773162,
+          "moves": 72.25296931,
+          "calls": 1.0,
+          "effective_options": 5.68335364,
+          "action_divergence": 0.48021121
+        }
+      },
+      "success_without": [
+        0.99702223,
+        0.99997092,
+        0.93956318,
+        0.85268851,
+        0.99995466,
+        0.99993499,
+        0.84605463,
+        0.99785443
+      ]
+    },
+    {
+      "seed": 10059,
+      "target": [
+        10,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99997253,
+          "moves": 21.34021951,
+          "calls": 14.53723077,
+          "effective_options": 3.37467428,
+          "action_divergence": 0.08569839
+        },
+        "each": {
+          "success": 0.99999196,
+          "moves": 20.18867577,
+          "calls": 20.18867577,
+          "effective_options": 3.33249167,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.23352071,
+          "moves": 85.84251478,
+          "calls": 1.0,
+          "effective_options": 2.24752054,
+          "action_divergence": 0.30031263
+        }
+      },
+      "success_without": [
+        0.70552575,
+        0.98957467,
+        0.77791646,
+        0.47384493
+      ]
+    },
+    {
+      "seed": 10059,
+      "target": [
+        10,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.85901859,
+          "moves": 52.95398707,
+          "calls": 42.24188387,
+          "effective_options": 6.36473405,
+          "action_divergence": 0.12680814
+        },
+        "each": {
+          "success": 0.87823294,
+          "moves": 51.11561499,
+          "calls": 51.11561499,
+          "effective_options": 6.32489065,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.3464018,
+          "moves": 83.19140129,
+          "calls": 1.0,
+          "effective_options": 5.7697018,
+          "action_divergence": 0.47615054
+        }
+      },
+      "success_without": [
+        0.84175043,
+        0.6519983,
+        0.85424853,
+        0.86938773,
+        0.66767532,
+        0.88555836,
+        0.86973632,
+        0.86210229
+      ]
+    },
+    {
+      "seed": 10060,
+      "target": [
+        6,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.41206719,
+          "moves": 66.44529693,
+          "calls": 47.82882959,
+          "effective_options": 3.37830076,
+          "action_divergence": 0.23147798
+        },
+        "each": {
+          "success": 0.45914992,
+          "moves": 64.36761745,
+          "calls": 64.36761745,
+          "effective_options": 3.4716993,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.4097643,
+          "moves": 76.39574305,
+          "calls": 1.0,
+          "effective_options": 3.36829056,
+          "action_divergence": 0.40008827
+        }
+      },
+      "success_without": [
+        0.4012738,
+        0.28960558,
+        0.44089279,
+        0.55770085
+      ]
+    },
+    {
+      "seed": 10060,
+      "target": [
+        6,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.9686357,
+          "moves": 32.1332534,
+          "calls": 25.51733208,
+          "effective_options": 6.03245843,
+          "action_divergence": 0.16142606
+        },
+        "each": {
+          "success": 0.97944872,
+          "moves": 29.80563744,
+          "calls": 29.80563744,
+          "effective_options": 5.99562299,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.43332602,
+          "moves": 66.9082451,
+          "calls": 1.0,
+          "effective_options": 4.09925398,
+          "action_divergence": 0.40012695
+        }
+      },
+      "success_without": [
+        0.85996198,
+        0.9686357,
+        0.69626847,
+        0.76967484,
+        0.70768585,
+        0.92138852,
+        0.94663704,
+        0.96860242
+      ]
+    },
+    {
+      "seed": 10061,
+      "target": [
+        7,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.92801667,
+          "moves": 42.93921777,
+          "calls": 34.67995923,
+          "effective_options": 3.05625714,
+          "action_divergence": 0.13497007
+        },
+        "each": {
+          "success": 0.94675174,
+          "moves": 40.43983534,
+          "calls": 40.43983534,
+          "effective_options": 3.01980545,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.2984512,
+          "moves": 79.90057675,
+          "calls": 1.0,
+          "effective_options": 2.41937539,
+          "action_divergence": 0.31360792
+        }
+      },
+      "success_without": [
+        0.39326609,
+        0.81640656,
+        0.3563067,
+        0.80020487
+      ]
+    },
+    {
+      "seed": 10061,
+      "target": [
+        7,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99996268,
+          "moves": 20.12178346,
+          "calls": 14.0643609,
+          "effective_options": 3.92442475,
+          "action_divergence": 0.05084117
+        },
+        "each": {
+          "success": 0.99997639,
+          "moves": 19.68455047,
+          "calls": 19.68455047,
+          "effective_options": 3.88733548,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.42044774,
+          "moves": 75.54484286,
+          "calls": 1.0,
+          "effective_options": 4.02529722,
+          "action_divergence": 0.32072796
+        }
+      },
+      "success_without": [
+        0.99996268,
+        0.50966894,
+        0.96817608,
+        0.86898261,
+        0.99996268,
+        0.99996172,
+        0.88569405,
+        0.9999197
+      ]
+    },
+    {
+      "seed": 10062,
+      "target": [
+        8,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.45076281,
+          "moves": 72.92232161,
+          "calls": 59.95995512,
+          "effective_options": 3.61251438,
+          "action_divergence": 0.17163033
+        },
+        "each": {
+          "success": 0.42155757,
+          "moves": 73.85461683,
+          "calls": 73.85461683,
+          "effective_options": 3.7164083,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.44369313,
+          "moves": 69.1464287,
+          "calls": 1.0,
+          "effective_options": 3.55814395,
+          "action_divergence": 0.46239658
+        }
+      },
+      "success_without": [
+        0.44289758,
+        0.35082366,
+        0.39171157,
+        0.32717325
+      ]
+    },
+    {
+      "seed": 10062,
+      "target": [
+        8,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99958761,
+          "moves": 24.95915236,
+          "calls": 18.61679538,
+          "effective_options": 5.89283198,
+          "action_divergence": 0.09033933
+        },
+        "each": {
+          "success": 0.99986286,
+          "moves": 23.68308992,
+          "calls": 23.68308992,
+          "effective_options": 5.81118296,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.37578676,
+          "moves": 75.52819496,
+          "calls": 1.0,
+          "effective_options": 5.06934878,
+          "action_divergence": 0.47292941
+        }
+      },
+      "success_without": [
+        0.9472291,
+        0.96651824,
+        0.97882679,
+        0.61247826,
+        0.99961088,
+        0.99836396,
+        0.99958761,
+        0.99918769
+      ]
+    },
+    {
+      "seed": 10063,
+      "target": [
+        9,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99588554,
+          "moves": 29.00784729,
+          "calls": 21.19174321,
+          "effective_options": 3.58057827,
+          "action_divergence": 0.10649866
+        },
+        "each": {
+          "success": 0.96495887,
+          "moves": 32.01491688,
+          "calls": 32.01491688,
+          "effective_options": 3.41350797,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.36352618,
+          "moves": 76.08127735,
+          "calls": 1.0,
+          "effective_options": 3.15752974,
+          "action_divergence": 0.29306431
+        }
+      },
+      "success_without": [
+        0.45608247,
+        0.84950566,
+        0.99310007,
+        0.70470133
+      ]
+    },
+    {
+      "seed": 10063,
+      "target": [
+        9,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.61590253,
+          "moves": 69.51237181,
+          "calls": 54.78017664,
+          "effective_options": 6.08664971,
+          "action_divergence": 0.19354153
+        },
+        "each": {
+          "success": 0.63587044,
+          "moves": 68.25293981,
+          "calls": 68.25293981,
+          "effective_options": 6.30408207,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.17462129,
+          "moves": 89.79790802,
+          "calls": 1.0,
+          "effective_options": 5.37506151,
+          "action_divergence": 0.53357875
+        }
+      },
+      "success_without": [
+        0.60822984,
+        0.49281929,
+        0.41176987,
+        0.62998389,
+        0.39479507,
+        0.50602709,
+        0.41795378,
+        0.78419347
+      ]
+    },
+    {
+      "seed": 10064,
+      "target": [
+        10,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.26174023,
+          "moves": 88.18119327,
+          "calls": 70.46921562,
+          "effective_options": 3.5987986,
+          "action_divergence": 0.17216297
+        },
+        "each": {
+          "success": 0.20930549,
+          "moves": 90.52650592,
+          "calls": 90.52650592,
+          "effective_options": 3.72083124,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.07416528,
+          "moves": 95.41282302,
+          "calls": 1.0,
+          "effective_options": 3.27218999,
+          "action_divergence": 0.42612244
+        }
+      },
+      "success_without": [
+        0.13719479,
+        0.10271707,
+        0.10669927,
+        0.24495587
+      ]
+    },
+    {
+      "seed": 10064,
+      "target": [
+        10,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.10995836,
+          "moves": 94.69795306,
+          "calls": 74.21699738,
+          "effective_options": 6.1643777,
+          "action_divergence": 0.29882138
+        },
+        "each": {
+          "success": 0.06071043,
+          "moves": 96.54548028,
+          "calls": 96.54548028,
+          "effective_options": 5.3871105,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.09976257,
+          "moves": 94.89708307,
+          "calls": 1.0,
+          "effective_options": 5.68641912,
+          "action_divergence": 0.58365771
+        }
+      },
+      "success_without": [
+        0.04481062,
+        0.10328818,
+        0.10862961,
+        0.08620509,
+        0.10995836,
+        0.20105886,
+        0.12784483,
+        0.04415787
+      ]
+    },
+    {
+      "seed": 10065,
+      "target": [
+        6,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.06994801,
+          "moves": 93.92586316,
+          "calls": 73.88782015,
+          "effective_options": 3.68286722,
+          "action_divergence": 0.20710282
+        },
+        "each": {
+          "success": 0.07157036,
+          "moves": 93.88116163,
+          "calls": 93.88116163,
+          "effective_options": 3.56121044,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.10716986,
+          "moves": 91.5067553,
+          "calls": 1.0,
+          "effective_options": 3.51144253,
+          "action_divergence": 0.48836282
+        }
+      },
+      "success_without": [
+        0.07731768,
+        0.10586033,
+        0.11797081,
+        0.06218677
+      ]
+    },
+    {
+      "seed": 10065,
+      "target": [
+        6,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.92950854,
+          "moves": 45.37070555,
+          "calls": 35.11265216,
+          "effective_options": 4.67769671,
+          "action_divergence": 0.10858756
+        },
+        "each": {
+          "success": 0.94031651,
+          "moves": 43.65710218,
+          "calls": 43.65710218,
+          "effective_options": 4.52901066,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.23623666,
+          "moves": 86.29097983,
+          "calls": 1.0,
+          "effective_options": 4.27007669,
+          "action_divergence": 0.4079136
+        }
+      },
+      "success_without": [
+        0.92341461,
+        0.92950854,
+        0.92950854,
+        0.83840721,
+        0.80148822,
+        0.68019113,
+        0.35911494,
+        0.75398715
+      ]
+    },
+    {
+      "seed": 10066,
+      "target": [
+        7,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.25867163,
+          "moves": 84.69138128,
+          "calls": 65.38530586,
+          "effective_options": 3.86151341,
+          "action_divergence": 0.26979351
+        },
+        "each": {
+          "success": 0.32135138,
+          "moves": 81.57401638,
+          "calls": 81.57401638,
+          "effective_options": 3.8753809,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.13948765,
+          "moves": 91.24307073,
+          "calls": 1.0,
+          "effective_options": 3.30823836,
+          "action_divergence": 0.42404057
+        }
+      },
+      "success_without": [
+        0.21932301,
+        0.19017227,
+        0.06315329,
+        0.313628
+      ]
+    },
+    {
+      "seed": 10066,
+      "target": [
+        7,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99992689,
+          "moves": 21.3512612,
+          "calls": 16.23065392,
+          "effective_options": 6.19298675,
+          "action_divergence": 0.15160524
+        },
+        "each": {
+          "success": 0.99998296,
+          "moves": 19.7626344,
+          "calls": 19.7626344,
+          "effective_options": 6.05201986,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.3520901,
+          "moves": 76.32697443,
+          "calls": 1.0,
+          "effective_options": 5.19748176,
+          "action_divergence": 0.5424713
+        }
+      },
+      "success_without": [
+        0.99992409,
+        0.97670139,
+        0.94805371,
+        0.99946725,
+        0.88254001,
+        0.99945009,
+        0.84516744,
+        0.96058704
+      ]
+    },
+    {
+      "seed": 10067,
+      "target": [
+        8,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.52398941,
+          "moves": 70.8893546,
+          "calls": 55.04004551,
+          "effective_options": 3.95047038,
+          "action_divergence": 0.24593361
+        },
+        "each": {
+          "success": 0.54955225,
+          "moves": 67.14588251,
+          "calls": 67.14588251,
+          "effective_options": 3.89193166,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.21105811,
+          "moves": 85.60198484,
+          "calls": 1.0,
+          "effective_options": 3.05615312,
+          "action_divergence": 0.43398617
+        }
+      },
+      "success_without": [
+        0.43915296,
+        0.38522047,
+        0.28087453,
+        0.30191746
+      ]
+    },
+    {
+      "seed": 10067,
+      "target": [
+        8,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99992847,
+          "moves": 21.16400997,
+          "calls": 15.57594971,
+          "effective_options": 6.27874372,
+          "action_divergence": 0.11213299
+        },
+        "each": {
+          "success": 0.99997988,
+          "moves": 19.93515345,
+          "calls": 19.93515345,
+          "effective_options": 6.22209381,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.29592679,
+          "moves": 80.65600224,
+          "calls": 1.0,
+          "effective_options": 4.99107091,
+          "action_divergence": 0.58258102
+        }
+      },
+      "success_without": [
+        0.92847699,
+        0.9047431,
+        0.96696669,
+        0.99991314,
+        0.99990597,
+        0.99992851,
+        0.99282038,
+        0.79682211
+      ]
+    },
+    {
+      "seed": 10068,
+      "target": [
+        9,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99178031,
+          "moves": 26.84514035,
+          "calls": 20.22968095,
+          "effective_options": 3.70354715,
+          "action_divergence": 0.12800192
+        },
+        "each": {
+          "success": 0.98815377,
+          "moves": 26.66145276,
+          "calls": 26.66145276,
+          "effective_options": 3.6825007,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.18346564,
+          "moves": 88.399364,
+          "calls": 1.0,
+          "effective_options": 3.41665973,
+          "action_divergence": 0.51658262
+        }
+      },
+      "success_without": [
+        0.71026187,
+        0.69210972,
+        0.88434937,
+        0.97440694
+      ]
+    },
+    {
+      "seed": 10068,
+      "target": [
+        9,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.89917327,
+          "moves": 49.33598251,
+          "calls": 38.10595086,
+          "effective_options": 5.66188429,
+          "action_divergence": 0.22854932
+        },
+        "each": {
+          "success": 0.9408528,
+          "moves": 44.62908993,
+          "calls": 44.62908993,
+          "effective_options": 5.78311348,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.26232659,
+          "moves": 85.99854987,
+          "calls": 1.0,
+          "effective_options": 5.2992453,
+          "action_divergence": 0.56409323
+        }
+      },
+      "success_without": [
+        0.87717966,
+        0.89972454,
+        0.90052408,
+        0.73523416,
+        0.87214665,
+        0.7298448,
+        0.2637889,
+        0.29806112
+      ]
+    },
+    {
+      "seed": 10069,
+      "target": [
+        10,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.10280592,
+          "moves": 94.74080693,
+          "calls": 70.29423759,
+          "effective_options": 3.85288671,
+          "action_divergence": 0.16564207
+        },
+        "each": {
+          "success": 0.10315098,
+          "moves": 94.77549484,
+          "calls": 94.77549484,
+          "effective_options": 3.88722831,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.31893928,
+          "moves": 83.70240157,
+          "calls": 1.0,
+          "effective_options": 3.2991833,
+          "action_divergence": 0.41454423
+        }
+      },
+      "success_without": [
+        0.08045873,
+        0.13667216,
+        0.13172762,
+        0.15809799
+      ]
+    },
+    {
+      "seed": 10069,
+      "target": [
+        10,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.02386354,
+          "moves": 98.48925775,
+          "calls": 75.18926291,
+          "effective_options": 5.21007125,
+          "action_divergence": 0.26021377
+        },
+        "each": {
+          "success": 0.01507796,
+          "moves": 98.87155454,
+          "calls": 98.87155454,
+          "effective_options": 5.32741731,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.07027657,
+          "moves": 96.3559499,
+          "calls": 1.0,
+          "effective_options": 5.4283665,
+          "action_divergence": 0.50341085
+        }
+      },
+      "success_without": [
+        0.02380178,
+        0.02395883,
+        0.02392002,
+        0.05821295,
+        0.02345912,
+        0.12424838,
+        0.01197625,
+        0.02324797
+      ]
+    },
+    {
+      "seed": 10070,
+      "target": [
+        6,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.31989012,
+          "moves": 82.48544338,
+          "calls": 63.30628453,
+          "effective_options": 3.84803782,
+          "action_divergence": 0.27870028
+        },
+        "each": {
+          "success": 0.42950698,
+          "moves": 75.84938533,
+          "calls": 75.84938533,
+          "effective_options": 3.73577001,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.12714306,
+          "moves": 92.46322733,
+          "calls": 1.0,
+          "effective_options": 3.48958637,
+          "action_divergence": 0.39972078
+        }
+      },
+      "success_without": [
+        0.1186968,
+        0.23136544,
+        0.30942971,
+        0.19623308
+      ]
+    },
+    {
+      "seed": 10070,
+      "target": [
+        6,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.54198363,
+          "moves": 73.77076363,
+          "calls": 54.21088611,
+          "effective_options": 6.05147386,
+          "action_divergence": 0.18322167
+        },
+        "each": {
+          "success": 0.51801087,
+          "moves": 73.85878758,
+          "calls": 73.85878758,
+          "effective_options": 6.22151696,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.10447064,
+          "moves": 93.42658915,
+          "calls": 1.0,
+          "effective_options": 4.45948801,
+          "action_divergence": 0.44650566
+        }
+      },
+      "success_without": [
+        0.73406526,
+        0.07922824,
+        0.42409441,
+        0.51939679,
+        0.54198363,
+        0.24635822,
+        0.4347502,
+        0.36642891
+      ]
+    },
+    {
+      "seed": 10071,
+      "target": [
+        7,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.11965652,
+          "moves": 93.74658844,
+          "calls": 75.64500365,
+          "effective_options": 3.46346355,
+          "action_divergence": 0.20659955
+        },
+        "each": {
+          "success": 0.09861773,
+          "moves": 94.90801672,
+          "calls": 94.90801672,
+          "effective_options": 3.46647331,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.13957915,
+          "moves": 92.27964125,
+          "calls": 1.0,
+          "effective_options": 3.37970538,
+          "action_divergence": 0.48560766
+        }
+      },
+      "success_without": [
+        0.14033246,
+        0.09890998,
+        0.04621846,
+        0.16506888
+      ]
+    },
+    {
+      "seed": 10071,
+      "target": [
+        7,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.07364232,
+          "moves": 95.96097457,
+          "calls": 76.82862561,
+          "effective_options": 6.21267131,
+          "action_divergence": 0.22151993
+        },
+        "each": {
+          "success": 0.08302141,
+          "moves": 95.59828382,
+          "calls": 95.59828382,
+          "effective_options": 6.10944272,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.06278082,
+          "moves": 96.29033771,
+          "calls": 1.0,
+          "effective_options": 4.23610833,
+          "action_divergence": 0.40333921
+        }
+      },
+      "success_without": [
+        0.08772746,
+        0.06345288,
+        0.03514211,
+        0.07639654,
+        0.0738794,
+        0.07544582,
+        0.08521637,
+        0.07248828
+      ]
+    },
+    {
+      "seed": 10072,
+      "target": [
+        8,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.04894117,
+          "moves": 97.30528766,
+          "calls": 74.35812637,
+          "effective_options": 3.7876891,
+          "action_divergence": 0.20814062
+        },
+        "each": {
+          "success": 0.03147959,
+          "moves": 98.02218198,
+          "calls": 98.02218198,
+          "effective_options": 3.81672913,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.1667064,
+          "moves": 90.10241672,
+          "calls": 1.0,
+          "effective_options": 3.36052751,
+          "action_divergence": 0.4173015
+        }
+      },
+      "success_without": [
+        0.067342,
+        0.06215339,
+        0.03275261,
+        0.21017587
+      ]
+    },
+    {
+      "seed": 10072,
+      "target": [
+        8,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.74369955,
+          "moves": 61.81599553,
+          "calls": 48.41537272,
+          "effective_options": 6.67975153,
+          "action_divergence": 0.1756155
+        },
+        "each": {
+          "success": 0.7713262,
+          "moves": 59.23826488,
+          "calls": 59.23826488,
+          "effective_options": 6.40130963,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.1958681,
+          "moves": 90.52408272,
+          "calls": 1.0,
+          "effective_options": 4.63331966,
+          "action_divergence": 0.50438331
+        }
+      },
+      "success_without": [
+        0.55825648,
+        0.46199479,
+        0.46599685,
+        0.6369267,
+        0.65198807,
+        0.29771943,
+        0.70426647,
+        0.83801736
+      ]
+    },
+    {
+      "seed": 10073,
+      "target": [
+        9,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.06324041,
+          "moves": 96.89994227,
+          "calls": 77.74123201,
+          "effective_options": 3.92018185,
+          "action_divergence": 0.22889686
+        },
+        "each": {
+          "success": 0.06505416,
+          "moves": 96.85118252,
+          "calls": 96.85118252,
+          "effective_options": 3.91022693,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.08928432,
+          "moves": 95.391392,
+          "calls": 1.0,
+          "effective_options": 2.2693072,
+          "action_divergence": 0.30330448
+        }
+      },
+      "success_without": [
+        0.13050527,
+        0.02998824,
+        0.19262115,
+        0.0646644
+      ]
+    },
+    {
+      "seed": 10073,
+      "target": [
+        9,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.07854781,
+          "moves": 95.62178025,
+          "calls": 73.75586388,
+          "effective_options": 6.52026108,
+          "action_divergence": 0.26626422
+        },
+        "each": {
+          "success": 0.07420794,
+          "moves": 95.80803343,
+          "calls": 95.80803343,
+          "effective_options": 6.80063957,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.08459077,
+          "moves": 94.30754552,
+          "calls": 1.0,
+          "effective_options": 5.4853221,
+          "action_divergence": 0.49291637
+        }
+      },
+      "success_without": [
+        0.0807445,
+        0.05398902,
+        0.0363522,
+        0.05567088,
+        0.09323385,
+        0.06997381,
+        0.07990557,
+        0.23465355
+      ]
+    },
+    {
+      "seed": 10074,
+      "target": [
+        10,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.00865445,
+          "moves": 99.37300967,
+          "calls": 78.69399228,
+          "effective_options": 3.80233964,
+          "action_divergence": 0.1995984
+        },
+        "each": {
+          "success": 0.00734318,
+          "moves": 99.43788792,
+          "calls": 99.43788792,
+          "effective_options": 3.69377409,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.11760655,
+          "moves": 94.90733344,
+          "calls": 1.0,
+          "effective_options": 3.06114649,
+          "action_divergence": 0.37393342
+        }
+      },
+      "success_without": [
+        0.00704919,
+        0.0104644,
+        0.05452248,
+        0.00604113
+      ]
+    },
+    {
+      "seed": 10074,
+      "target": [
+        10,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.01114418,
+          "moves": 99.19056253,
+          "calls": 76.3748649,
+          "effective_options": 5.03784355,
+          "action_divergence": 0.20829334
+        },
+        "each": {
+          "success": 0.00771686,
+          "moves": 99.37595234,
+          "calls": 99.37595234,
+          "effective_options": 5.44536964,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.09035471,
+          "moves": 95.59815234,
+          "calls": 1.0,
+          "effective_options": 4.17020021,
+          "action_divergence": 0.49964398
+        }
+      },
+      "success_without": [
+        0.01153819,
+        0.01636386,
+        0.01594372,
+        0.01117795,
+        0.01098502,
+        0.01155434,
+        0.01031038,
+        0.07226636
+      ]
+    },
+    {
+      "seed": 10075,
+      "target": [
+        6,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.92327112,
+          "moves": 45.62672755,
+          "calls": 37.07435315,
+          "effective_options": 3.1959396,
+          "action_divergence": 0.15263529
+        },
+        "each": {
+          "success": 0.9316896,
+          "moves": 44.54986325,
+          "calls": 44.54986325,
+          "effective_options": 3.25468692,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.47361528,
+          "moves": 75.29541418,
+          "calls": 1.0,
+          "effective_options": 2.3536156,
+          "action_divergence": 0.40133472
+        }
+      },
+      "success_without": [
+        0.29176545,
+        0.97614233,
+        0.86998525,
+        0.81314191
+      ]
+    },
+    {
+      "seed": 10075,
+      "target": [
+        6,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99960317,
+          "moves": 22.54274077,
+          "calls": 15.67491963,
+          "effective_options": 5.70320691,
+          "action_divergence": 0.05755414
+        },
+        "each": {
+          "success": 0.99971952,
+          "moves": 21.89084277,
+          "calls": 21.89084277,
+          "effective_options": 5.64452142,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.38884874,
+          "moves": 80.89661302,
+          "calls": 1.0,
+          "effective_options": 4.69450032,
+          "action_divergence": 0.56088689
+        }
+      },
+      "success_without": [
+        0.89418055,
+        0.76013162,
+        0.98225984,
+        0.88101629,
+        0.99960317,
+        0.99954205,
+        0.99952508,
+        0.98468754
+      ]
+    },
+    {
+      "seed": 10076,
+      "target": [
+        7,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.96811832,
+          "moves": 35.94572538,
+          "calls": 28.00182371,
+          "effective_options": 3.5637155,
+          "action_divergence": 0.10993481
+        },
+        "each": {
+          "success": 0.93376973,
+          "moves": 39.99261894,
+          "calls": 39.99261894,
+          "effective_options": 3.74983067,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.43090636,
+          "moves": 72.95664826,
+          "calls": 1.0,
+          "effective_options": 3.5223235,
+          "action_divergence": 0.50724819
+        }
+      },
+      "success_without": [
+        0.9452234,
+        0.61476771,
+        0.75514714,
+        0.93198182
+      ]
+    },
+    {
+      "seed": 10076,
+      "target": [
+        7,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.95922781,
+          "moves": 37.8735677,
+          "calls": 27.98186091,
+          "effective_options": 3.79729354,
+          "action_divergence": 0.05539008
+        },
+        "each": {
+          "success": 0.96493987,
+          "moves": 36.95458127,
+          "calls": 36.95458127,
+          "effective_options": 3.77814125,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.50690148,
+          "moves": 69.4149808,
+          "calls": 1.0,
+          "effective_options": 4.01543189,
+          "action_divergence": 0.37532797
+        }
+      },
+      "success_without": [
+        0.91205671,
+        0.82221782,
+        0.87520366,
+        0.95586093,
+        0.95922781,
+        0.74870985,
+        0.95922781,
+        0.94952909
+      ]
+    },
+    {
+      "seed": 10077,
+      "target": [
+        8,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99999873,
+          "moves": 15.71989173,
+          "calls": 10.6890953,
+          "effective_options": 3.89995644,
+          "action_divergence": 0.03716009
+        },
+        "each": {
+          "success": 0.99999923,
+          "moves": 15.4126947,
+          "calls": 15.4126947,
+          "effective_options": 3.89361009,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.74721481,
+          "moves": 51.2844111,
+          "calls": 1.0,
+          "effective_options": 3.58622068,
+          "action_divergence": 0.34100796
+        }
+      },
+      "success_without": [
+        0.95557405,
+        0.82482703,
+        0.98862019,
+        0.93417821
+      ]
+    },
+    {
+      "seed": 10077,
+      "target": [
+        8,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999856,
+          "moves": 15.63249413,
+          "calls": 10.35865614,
+          "effective_options": 4.06287103,
+          "action_divergence": 0.02210195
+        },
+        "each": {
+          "success": 0.99999878,
+          "moves": 15.53602357,
+          "calls": 15.53602357,
+          "effective_options": 4.05934938,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.70790457,
+          "moves": 54.18619501,
+          "calls": 1.0,
+          "effective_options": 3.68292248,
+          "action_divergence": 0.35020267
+        }
+      },
+      "success_without": [
+        0.99843902,
+        0.99999798,
+        0.99999856,
+        0.84972345,
+        0.99999856,
+        0.99999735,
+        0.56467642,
+        0.9999977
+      ]
+    },
+    {
+      "seed": 10078,
+      "target": [
+        9,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99998628,
+          "moves": 17.88133816,
+          "calls": 12.15383332,
+          "effective_options": 3.86348452,
+          "action_divergence": 0.03785307
+        },
+        "each": {
+          "success": 0.99998815,
+          "moves": 17.61097564,
+          "calls": 17.61097564,
+          "effective_options": 3.86383233,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.44272646,
+          "moves": 72.58710917,
+          "calls": 1.0,
+          "effective_options": 3.06552685,
+          "action_divergence": 0.31929322
+        }
+      },
+      "success_without": [
+        0.92356694,
+        0.9777628,
+        0.85758798,
+        0.97526995
+      ]
+    },
+    {
+      "seed": 10078,
+      "target": [
+        9,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99481622,
+          "moves": 27.36155552,
+          "calls": 18.29201903,
+          "effective_options": 2.77453907,
+          "action_divergence": 0.04803689
+        },
+        "each": {
+          "success": 0.99805758,
+          "moves": 24.75438054,
+          "calls": 24.75438054,
+          "effective_options": 2.97449672,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.56979011,
+          "moves": 61.71336031,
+          "calls": 1.0,
+          "effective_options": 3.76494477,
+          "action_divergence": 0.43913798
+        }
+      },
+      "success_without": [
+        0.94127845,
+        0.67110494,
+        0.99392116,
+        0.99481622,
+        0.99469668,
+        0.99481096,
+        0.96544174,
+        0.97753868
+      ]
+    },
+    {
+      "seed": 10079,
+      "target": [
+        10,
+        6
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.04739126,
+          "moves": 97.48945196,
+          "calls": 76.06603627,
+          "effective_options": 3.47918615,
+          "action_divergence": 0.21082659
+        },
+        "each": {
+          "success": 0.03275576,
+          "moves": 98.23679607,
+          "calls": 98.23679607,
+          "effective_options": 3.53197153,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.11848485,
+          "moves": 93.90013689,
+          "calls": 1.0,
+          "effective_options": 3.30831726,
+          "action_divergence": 0.45600252
+        }
+      },
+      "success_without": [
+        0.04600293,
+        0.06731271,
+        0.05997359,
+        0.05525993
+      ]
+    },
+    {
+      "seed": 10079,
+      "target": [
+        10,
+        6
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99997873,
+          "moves": 21.03793576,
+          "calls": 14.84376247,
+          "effective_options": 6.44163561,
+          "action_divergence": 0.06462608
+        },
+        "each": {
+          "success": 0.99998662,
+          "moves": 20.58889869,
+          "calls": 20.58889869,
+          "effective_options": 6.40208261,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.1973017,
+          "moves": 88.94235189,
+          "calls": 1.0,
+          "effective_options": 5.55678643,
+          "action_divergence": 0.53565219
+        }
+      },
+      "success_without": [
+        0.99882192,
+        0.99989064,
+        0.91915382,
+        0.55267797,
+        0.99996776,
+        0.8553334,
+        0.99394951,
+        0.99997148
+      ]
+    },
+    {
+      "seed": 10080,
+      "target": [
+        6,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.92084155,
+          "moves": 38.76718331,
+          "calls": 30.53173024,
+          "effective_options": 3.30937304,
+          "action_divergence": 0.13091617
+        },
+        "each": {
+          "success": 0.92866189,
+          "moves": 37.5398336,
+          "calls": 37.5398336,
+          "effective_options": 3.32899109,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.4936885,
+          "moves": 65.39483597,
+          "calls": 1.0,
+          "effective_options": 3.21858871,
+          "action_divergence": 0.46732126
+        }
+      },
+      "success_without": [
+        0.80250795,
+        0.76228692,
+        0.57315329,
+        0.92371223
+      ]
+    },
+    {
+      "seed": 10080,
+      "target": [
+        6,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99882782,
+          "moves": 24.55942088,
+          "calls": 18.69163279,
+          "effective_options": 3.55310068,
+          "action_divergence": 0.04778324
+        },
+        "each": {
+          "success": 0.99912489,
+          "moves": 24.03194627,
+          "calls": 24.03194627,
+          "effective_options": 3.50295312,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.57032899,
+          "moves": 61.25827758,
+          "calls": 1.0,
+          "effective_options": 4.3358078,
+          "action_divergence": 0.48384327
+        }
+      },
+      "success_without": [
+        0.99870892,
+        0.86864654,
+        0.99882782,
+        0.97972314,
+        0.91240633,
+        0.99723445,
+        0.70809457,
+        0.99882782
+      ]
+    },
+    {
+      "seed": 10081,
+      "target": [
+        7,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99651499,
+          "moves": 23.13089455,
+          "calls": 16.12627677,
+          "effective_options": 2.35793219,
+          "action_divergence": 0.04020652
+        },
+        "each": {
+          "success": 0.99802086,
+          "moves": 21.96333707,
+          "calls": 21.96333707,
+          "effective_options": 2.37340489,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.60741888,
+          "moves": 54.91077326,
+          "calls": 1.0,
+          "effective_options": 2.53995763,
+          "action_divergence": 0.35257664
+        }
+      },
+      "success_without": [
+        0.84923547,
+        0.977774,
+        0.99649443,
+        0.72610073
+      ]
+    },
+    {
+      "seed": 10081,
+      "target": [
+        7,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.9999932,
+          "moves": 17.00302645,
+          "calls": 11.55114591,
+          "effective_options": 5.48187981,
+          "action_divergence": 0.06382126
+        },
+        "each": {
+          "success": 0.99999697,
+          "moves": 16.43845875,
+          "calls": 16.43845875,
+          "effective_options": 5.43170403,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.67823042,
+          "moves": 59.94927251,
+          "calls": 1.0,
+          "effective_options": 4.90470969,
+          "action_divergence": 0.38255721
+        }
+      },
+      "success_without": [
+        0.99996743,
+        0.98148128,
+        0.65720899,
+        0.9999932,
+        0.89150364,
+        0.99999312,
+        0.98679996,
+        0.99938259
+      ]
+    },
+    {
+      "seed": 10082,
+      "target": [
+        8,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.9999974,
+          "moves": 17.41221337,
+          "calls": 11.09144209,
+          "effective_options": 2.84816678,
+          "action_divergence": 0.03843084
+        },
+        "each": {
+          "success": 0.99999823,
+          "moves": 17.09115118,
+          "calls": 17.09115118,
+          "effective_options": 2.82564428,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.37433718,
+          "moves": 73.81646424,
+          "calls": 1.0,
+          "effective_options": 2.51400574,
+          "action_divergence": 0.41086382
+        }
+      },
+      "success_without": [
+        0.90624335,
+        0.95799038,
+        0.81333036,
+        0.85695951
+      ]
+    },
+    {
+      "seed": 10082,
+      "target": [
+        8,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999718,
+          "moves": 17.29642917,
+          "calls": 11.66945631,
+          "effective_options": 4.36177425,
+          "action_divergence": 0.04549059
+        },
+        "each": {
+          "success": 0.99999796,
+          "moves": 17.02398144,
+          "calls": 17.02398144,
+          "effective_options": 4.33654883,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.49903533,
+          "moves": 69.25987367,
+          "calls": 1.0,
+          "effective_options": 3.48279323,
+          "action_divergence": 0.27090303
+        }
+      },
+      "success_without": [
+        0.70344833,
+        0.99936248,
+        0.99999717,
+        0.99740461,
+        0.99950679,
+        0.91796614,
+        0.99571423,
+        0.90354833
+      ]
+    },
+    {
+      "seed": 10083,
+      "target": [
+        9,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.9447828,
+          "moves": 40.81902212,
+          "calls": 31.52323481,
+          "effective_options": 3.32255311,
+          "action_divergence": 0.10568341
+        },
+        "each": {
+          "success": 0.94998393,
+          "moves": 40.53453246,
+          "calls": 40.53453246,
+          "effective_options": 3.53595311,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.53733547,
+          "moves": 68.22553357,
+          "calls": 1.0,
+          "effective_options": 2.63238618,
+          "action_divergence": 0.34294057
+        }
+      },
+      "success_without": [
+        0.83374978,
+        0.94443686,
+        0.74860157,
+        0.71758436
+      ]
+    },
+    {
+      "seed": 10083,
+      "target": [
+        9,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.94673182,
+          "moves": 40.95909643,
+          "calls": 29.92990913,
+          "effective_options": 5.95054865,
+          "action_divergence": 0.17705151
+        },
+        "each": {
+          "success": 0.94889574,
+          "moves": 40.61934849,
+          "calls": 40.61934849,
+          "effective_options": 5.72275351,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.54572239,
+          "moves": 71.11151712,
+          "calls": 1.0,
+          "effective_options": 5.25993779,
+          "action_divergence": 0.4166472
+        }
+      },
+      "success_without": [
+        0.9068091,
+        0.94578687,
+        0.86247866,
+        0.95119499,
+        0.97400489,
+        0.84886553,
+        0.94673182,
+        0.72867507
+      ]
+    },
+    {
+      "seed": 10084,
+      "target": [
+        10,
+        7
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.41447621,
+          "moves": 81.14699875,
+          "calls": 62.89505695,
+          "effective_options": 3.15366945,
+          "action_divergence": 0.16617682
+        },
+        "each": {
+          "success": 0.42850036,
+          "moves": 80.72849129,
+          "calls": 80.72849129,
+          "effective_options": 3.28019307,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.29262903,
+          "moves": 86.92009854,
+          "calls": 1.0,
+          "effective_options": 3.45486376,
+          "action_divergence": 0.47836135
+        }
+      },
+      "success_without": [
+        0.34167111,
+        0.47603053,
+        0.11153743,
+        0.35762655
+      ]
+    },
+    {
+      "seed": 10084,
+      "target": [
+        10,
+        7
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99994358,
+          "moves": 22.06420688,
+          "calls": 16.75436519,
+          "effective_options": 5.34820414,
+          "action_divergence": 0.08679056
+        },
+        "each": {
+          "success": 0.99997811,
+          "moves": 21.16972681,
+          "calls": 21.16972681,
+          "effective_options": 5.29108731,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.36294385,
+          "moves": 80.14425124,
+          "calls": 1.0,
+          "effective_options": 4.14001737,
+          "action_divergence": 0.43916904
+        }
+      },
+      "success_without": [
+        0.71141099,
+        0.99963393,
+        0.99991753,
+        0.99994358,
+        0.91577554,
+        0.87157252,
+        0.88416941,
+        0.98000908
+      ]
+    },
+    {
+      "seed": 10085,
+      "target": [
+        6,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.30728619,
+          "moves": 73.75832649,
+          "calls": 55.46593612,
+          "effective_options": 3.9479356,
+          "action_divergence": 0.27517469
+        },
+        "each": {
+          "success": 0.310049,
+          "moves": 73.63045963,
+          "calls": 73.63045963,
+          "effective_options": 3.829034,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.33740812,
+          "moves": 71.98522534,
+          "calls": 1.0,
+          "effective_options": 3.36734398,
+          "action_divergence": 0.51178877
+        }
+      },
+      "success_without": [
+        0.29480505,
+        0.33938988,
+        0.31957608,
+        0.22739738
+      ]
+    },
+    {
+      "seed": 10085,
+      "target": [
+        6,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.96749365,
+          "moves": 33.31749249,
+          "calls": 25.03260272,
+          "effective_options": 4.72909369,
+          "action_divergence": 0.17611906
+        },
+        "each": {
+          "success": 0.97895802,
+          "moves": 31.15641769,
+          "calls": 31.15641769,
+          "effective_options": 4.69739878,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.42660127,
+          "moves": 67.31502458,
+          "calls": 1.0,
+          "effective_options": 4.57980528,
+          "action_divergence": 0.43651129
+        }
+      },
+      "success_without": [
+        0.96743695,
+        0.57209994,
+        0.70289137,
+        0.94697719,
+        0.96749365,
+        0.73687314,
+        0.85618763,
+        0.95668236
+      ]
+    },
+    {
+      "seed": 10086,
+      "target": [
+        7,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.75742363,
+          "moves": 57.98670753,
+          "calls": 46.2668072,
+          "effective_options": 2.56091552,
+          "action_divergence": 0.11953654
+        },
+        "each": {
+          "success": 0.7751173,
+          "moves": 57.6710512,
+          "calls": 57.6710512,
+          "effective_options": 2.75674492,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.37513675,
+          "moves": 74.05290855,
+          "calls": 1.0,
+          "effective_options": 2.95103126,
+          "action_divergence": 0.45627881
+        }
+      },
+      "success_without": [
+        0.46760108,
+        0.77468163,
+        0.20057661,
+        0.52439004
+      ]
+    },
+    {
+      "seed": 10086,
+      "target": [
+        7,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.98980059,
+          "moves": 28.84700463,
+          "calls": 22.54557581,
+          "effective_options": 4.92048152,
+          "action_divergence": 0.10085372
+        },
+        "each": {
+          "success": 0.99293444,
+          "moves": 27.35368221,
+          "calls": 27.35368221,
+          "effective_options": 4.86576318,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.46323239,
+          "moves": 66.34266361,
+          "calls": 1.0,
+          "effective_options": 4.31301675,
+          "action_divergence": 0.34015266
+        }
+      },
+      "success_without": [
+        0.98990391,
+        0.93654791,
+        0.99009532,
+        0.92727017,
+        0.98980059,
+        0.5276901,
+        0.91252725,
+        0.95189187
+      ]
+    },
+    {
+      "seed": 10087,
+      "target": [
+        8,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.75870347,
+          "moves": 50.19625105,
+          "calls": 37.94035806,
+          "effective_options": 3.47836492,
+          "action_divergence": 0.21030209
+        },
+        "each": {
+          "success": 0.70060705,
+          "moves": 50.21004794,
+          "calls": 50.21004794,
+          "effective_options": 3.52148092,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.33404541,
+          "moves": 75.39600183,
+          "calls": 1.0,
+          "effective_options": 3.70347837,
+          "action_divergence": 0.40434064
+        }
+      },
+      "success_without": [
+        0.57786825,
+        0.71280215,
+        0.51538374,
+        0.68310627
+      ]
+    },
+    {
+      "seed": 10087,
+      "target": [
+        8,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.99999649,
+          "moves": 17.67889325,
+          "calls": 12.39880104,
+          "effective_options": 5.91866962,
+          "action_divergence": 0.04607969
+        },
+        "each": {
+          "success": 0.99999748,
+          "moves": 17.29528379,
+          "calls": 17.29528379,
+          "effective_options": 5.85371954,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.62952063,
+          "moves": 64.8093928,
+          "calls": 1.0,
+          "effective_options": 4.42845911,
+          "action_divergence": 0.30516176
+        }
+      },
+      "success_without": [
+        0.86746833,
+        0.96623907,
+        0.82817081,
+        0.99999649,
+        0.99997947,
+        0.61330174,
+        0.99993652,
+        0.99179745
+      ]
+    },
+    {
+      "seed": 10088,
+      "target": [
+        9,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.99995576,
+          "moves": 21.41140598,
+          "calls": 15.18964667,
+          "effective_options": 3.40332405,
+          "action_divergence": 0.06793821
+        },
+        "each": {
+          "success": 0.99998441,
+          "moves": 20.46773065,
+          "calls": 20.46773065,
+          "effective_options": 3.34020565,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.19861944,
+          "moves": 85.84634473,
+          "calls": 1.0,
+          "effective_options": 1.78127533,
+          "action_divergence": 0.18895026
+        }
+      },
+      "success_without": [
+        0.94773206,
+        0.72142312,
+        0.94899731,
+        0.89394718
+      ]
+    },
+    {
+      "seed": 10088,
+      "target": [
+        9,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.94994516,
+          "moves": 41.23225883,
+          "calls": 30.51714387,
+          "effective_options": 4.84818259,
+          "action_divergence": 0.12871952
+        },
+        "each": {
+          "success": 0.95482764,
+          "moves": 40.40749033,
+          "calls": 40.40749033,
+          "effective_options": 4.80004043,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.25887389,
+          "moves": 84.48340086,
+          "calls": 1.0,
+          "effective_options": 4.70073795,
+          "action_divergence": 0.47091618
+        }
+      },
+      "success_without": [
+        0.94994516,
+        0.98379425,
+        0.94994516,
+        0.96247046,
+        0.71471781,
+        0.8540178,
+        0.85276684,
+        0.90511762
+      ]
+    },
+    {
+      "seed": 10089,
+      "target": [
+        10,
+        8
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.08225485,
+          "moves": 95.02772786,
+          "calls": 72.63331109,
+          "effective_options": 3.88161993,
+          "action_divergence": 0.25713689
+        },
+        "each": {
+          "success": 0.06176659,
+          "moves": 96.07831022,
+          "calls": 96.07831022,
+          "effective_options": 3.79521728,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.13624378,
+          "moves": 91.80084747,
+          "calls": 1.0,
+          "effective_options": 3.23939737,
+          "action_divergence": 0.56635258
+        }
+      },
+      "success_without": [
+        0.0905077,
+        0.03680188,
+        0.11403397,
+        0.15671255
+      ]
+    },
+    {
+      "seed": 10089,
+      "target": [
+        10,
+        8
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.40410654,
+          "moves": 81.35928451,
+          "calls": 60.15484024,
+          "effective_options": 4.96314426,
+          "action_divergence": 0.23257117
+        },
+        "each": {
+          "success": 0.3460644,
+          "moves": 84.06042186,
+          "calls": 84.06042186,
+          "effective_options": 5.56413782,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.3388434,
+          "moves": 80.80229822,
+          "calls": 1.0,
+          "effective_options": 4.73804045,
+          "action_divergence": 0.40634713
+        }
+      },
+      "success_without": [
+        0.29991668,
+        0.41971302,
+        0.42210335,
+        0.39823682,
+        0.31669545,
+        0.38367392,
+        0.56601585,
+        0.22461695
+      ]
+    },
+    {
+      "seed": 10090,
+      "target": [
+        6,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.14491283,
+          "moves": 91.45097391,
+          "calls": 71.81517633,
+          "effective_options": 3.57311911,
+          "action_divergence": 0.19442301
+        },
+        "each": {
+          "success": 0.19143488,
+          "moves": 89.68140867,
+          "calls": 89.68140867,
+          "effective_options": 3.79004158,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.13548111,
+          "moves": 90.95206277,
+          "calls": 1.0,
+          "effective_options": 3.66882563,
+          "action_divergence": 0.55476704
+        }
+      },
+      "success_without": [
+        0.11804623,
+        0.12848513,
+        0.10238768,
+        0.10410678
+      ]
+    },
+    {
+      "seed": 10090,
+      "target": [
+        6,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.90292097,
+          "moves": 48.04719165,
+          "calls": 37.94690251,
+          "effective_options": 5.10464017,
+          "action_divergence": 0.13390729
+        },
+        "each": {
+          "success": 0.91997917,
+          "moves": 46.06543338,
+          "calls": 46.06543338,
+          "effective_options": 5.03457261,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.33367144,
+          "moves": 79.20777771,
+          "calls": 1.0,
+          "effective_options": 4.43534838,
+          "action_divergence": 0.48425796
+        }
+      },
+      "success_without": [
+        0.79106095,
+        0.68752442,
+        0.89664043,
+        0.73199674,
+        0.8181369,
+        0.90182392,
+        0.90077418,
+        0.90025584
+      ]
+    },
+    {
+      "seed": 10091,
+      "target": [
+        7,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.10721356,
+          "moves": 92.84056454,
+          "calls": 70.86425728,
+          "effective_options": 3.77443784,
+          "action_divergence": 0.22080734
+        },
+        "each": {
+          "success": 0.13710263,
+          "moves": 91.4960427,
+          "calls": 91.4960427,
+          "effective_options": 3.56361106,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.1385784,
+          "moves": 90.7274693,
+          "calls": 1.0,
+          "effective_options": 3.34210743,
+          "action_divergence": 0.53382774
+        }
+      },
+      "success_without": [
+        0.1249097,
+        0.10327333,
+        0.13364626,
+        0.10543691
+      ]
+    },
+    {
+      "seed": 10091,
+      "target": [
+        7,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.83447338,
+          "moves": 53.53485376,
+          "calls": 40.44657858,
+          "effective_options": 5.41080396,
+          "action_divergence": 0.2564322
+        },
+        "each": {
+          "success": 0.87369713,
+          "moves": 49.48101147,
+          "calls": 49.48101147,
+          "effective_options": 5.54170332,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.17772118,
+          "moves": 88.29840325,
+          "calls": 1.0,
+          "effective_options": 4.00227735,
+          "action_divergence": 0.51117471
+        }
+      },
+      "success_without": [
+        0.82934192,
+        0.8344868,
+        0.78981039,
+        0.81293795,
+        0.74545081,
+        0.69045509,
+        0.31099108,
+        0.61933971
+      ]
+    },
+    {
+      "seed": 10092,
+      "target": [
+        8,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.84935834,
+          "moves": 53.53244368,
+          "calls": 42.18936197,
+          "effective_options": 2.67230021,
+          "action_divergence": 0.14329992
+        },
+        "each": {
+          "success": 0.8067218,
+          "moves": 56.5374428,
+          "calls": 56.5374428,
+          "effective_options": 2.76925706,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.36510528,
+          "moves": 78.44134608,
+          "calls": 1.0,
+          "effective_options": 3.07954637,
+          "action_divergence": 0.4213956
+        }
+      },
+      "success_without": [
+        0.84890391,
+        0.87739697,
+        0.17918532,
+        0.47809101
+      ]
+    },
+    {
+      "seed": 10092,
+      "target": [
+        8,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.058351,
+          "moves": 96.68920579,
+          "calls": 72.93707657,
+          "effective_options": 5.38812649,
+          "action_divergence": 0.21053842
+        },
+        "each": {
+          "success": 0.05230918,
+          "moves": 97.02623736,
+          "calls": 97.02623736,
+          "effective_options": 5.23067983,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.27855898,
+          "moves": 87.30145923,
+          "calls": 1.0,
+          "effective_options": 4.51720226,
+          "action_divergence": 0.59754148
+        }
+      },
+      "success_without": [
+        0.03974016,
+        0.05706737,
+        0.09055502,
+        0.058351,
+        0.058351,
+        0.17290938,
+        0.09609928,
+        0.07768867
+      ]
+    },
+    {
+      "seed": 10093,
+      "target": [
+        9,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.16908946,
+          "moves": 90.67345422,
+          "calls": 69.08943251,
+          "effective_options": 3.94281254,
+          "action_divergence": 0.27429251
+        },
+        "each": {
+          "success": 0.18897373,
+          "moves": 89.73754949,
+          "calls": 89.73754949,
+          "effective_options": 3.95435671,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.3924971,
+          "moves": 80.08586593,
+          "calls": 1.0,
+          "effective_options": 3.64815548,
+          "action_divergence": 0.48407735
+        }
+      },
+      "success_without": [
+        0.11162554,
+        0.17619235,
+        0.17871175,
+        0.2087062
+      ]
+    },
+    {
+      "seed": 10093,
+      "target": [
+        9,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.96881165,
+          "moves": 38.79193977,
+          "calls": 29.16716914,
+          "effective_options": 4.50444574,
+          "action_divergence": 0.1690462
+        },
+        "each": {
+          "success": 0.98192045,
+          "moves": 35.00459125,
+          "calls": 35.00459125,
+          "effective_options": 4.63787837,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.43856546,
+          "moves": 75.22164536,
+          "calls": 1.0,
+          "effective_options": 5.6043458,
+          "action_divergence": 0.39773994
+        }
+      },
+      "success_without": [
+        0.96539663,
+        0.87868664,
+        0.96881165,
+        0.81693115,
+        0.88616611,
+        0.97560456,
+        0.95783705,
+        0.87083456
+      ]
+    },
+    {
+      "seed": 10094,
+      "target": [
+        10,
+        9
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.01787026,
+          "moves": 98.58140645,
+          "calls": 76.02349431,
+          "effective_options": 2.98845626,
+          "action_divergence": 0.24943568
+        },
+        "each": {
+          "success": 0.01630871,
+          "moves": 98.64214575,
+          "calls": 98.64214575,
+          "effective_options": 2.98769308,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.04762487,
+          "moves": 97.35860264,
+          "calls": 1.0,
+          "effective_options": 3.01831124,
+          "action_divergence": 0.40528463
+        }
+      },
+      "success_without": [
+        0.01787646,
+        0.04565649,
+        0.03215729,
+        0.0132963
+      ]
+    },
+    {
+      "seed": 10094,
+      "target": [
+        10,
+        9
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.04412038,
+          "moves": 97.72590074,
+          "calls": 72.5149666,
+          "effective_options": 4.85315055,
+          "action_divergence": 0.26276006
+        },
+        "each": {
+          "success": 0.03742842,
+          "moves": 98.00744376,
+          "calls": 98.00744376,
+          "effective_options": 4.64807021,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.11606158,
+          "moves": 94.03047201,
+          "calls": 1.0,
+          "effective_options": 5.01766936,
+          "action_divergence": 0.55898298
+        }
+      },
+      "success_without": [
+        0.03928407,
+        0.05998236,
+        0.05175194,
+        0.04173706,
+        0.04559477,
+        0.04342509,
+        0.09416079,
+        0.03222891
+      ]
+    },
+    {
+      "seed": 10095,
+      "target": [
+        6,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.0425497,
+          "moves": 97.45906994,
+          "calls": 75.3542224,
+          "effective_options": 3.48895653,
+          "action_divergence": 0.27585629
+        },
+        "each": {
+          "success": 0.04936953,
+          "moves": 97.20252372,
+          "calls": 97.20252372,
+          "effective_options": 3.44232905,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.03851544,
+          "moves": 97.54735353,
+          "calls": 1.0,
+          "effective_options": 2.46596135,
+          "action_divergence": 0.38469465
+        }
+      },
+      "success_without": [
+        0.03797047,
+        0.03356451,
+        0.04446412,
+        0.03281791
+      ]
+    },
+    {
+      "seed": 10095,
+      "target": [
+        6,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.04023732,
+          "moves": 97.78701235,
+          "calls": 74.41939162,
+          "effective_options": 6.7220883,
+          "action_divergence": 0.27150995
+        },
+        "each": {
+          "success": 0.03785022,
+          "moves": 97.87882919,
+          "calls": 97.87882919,
+          "effective_options": 6.85997042,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.12895187,
+          "moves": 92.45648324,
+          "calls": 1.0,
+          "effective_options": 5.81719611,
+          "action_divergence": 0.55306752
+        }
+      },
+      "success_without": [
+        0.08112222,
+        0.03611029,
+        0.03634417,
+        0.05167605,
+        0.03324318,
+        0.03740249,
+        0.0341145,
+        0.07698587
+      ]
+    },
+    {
+      "seed": 10096,
+      "target": [
+        7,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.7334899,
+          "moves": 61.49063459,
+          "calls": 46.59198936,
+          "effective_options": 3.33159038,
+          "action_divergence": 0.14722999
+        },
+        "each": {
+          "success": 0.66323624,
+          "moves": 63.9479046,
+          "calls": 63.9479046,
+          "effective_options": 3.32388727,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.10256277,
+          "moves": 93.36910439,
+          "calls": 1.0,
+          "effective_options": 3.38347017,
+          "action_divergence": 0.3481991
+        }
+      },
+      "success_without": [
+        0.61813695,
+        0.11661675,
+        0.67704523,
+        0.38954598
+      ]
+    },
+    {
+      "seed": 10096,
+      "target": [
+        7,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.14242053,
+          "moves": 91.51628817,
+          "calls": 70.26109179,
+          "effective_options": 5.5566777,
+          "action_divergence": 0.25097879
+        },
+        "each": {
+          "success": 0.15063604,
+          "moves": 91.21944805,
+          "calls": 91.21944805,
+          "effective_options": 5.44782715,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.25307577,
+          "moves": 85.80203961,
+          "calls": 1.0,
+          "effective_options": 4.38857768,
+          "action_divergence": 0.53457426
+        }
+      },
+      "success_without": [
+        0.14242053,
+        0.10456306,
+        0.09959569,
+        0.139502,
+        0.11034695,
+        0.35995979,
+        0.13338933,
+        0.13936155
+      ]
+    },
+    {
+      "seed": 10097,
+      "target": [
+        8,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.11568404,
+          "moves": 94.22830273,
+          "calls": 76.68348661,
+          "effective_options": 2.8117537,
+          "action_divergence": 0.18085437
+        },
+        "each": {
+          "success": 0.12310224,
+          "moves": 93.75770644,
+          "calls": 93.75770644,
+          "effective_options": 2.73772582,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.07422766,
+          "moves": 96.19591033,
+          "calls": 1.0,
+          "effective_options": 2.54999677,
+          "action_divergence": 0.28578366
+        }
+      },
+      "success_without": [
+        0.07100872,
+        0.13962013,
+        0.12411211,
+        0.03035164
+      ]
+    },
+    {
+      "seed": 10097,
+      "target": [
+        8,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.03958449,
+          "moves": 97.76152503,
+          "calls": 75.01840467,
+          "effective_options": 5.66211547,
+          "action_divergence": 0.28576824
+        },
+        "each": {
+          "success": 0.0308426,
+          "moves": 98.18687272,
+          "calls": 98.18687272,
+          "effective_options": 5.39799957,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.10728419,
+          "moves": 93.60429509,
+          "calls": 1.0,
+          "effective_options": 4.55255123,
+          "action_divergence": 0.47260824
+        }
+      },
+      "success_without": [
+        0.03967673,
+        0.10703651,
+        0.02450937,
+        0.03747731,
+        0.03756681,
+        0.03963302,
+        0.05149787,
+        0.0382753
+      ]
+    },
+    {
+      "seed": 10098,
+      "target": [
+        9,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.05321504,
+          "moves": 96.83687575,
+          "calls": 76.21553724,
+          "effective_options": 3.89955458,
+          "action_divergence": 0.21803644
+        },
+        "each": {
+          "success": 0.05825777,
+          "moves": 96.63469405,
+          "calls": 96.63469405,
+          "effective_options": 3.9495641,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.08669122,
+          "moves": 94.84551776,
+          "calls": 1.0,
+          "effective_options": 3.22464997,
+          "action_divergence": 0.44749264
+        }
+      },
+      "success_without": [
+        0.0584309,
+        0.02043804,
+        0.15623336,
+        0.04664098
+      ]
+    },
+    {
+      "seed": 10098,
+      "target": [
+        9,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.07079797,
+          "moves": 96.6813111,
+          "calls": 73.28589366,
+          "effective_options": 4.79241187,
+          "action_divergence": 0.25760897
+        },
+        "each": {
+          "success": 0.07362002,
+          "moves": 96.60853177,
+          "calls": 96.60853177,
+          "effective_options": 4.67285823,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.1057713,
+          "moves": 94.33866171,
+          "calls": 1.0,
+          "effective_options": 4.28339676,
+          "action_divergence": 0.42013363
+        }
+      },
+      "success_without": [
+        0.06070265,
+        0.10031552,
+        0.03632349,
+        0.06885058,
+        0.06723793,
+        0.12182088,
+        0.07112356,
+        0.07060974
+      ]
+    },
+    {
+      "seed": 10099,
+      "target": [
+        10,
+        10
+      ],
+      "method": "OC4",
+      "scores": {
+        "learned": {
+          "success": 0.00690958,
+          "moves": 99.43464235,
+          "calls": 83.00525266,
+          "effective_options": 3.83212724,
+          "action_divergence": 0.16174018
+        },
+        "each": {
+          "success": 0.00631189,
+          "moves": 99.46585673,
+          "calls": 99.46585673,
+          "effective_options": 3.80708197,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.12651043,
+          "moves": 94.5991628,
+          "calls": 1.0,
+          "effective_options": 3.28099922,
+          "action_divergence": 0.43397992
+        }
+      },
+      "success_without": [
+        0.00735746,
+        0.0445549,
+        0.02616989,
+        0.00646938
+      ]
+    },
+    {
+      "seed": 10099,
+      "target": [
+        10,
+        10
+      ],
+      "method": "OC8",
+      "scores": {
+        "learned": {
+          "success": 0.01036499,
+          "moves": 99.15609149,
+          "calls": 77.19586745,
+          "effective_options": 4.178784,
+          "action_divergence": 0.23892986
+        },
+        "each": {
+          "success": 0.00965673,
+          "moves": 99.19963942,
+          "calls": 99.19963942,
+          "effective_options": 4.22192566,
+          "action_divergence": 0.0
+        },
+        "never": {
+          "success": 0.12184154,
+          "moves": 94.66966039,
+          "calls": 1.0,
+          "effective_options": 4.15811153,
+          "action_divergence": 0.36559926
+        }
+      },
+      "success_without": [
+        0.01036499,
+        0.05607403,
+        0.00926206,
+        0.01089537,
+        0.01155222,
+        0.01036499,
+        0.01213874,
+        0.00960551
+      ]
+    }
+  ]
+}

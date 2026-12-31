@@ -1,0 +1,1059 @@
+{
+  "source": [
+    8,
+    5
+  ],
+  "source_moves": 60000,
+  "checkpoints": [
+    0,
+    1000,
+    5000,
+    10000,
+    30000
+  ],
+  "slip": 0.3333333333333333,
+  "rates": {
+    "gamma": 0.99,
+    "critic": 0.25,
+    "policy": 8.0,
+    "termination": 1.0,
+    "epsilon": 0.1
+  },
+  "pilot": {
+    "source_seeds": [
+      410,
+      411
+    ],
+    "hits": {
+      "0.5": [
+        244,
+        242
+      ],
+      "2.0": [
+        1055,
+        1476
+      ],
+      "8.0": [
+        2012,
+        1811
+      ],
+      "16.0": [
+        1177,
+        1894
+      ]
+    },
+    "selected_policy_step": 8.0
+  },
+  "trials_per_condition": 100,
+  "targets": 25,
+  "means": {
+    "Q": {
+      "source": {
+        "step": 60000,
+        "hits": 2326.0,
+        "evaluation": {
+          "success": 0.9980338,
+          "moves": 18.8623591,
+          "calls": 18.8623591,
+          "effective_options": 1.0,
+          "action_divergence": 0.0
+        }
+      },
+      "transfer": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2933403,
+            "moves": 80.8328944,
+            "calls": 80.8328944,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 4.59,
+          "evaluation": {
+            "success": 0.3413373,
+            "moves": 76.0250083,
+            "calls": 76.0250083,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 33.66,
+          "evaluation": {
+            "success": 0.5464745,
+            "moves": 60.4512427,
+            "calls": 60.4512427,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 123.24,
+          "evaluation": {
+            "success": 0.7331053,
+            "moves": 44.3192483,
+            "calls": 44.3192483,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 873.67,
+          "evaluation": {
+            "success": 0.9980984,
+            "moves": 20.7384749,
+            "calls": 20.7384749,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2391044,
+            "moves": 85.3853774,
+            "calls": 85.3853774,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 1.97,
+          "evaluation": {
+            "success": 0.274033,
+            "moves": 82.6440057,
+            "calls": 82.6440057,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 17.34,
+          "evaluation": {
+            "success": 0.5349247,
+            "moves": 64.7349956,
+            "calls": 64.7349956,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 107.29,
+          "evaluation": {
+            "success": 0.9404923,
+            "moves": 32.8353627,
+            "calls": 32.8353627,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 836.81,
+          "evaluation": {
+            "success": 0.9940512,
+            "moves": 23.6242137,
+            "calls": 23.6242137,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        }
+      ]
+    },
+    "OC1": {
+      "source": {
+        "step": 60000,
+        "hits": 2062.94,
+        "evaluation": {
+          "success": 0.9911945,
+          "moves": 20.7552366,
+          "calls": 20.7552366,
+          "effective_options": 1.0,
+          "action_divergence": 0.0
+        }
+      },
+      "transfer": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.3254868,
+            "moves": 78.5299425,
+            "calls": 78.5299425,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 5.48,
+          "evaluation": {
+            "success": 0.2969419,
+            "moves": 79.9936597,
+            "calls": 79.9936597,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 26.26,
+          "evaluation": {
+            "success": 0.2967382,
+            "moves": 80.0033422,
+            "calls": 80.0033422,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 53.02,
+          "evaluation": {
+            "success": 0.2967383,
+            "moves": 80.0030045,
+            "calls": 80.0030045,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 162.51,
+          "evaluation": {
+            "success": 0.2967629,
+            "moves": 80.0031962,
+            "calls": 80.0031962,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2391044,
+            "moves": 85.3853774,
+            "calls": 85.3853774,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 1.76,
+          "evaluation": {
+            "success": 0.255105,
+            "moves": 84.1094531,
+            "calls": 84.1094531,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 9.83,
+          "evaluation": {
+            "success": 0.3208702,
+            "moves": 78.9168674,
+            "calls": 78.9168674,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 25.87,
+          "evaluation": {
+            "success": 0.439872,
+            "moves": 69.7371043,
+            "calls": 69.7371043,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 329.67,
+          "evaluation": {
+            "success": 0.8941305,
+            "moves": 31.8172601,
+            "calls": 31.8172601,
+            "effective_options": 1.0,
+            "action_divergence": 0.0
+          }
+        }
+      ]
+    },
+    "OC2": {
+      "source": {
+        "step": 60000,
+        "hits": 2134.07,
+        "evaluation": {
+          "success": 0.9969163,
+          "moves": 17.0340494,
+          "calls": 10.4998105,
+          "effective_options": 1.8447478,
+          "action_divergence": 0.0195255
+        }
+      },
+      "transfer": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2869668,
+            "moves": 80.8601764,
+            "calls": 49.4297514,
+            "effective_options": 1.875317,
+            "action_divergence": 0.0246819
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 6.01,
+          "evaluation": {
+            "success": 0.3297275,
+            "moves": 78.2335189,
+            "calls": 55.2469135,
+            "effective_options": 1.8491215,
+            "action_divergence": 0.1370621
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 36.82,
+          "evaluation": {
+            "success": 0.3946408,
+            "moves": 74.2089085,
+            "calls": 55.4590206,
+            "effective_options": 1.8970167,
+            "action_divergence": 0.1409494
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 82.64,
+          "evaluation": {
+            "success": 0.4304238,
+            "moves": 72.2441068,
+            "calls": 55.4139992,
+            "effective_options": 1.9047174,
+            "action_divergence": 0.1223081
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 293.36,
+          "evaluation": {
+            "success": 0.504294,
+            "moves": 67.8936487,
+            "calls": 54.8510905,
+            "effective_options": 1.9160031,
+            "action_divergence": 0.0943611
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2391044,
+            "moves": 85.3853774,
+            "calls": 43.1926887,
+            "effective_options": 2.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 1.77,
+          "evaluation": {
+            "success": 0.2525408,
+            "moves": 84.3080542,
+            "calls": 42.6553692,
+            "effective_options": 1.9998264,
+            "action_divergence": 0.0002601
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 9.63,
+          "evaluation": {
+            "success": 0.3071463,
+            "moves": 79.9627139,
+            "calls": 40.5049467,
+            "effective_options": 1.9711127,
+            "action_divergence": 0.0015125
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 24.01,
+          "evaluation": {
+            "success": 0.4011001,
+            "moves": 72.6195987,
+            "calls": 36.8916735,
+            "effective_options": 1.8577005,
+            "action_divergence": 0.0033414
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 249.78,
+          "evaluation": {
+            "success": 0.8240936,
+            "moves": 36.8048775,
+            "calls": 19.5332025,
+            "effective_options": 1.7293966,
+            "action_divergence": 0.0134231
+          }
+        }
+      ]
+    },
+    "OC4": {
+      "source": {
+        "step": 60000,
+        "hits": 1939.54,
+        "evaluation": {
+          "success": 0.9997497,
+          "moves": 16.2431836,
+          "calls": 10.2686173,
+          "effective_options": 3.0594514,
+          "action_divergence": 0.0207351
+        }
+      },
+      "transfer": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2769789,
+            "moves": 81.5492024,
+            "calls": 51.6248411,
+            "effective_options": 3.3920924,
+            "action_divergence": 0.0531219
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 4.81,
+          "evaluation": {
+            "success": 0.3153902,
+            "moves": 79.0363994,
+            "calls": 57.939281,
+            "effective_options": 3.1784985,
+            "action_divergence": 0.1567081
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 48.24,
+          "evaluation": {
+            "success": 0.5035042,
+            "moves": 65.7581675,
+            "calls": 49.8704553,
+            "effective_options": 3.4102089,
+            "action_divergence": 0.1600362
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 137.91,
+          "evaluation": {
+            "success": 0.6007796,
+            "moves": 57.7803078,
+            "calls": 44.3563799,
+            "effective_options": 3.4322366,
+            "action_divergence": 0.1491566
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 593.77,
+          "evaluation": {
+            "success": 0.7877627,
+            "moves": 45.0305546,
+            "calls": 35.5757007,
+            "effective_options": 3.4478842,
+            "action_divergence": 0.0987285
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2391044,
+            "moves": 85.3853774,
+            "calls": 43.1926887,
+            "effective_options": 4.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 1.76,
+          "evaluation": {
+            "success": 0.2511451,
+            "moves": 84.4217249,
+            "calls": 42.7118979,
+            "effective_options": 3.9988793,
+            "action_divergence": 0.0003504
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 9.37,
+          "evaluation": {
+            "success": 0.298006,
+            "moves": 80.6481291,
+            "calls": 40.8462177,
+            "effective_options": 3.8684797,
+            "action_divergence": 0.0017491
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 22.4,
+          "evaluation": {
+            "success": 0.3724943,
+            "moves": 74.7626777,
+            "calls": 37.9601887,
+            "effective_options": 3.4390574,
+            "action_divergence": 0.0036722
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 181.36,
+          "evaluation": {
+            "success": 0.752723,
+            "moves": 43.2566827,
+            "calls": 22.8247095,
+            "effective_options": 2.800356,
+            "action_divergence": 0.0171688
+          }
+        }
+      ]
+    },
+    "OC8": {
+      "source": {
+        "step": 60000,
+        "hits": 1774.09,
+        "evaluation": {
+          "success": 0.9999924,
+          "moves": 16.1535123,
+          "calls": 10.4295076,
+          "effective_options": 4.5439491,
+          "action_divergence": 0.0210892
+        }
+      },
+      "transfer": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2927376,
+            "moves": 80.9079748,
+            "calls": 51.2532884,
+            "effective_options": 5.5549929,
+            "action_divergence": 0.0869407
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 6.89,
+          "evaluation": {
+            "success": 0.3326185,
+            "moves": 77.7934771,
+            "calls": 56.7068933,
+            "effective_options": 4.4644464,
+            "action_divergence": 0.1517944
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 54.06,
+          "evaluation": {
+            "success": 0.5462487,
+            "moves": 62.1754047,
+            "calls": 46.751036,
+            "effective_options": 5.0949271,
+            "action_divergence": 0.1644784
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 163.15,
+          "evaluation": {
+            "success": 0.6916274,
+            "moves": 50.0026329,
+            "calls": 37.887034,
+            "effective_options": 5.2742181,
+            "action_divergence": 0.1395014
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 778.3,
+          "evaluation": {
+            "success": 0.9051972,
+            "moves": 32.8050044,
+            "calls": 25.1845662,
+            "effective_options": 5.3462013,
+            "action_divergence": 0.0827972
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2391044,
+            "moves": 85.3853774,
+            "calls": 43.1926887,
+            "effective_options": 8.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 1.71,
+          "evaluation": {
+            "success": 0.2503284,
+            "moves": 84.4992817,
+            "calls": 42.7505737,
+            "effective_options": 7.9938217,
+            "action_divergence": 0.0003676
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 9.27,
+          "evaluation": {
+            "success": 0.2940868,
+            "moves": 81.0204147,
+            "calls": 41.0317029,
+            "effective_options": 7.4495669,
+            "action_divergence": 0.0017935
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 21.73,
+          "evaluation": {
+            "success": 0.3663229,
+            "moves": 75.3373888,
+            "calls": 38.2501693,
+            "effective_options": 5.8887249,
+            "action_divergence": 0.0041752
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 157.42,
+          "evaluation": {
+            "success": 0.7166552,
+            "moves": 46.3618129,
+            "calls": 24.4372609,
+            "effective_options": 3.9304501,
+            "action_divergence": 0.0195402
+          }
+        }
+      ]
+    },
+    "Half4": {
+      "source": {
+        "step": 60000,
+        "hits": 1729.57,
+        "evaluation": {
+          "success": 0.999642,
+          "moves": 17.9936433,
+          "calls": 9.4968217,
+          "effective_options": 2.8947577,
+          "action_divergence": 0.1201948
+        }
+      },
+      "transfer": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.3236099,
+            "moves": 79.1372881,
+            "calls": 40.0686441,
+            "effective_options": 3.3509369,
+            "action_divergence": 0.1901182
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 5.88,
+          "evaluation": {
+            "success": 0.3360104,
+            "moves": 77.7840811,
+            "calls": 39.3920405,
+            "effective_options": 3.0014749,
+            "action_divergence": 0.2771348
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 45.56,
+          "evaluation": {
+            "success": 0.4846133,
+            "moves": 67.5607999,
+            "calls": 34.2804,
+            "effective_options": 3.2787973,
+            "action_divergence": 0.314015
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 115.79,
+          "evaluation": {
+            "success": 0.5662132,
+            "moves": 62.0461932,
+            "calls": 31.5230966,
+            "effective_options": 3.3419112,
+            "action_divergence": 0.3262801
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 460.24,
+          "evaluation": {
+            "success": 0.698,
+            "moves": 54.1013972,
+            "calls": 27.5506986,
+            "effective_options": 3.3110215,
+            "action_divergence": 0.3215372
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2391044,
+            "moves": 85.3853774,
+            "calls": 43.1926887,
+            "effective_options": 4.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 1.76,
+          "evaluation": {
+            "success": 0.2512831,
+            "moves": 84.4070239,
+            "calls": 42.7035119,
+            "effective_options": 3.9989565,
+            "action_divergence": 0.0003515
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 9.32,
+          "evaluation": {
+            "success": 0.2965342,
+            "moves": 80.7761505,
+            "calls": 40.8880752,
+            "effective_options": 3.8696367,
+            "action_divergence": 0.0018065
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 22.61,
+          "evaluation": {
+            "success": 0.375125,
+            "moves": 74.6296418,
+            "calls": 37.8148209,
+            "effective_options": 3.471439,
+            "action_divergence": 0.0046564
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 169.67,
+          "evaluation": {
+            "success": 0.7340266,
+            "moves": 45.4953244,
+            "calls": 23.2476622,
+            "effective_options": 2.8493127,
+            "action_divergence": 0.0329876
+          }
+        }
+      ]
+    },
+    "Step4": {
+      "source": {
+        "step": 60000,
+        "hits": 2170.89,
+        "evaluation": {
+          "success": 0.9990212,
+          "moves": 16.706646,
+          "calls": 16.706646,
+          "effective_options": 3.8899636,
+          "action_divergence": 0.0
+        }
+      },
+      "transfer": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2897519,
+            "moves": 80.7093012,
+            "calls": 80.7093012,
+            "effective_options": 3.7474154,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 5.24,
+          "evaluation": {
+            "success": 0.3636942,
+            "moves": 74.6763452,
+            "calls": 74.6763452,
+            "effective_options": 3.6276692,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 53.25,
+          "evaluation": {
+            "success": 0.502576,
+            "moves": 63.7953825,
+            "calls": 63.7953825,
+            "effective_options": 3.7209491,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 151.29,
+          "evaluation": {
+            "success": 0.6313623,
+            "moves": 54.1409664,
+            "calls": 54.1409664,
+            "effective_options": 3.7629842,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 719.87,
+          "evaluation": {
+            "success": 0.8564845,
+            "moves": 37.2593906,
+            "calls": 37.2593906,
+            "effective_options": 3.7689606,
+            "action_divergence": 0.0
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "step": 0,
+          "hits": 0.0,
+          "evaluation": {
+            "success": 0.2391044,
+            "moves": 85.3853774,
+            "calls": 85.3853774,
+            "effective_options": 4.0,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 1000,
+          "hits": 1.74,
+          "evaluation": {
+            "success": 0.2547484,
+            "moves": 84.1301769,
+            "calls": 84.1301769,
+            "effective_options": 3.9986564,
+            "action_divergence": 6.2e-06
+          }
+        },
+        {
+          "step": 5000,
+          "hits": 9.79,
+          "evaluation": {
+            "success": 0.32241,
+            "moves": 78.7351901,
+            "calls": 78.7351901,
+            "effective_options": 3.9704318,
+            "action_divergence": 1.24e-05
+          }
+        },
+        {
+          "step": 10000,
+          "hits": 24.63,
+          "evaluation": {
+            "success": 0.4312363,
+            "moves": 70.1626829,
+            "calls": 70.1626829,
+            "effective_options": 3.9375114,
+            "action_divergence": 0.0
+          }
+        },
+        {
+          "step": 30000,
+          "hits": 311.74,
+          "evaluation": {
+            "success": 0.8819711,
+            "moves": 31.1953684,
+            "calls": 31.1953684,
+            "effective_options": 3.8963321,
+            "action_divergence": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "hits_at_10000": {
+    "Q vs fresh": {
+      "mean_gap": 15.95,
+      "interval_95": [
+        -3.0,
+        34.49125
+      ],
+      "ahead": 49,
+      "tied": 0
+    },
+    "OC1 vs fresh": {
+      "mean_gap": 27.15,
+      "interval_95": [
+        14.699,
+        39.9505
+      ],
+      "ahead": 38,
+      "tied": 0
+    },
+    "OC2 vs fresh": {
+      "mean_gap": 58.63,
+      "interval_95": [
+        48.81775,
+        69.121
+      ],
+      "ahead": 53,
+      "tied": 0
+    },
+    "OC4 vs fresh": {
+      "mean_gap": 115.51,
+      "interval_95": [
+        99.48975,
+        131.1315
+      ],
+      "ahead": 68,
+      "tied": 1
+    },
+    "OC8 vs fresh": {
+      "mean_gap": 141.42,
+      "interval_95": [
+        128.04975,
+        154.5805
+      ],
+      "ahead": 72,
+      "tied": 0
+    },
+    "Half4 vs fresh": {
+      "mean_gap": 93.18,
+      "interval_95": [
+        81.52925,
+        104.90025
+      ],
+      "ahead": 61,
+      "tied": 0
+    },
+    "Step4 vs fresh": {
+      "mean_gap": 126.66,
+      "interval_95": [
+        108.22975,
+        145.44175
+      ],
+      "ahead": 72,
+      "tied": 0
+    },
+    "OC4 vs Q": {
+      "mean_gap": 14.67,
+      "interval_95": [
+        -10.89175,
+        39.64075
+      ],
+      "ahead": 44,
+      "tied": 1
+    },
+    "OC4 vs Step4": {
+      "mean_gap": -13.38,
+      "interval_95": [
+        -35.29025,
+        7.7725
+      ],
+      "ahead": 45,
+      "tied": 2
+    },
+    "OC4 vs Half4": {
+      "mean_gap": 22.12,
+      "interval_95": [
+        5.6085,
+        38.242
+      ],
+      "ahead": 59,
+      "tied": 2
+    },
+    "OC4 vs OC1": {
+      "mean_gap": 84.89,
+      "interval_95": [
+        68.09975,
+        101.57025
+      ],
+      "ahead": 87,
+      "tied": 4
+    },
+    "OC4 vs OC2": {
+      "mean_gap": 55.27,
+      "interval_95": [
+        35.94975,
+        74.1205
+      ],
+      "ahead": 70,
+      "tied": 4
+    },
+    "OC4 vs OC8": {
+      "mean_gap": -25.24,
+      "interval_95": [
+        -42.9505,
+        -8.26975
+      ],
+      "ahead": 34,
+      "tied": 1
+    }
+  }
+}

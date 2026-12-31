@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>When do shortcuts backfire? · Yash Mailapalli</title>
+  <meta name="description" content="Give two actors different skills in a four-room maze. See how an option changes the number of moves, decisions and goals reached.">
+  <meta name="theme-color" content="#08090d">
+  <link rel="canonical" href="https://yash03x.github.io/options/">
+  <meta property="og:url" content="https://yash03x.github.io/options/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="When do shortcuts backfire?">
+  <meta property="og:description" content="Give two actors different skills in a four-room maze. See how an option changes the number of moves, decisions and goals reached.">
+  <meta property="og:image" content="https://yash03x.github.io/options/preview.png">
+  <meta property="og:image:alt" content="Two agents trying to reach the same doorway with different sets of skills.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to experiment</a>
+  <header class="wrap top">
+    <a class="back" href="https://yash03x.github.io/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Yash Mailapalli</a>
+    <nav aria-label="Project links">
+      <a class="sibling" href="https://yash03x.github.io/hand-xray/">Hand X-rays</a>
+      <a href="https://github.com/Yash03x/options-in-rl">View code <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <h1>When do shortcuts backfire<em>?</em></h1>
+      <p>Give two actors different skills, then move the goal. Or jump to <a href="#games">seven arcade games</a> and <a href="#pinball">Pinball</a>.</p>
+    </div>
+    <noscript><p>Enable JavaScript to choose the actors’ skills. The experimental results are below.</p><img src="preview.png" width="100%" alt="Two actors navigating to the same goal in four rooms."></noscript>
+    <section id="lab" hidden aria-label="Interactive four rooms">
+      <div class="experiment">
+        <div class="actors">
+        <section id="actor0" class="actor" aria-labelledby="actorname0">
+          <div class="row actorname">
+            <h2 id="actorname0"><span class="token"></span>Actor A</h2>
+            <select id="menu0" aria-label="Actor A choices"></select>
+          </div>
+          <div class="board" id="board0" role="group" aria-label="Actor A maze"></div>
+          <div class="row counts">
+            <span><strong id="moves0">0</strong> <span id="moveWord0">moves</span></span>
+            <span><strong id="decisions0">0</strong> <span id="choiceWord0">decisions</span></span>
+          </div>
+          <p class="doing" id="doing0"></p>
+          <div class="hint possible" id="available0"></div>
+          <p class="hint trained" id="trained0" hidden></p>
+          <button class="quiet edit" id="custom0" type="button" aria-haspopup="dialog">Choose skills</button>
+        </section>
+        <section id="actor1" class="actor" aria-labelledby="actorname1">
+          <div class="row actorname">
+            <h2 id="actorname1"><span class="token"></span>Actor B</h2>
+            <select id="menu1" aria-label="Actor B choices"></select>
+          </div>
+          <div class="board" id="board1" role="group" aria-label="Actor B maze"></div>
+          <div class="row counts">
+            <span><strong id="moves1">0</strong> <span id="moveWord1">moves</span></span>
+            <span><strong id="decisions1">0</strong> <span id="choiceWord1">decisions</span></span>
+          </div>
+          <p class="doing" id="doing1"></p>
+          <div class="hint possible" id="available1"></div>
+          <p class="hint trained" id="trained1" hidden></p>
+          <button class="quiet edit" id="custom1" type="button" aria-haspopup="dialog">Choose skills</button>
+        </section>
+        </div>
+        <div class="controls">
+          <div class="rail" role="group" aria-label="Policy source" id="source">
+            <button type="button" data-mode="0" aria-pressed="true">Planner</button>
+            <button type="button" data-mode="1" aria-pressed="false">Learned</button>
+          </div>
+          <div>
+            <div class="row label"><h3>Goal</h3><span id="location" class="hint"></span></div>
+            <div class="rail" role="group" aria-label="Goal">
+              <button type="button" data-dest="Doorway" aria-pressed="true">Doorway</button>
+              <button type="button" data-dest="Corner" aria-pressed="false">Corner</button>
+              <button type="button" data-dest="Inside" aria-pressed="false">Inside</button>
+            </div>
+          </div>
+          <div id="physics">
+            <div class="row option">
+              <label for="slippery">Movement</label>
+              <select id="slippery"><option value="0">Steady</option><option value="1">⅓ slip chance</option></select>
+            </div>
+            <div class="row option">
+              <label for="charge">Cost per decision</label>
+              <select id="charge"><option value="0">Free</option><option value="1">+2 moves</option></select>
+            </div>
+          </div>
+          <div id="training" hidden>
+            <div class="row option">
+              <label for="budget">Training moves</label>
+              <select id="budget"><option value="0">1,000</option><option value="1">5,000</option><option value="2" selected>20,000</option></select>
+            </div>
+            <div class="row option">
+              <label for="run">Training seed</label>
+              <select id="run"></select>
+            </div>
+          </div>
+          <p id="context" class="hint"></p>
+          <button type="button" id="shuffle" class="quiet" hidden>Change slip sequence</button>
+          <div class="transport">
+            <button id="play" type="button" class="primary">Run</button>
+            <button type="button" id="next">Step</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+          <div class="row scrub">
+            <input type="range" min="0" max="13" value="13" id="time" aria-label="Physical move">
+            <output id="position" for="time">13 / 13</output>
+          </div>
+        </div>
+      </div>
+      <div class="key">
+        <div class="legend">
+          <span><i class="goal"></i>Goal</span>
+          <span><i class="ring"></i>Decision</span>
+          <span><i class="gate"></i>Doorway</span>
+        </div>
+        <span id="verdict" role="status"></span>
+      </div>
+      <dialog id="editor" aria-labelledby="editTitle" aria-describedby="editHint">
+        <form method="dialog">
+          <div class="row">
+            <h2 id="editTitle">Actor A’s skills</h2>
+            <button class="dismiss" id="cancel" value="cancel" aria-label="Cancel changes">×</button>
+          </div>
+          <p class="hint" id="editHint">Keep all four steps. Add a skill to reach a door from the room shown or its other doorway.</p>
+          <div id="skillSets"></div>
+          <div class="row editKey">
+            <div>
+              <button type="button" id="allSkills" class="quiet">Select all</button>
+              <button type="button" id="clearSkills" class="quiet">Clear</button>
+            </div>
+            <span id="totalSkills" class="hint" role="status"></span>
+          </div>
+          <div class="row editFoot">
+            <span class="hint" id="predicted"></span>
+            <button id="apply" type="submit" class="primary" value="apply">Use these skills</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+    <section class="story definition">
+      <h2>What counts as a decision?</h2>
+      <div>
+        <p>An actor can take one step or choose a skill like “get to the east door.” That skill is an <strong>option</strong>. It has a set of places it can start, a policy for choosing moves and a rule for stopping.</p>
+        <p>Try <button class="link" id="cornerExample">the corner with doors only</button>. Following the doorway rules from the start never takes the actor to that square without a slip. <button class="link" id="fixExample">Give it individual steps</button> to finish the trip.</p>
+        <p>I revisited my BTech work on the options framework with this experiment. The actors run independently with the same slip sequence. In Planner mode, use <strong>Choose skills</strong> to give each one a different subset of the eight door skills.</p>
+      </div>
+    </section>
+    <section class="story" id="map">
+      <div>
+        <h2>What if you take a skill away?</h2>
+        <p>In training, a doorway can pull the actor out of the very room it needs to explore. I tried switching off doorway skills in the goal room and at its two entrances. I call this the <strong>gated</strong> menu.</p>
+        <p>With 20,000 moves to learn, it beat the unrestricted menu on median goal count at <strong>24 of 25</strong> destinations. The gate knows the goal room, so it gives the learner extra information.</p>
+        <p>Choose a destination to see the result across 32 fresh seeds. Positive numbers mean the gated actor arrived more often. Try <button class="link" id="exception">the one exception</button>.</p>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/question.md">Read the experiment design ↗</a>
+      </div>
+      <figure class="sweep">
+        <div class="row label"><h3>Bottom right room</h3><span id="square" class="hint"></span></div>
+        <div id="cells" aria-label="Difference in median goal arrivals" role="group"></div>
+        <div class="summary">
+          <div><span>Steps</span><strong id="only"></strong></div>
+          <div><span>Both</span><strong id="both"></strong></div>
+          <div><span>Gated</span><strong id="gated"></strong></div>
+        </div>
+        <figcaption>Median arrivals during training, including exploration. Each visit resets the actor to the same start.</figcaption>
+        <details id="otherRooms">
+          <summary>What if I gate a different room?</summary>
+          <p class="hint">I also disabled skills in each of the other rooms, one at a time. Each rule covers 27 squares. The goal and seeds stay fixed.</p>
+          <div class="summary">
+            <div><span>Top left</span><strong id="upper_left"></strong></div>
+            <div><span>Top right</span><strong id="upper_right"></strong></div>
+            <div><span>Bottom left</span><strong id="lower_left"></strong></div>
+          </div>
+        </details>
+      </figure>
+    </section>
+    <section class="story" id="learned-options">
+      <div>
+        <h2>When should a skill stop?</h2>
+        <p>For this second experiment I let two skills learn their moves and stopping rules. Only the actor choosing between them knows which corner is the goal. A skill sees just its current square.</p>
+        <p>Raise the cost of asking for a new decision. The actor sticks to a skill longer, even when that leaves it struggling to finish. At the highest cost it reaches the goal within 100 moves about 36% of the time.</p>
+        <p>The arrows show the most likely move. A brighter square means the skill is more likely to stop on arrival. These maps show one training seed. The numbers below them summarize eight.</p>
+        <p>Next, I <a href="https://github.com/Yash03x/options-in-rl/blob/main/docs/transfer.md">moved the goal during training</a> and tested <a href="https://github.com/Yash03x/options-in-rl/blob/main/docs/subsets.md">all 255 nonempty combinations</a> of eight learned skills.</p>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/papers.md">How I used the papers ↗</a>
+      </div>
+      <figure class="learn">
+        <div class="row label"><label for="penalty">Decision cost</label><output id="penaltyText" for="penalty"></output></div>
+        <input id="penalty" type="range" min="0" max="7" value="3" aria-label="Training cost per choice">
+        <div class="skill-row">
+          <div><h3>Skill 1</h3><div id="skill0" class="field"></div></div>
+          <div><h3>Skill 2</h3><div id="skill1" class="field"></div></div>
+        </div>
+        <div class="summary">
+          <div><span>Reach goal in 100 moves</span><strong id="success"></strong></div>
+          <div><span>Decisions by then</span><strong id="calls"></strong></div>
+        </div>
+        <figcaption>Median across eight fits. Each fit uses exact probabilities for four possible goals, uniformly random starts and a one-third chance of slipping.</figcaption>
+      </figure>
+    </section>
+    <section class="story" id="games">
+      <div>
+        <h2>Which of eight skills mattered?</h2>
+        <p>I trained actors on seven games from the Option-Critic papers using the game’s memory as input. I counted which skill each actor used most, then tried taking it away in a fresh set of episodes.</p>
+        <p>In Seaquest the full set averaged <strong>290 points</strong>. Keeping just the busiest skill gave 287.5. Losing it cut the score to 145.8. Try H.E.R.O. or Asterix, then look at the individual training seeds.</p>
+        <p>Every actor learns its own skills. Skill 2 in one run can do something entirely different in another. I numbered them from 0 to 7 in this experiment.</p>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/sets.md">Run your own combination ↗</a>
+        <p>I also <a href="https://github.com/Yash03x/options-in-rl/blob/main/docs/pixels.md">trained from pixels</a> to see whether the two Seaquest skills would learn to move in opposite directions.</p>
+      </div>
+      <figure id="scores" hidden>
+        <div class="row label"><label for="game">Game</label><select id="game"></select></div>
+        <div class="row label"><label for="gameSeed">Training seed</label>
+          <select id="gameSeed"><option value="all">All three</option><option value="0">Seed 0</option><option value="1">Seed 1</option><option value="2">Seed 2</option></select>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div id="score-full" class="row game-score">All eight skills <strong></strong></div>
+          <div id="score-only_main" class="row game-score">Busiest only <strong></strong></div>
+          <div id="score-without_main" class="row game-score">Remove busiest <strong></strong></div>
+          <div id="score-without_opposite" class="row game-score">Remove a different skill <strong></strong></div>
+        </div>
+        <figcaption id="exposure" aria-live="polite"></figcaption>
+      </figure>
+    </section>
+    <section class="story" id="pinball">
+      <div>
+        <h2>Eleven decisions, one switch</h2>
+        <p>I trained a ball to steer around four obstacles. With four options it reaches the target in 48 moves in this replay. Each ring marks a decision. Only one changes the skill in control.</p>
+        <p>Drag back to move 3 to catch that switch. Then try the two-skill actor. The white dot marks the ball’s position after each move. A line joins successive positions, so bounces within a move can be hard to see.</p>
+        <p>Across 512 trials, the four-option actor finished within 100 moves <strong>511 times</strong>. When I made it keep its first skill, it managed 221.</p>
+        <a class="go" href="https://github.com/Yash03x/options-in-rl/blob/main/docs/pinball.md">Physics, policies and all 16 seeds ↗</a>
+      </div>
+      <figure id="pinReplay" hidden>
+        <div class="row label"><label for="pinCount">Skills learned</label>
+          <select id="pinCount"><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
+        </div>
+        <svg id="trajectory" viewBox="0 0 400 400" role="img" aria-label="Recorded path from the upper left to the green goal in the lower right. Rings mark decisions."></svg>
+        <div class="row"><label for="pinMove" id="pinStep"></label><output id="pinStatus" for="pinMove"></output></div>
+        <input type="range" id="pinMove" min="0" max="48" value="48" aria-label="Pinball move">
+        <div class="summary">
+          <div><span>Decisions</span><strong id="pinCalls"></strong></div>
+          <div><span>Skill switches</span><strong id="pinSwitch"></strong></div>
+        </div>
+        <figcaption>First evaluation episode for each actor after 60,000 training moves, seed 0. Each actor trained separately.</figcaption>
+      </figure>
+    </section>
+    <details class="math">
+      <summary>How to read the two modes</summary>
+      <p><strong>Planner</strong> uses the known maze. I solved for the lowest discounted cost for every goal and menu. Each move costs one, and the optional charge applies whenever the actor picks again. Charging two units changes the choices without moving the actor two squares. Future costs are discounted by 0.95 per move.</p>
+      <p><strong>Learned</strong> replays a greedy snapshot from a training run. Each agent starts from scratch, earning one for arrival and zero otherwise. Movement can slip into any other direction. During training it explores 10% of the time. The replay turns exploration off and retains the slips. The Intra method learns from each move for every compatible skill. The other menus learn only when a choice finishes.</p>
+      <p>The training figures above are median arrivals across 32 seeds at the selected budget. They include exploration. The replay uses just the seed you select.</p>
+      <p><strong>Learned skills</strong> is a separate experiment. It measures the first 100 moves. At a decision cost of 2, the median expected number of decisions in that window drops to 1.48. If I keep counting until the goal, it climbs to 305.80. Some runs take a very long time.</p>
+      <p>In both modes the start is the upper-left cell. Touching the goal stops the run immediately. Replays end at 100 moves or when a deterministic loop repeats. The 25-cell comparison is a separate set of runs with fresh seeds.</p>
+      <p>See the <a href="https://www.sciencedirect.com/science/article/pii/S0004370299000521">original framework</a>, the <a href="https://arxiv.org/abs/1609.05140">Option-Critic paper</a> and the <a href="https://github.com/Yash03x/options-in-rl">code, measurements and assumptions</a>.</p>
+    </details>
+  </main>
+  <footer class="wrap bottom">
+    <a href="https://yash03x.github.io/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+    <a href="https://yash03x.github.io/hand-xray/">Try the other experiment · Hand X-rays <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </footer>
+</body>
+</html>
