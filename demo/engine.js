@@ -176,3 +176,59 @@ function pinballFrame(run, move) {
     decisions, switches,
   };
 }
+
+// Propagate probability mass over (cell, active option) for one frozen agent.
+// No retraining or simulation. Commands slip with probability 1/3.
+function scoreSkills(data, mask, rule = "learned", horizon = 100) {
+  const { goal, values, policy, beta } = data.frozen;
+  const n = data.cells.length, k = values[0].length, size = n * k;
+  if (!Number.isInteger(mask) || mask < 1 || mask >= 1 << k) throw RangeError("Empty or invalid menu");
+  if (!Number.isInteger(horizon) || horizon < 1) throw RangeError("Invalid horizon");
+  if (!["learned", "each", "never"].includes(rule)) throw RangeError("Invalid rule");
+  const selector = new Float64Array(size), stop = new Float64Array(size);
+  const movement = new Float64Array(size * 4), target = new Int32Array(size * 4);
+  let active = new Float64Array(size), arrival = new Float64Array(size);
+  for (let cell = 0; cell < n; cell++) {
+    const ids = values[cell].map((q, i) => mask & (1 << i) ? q : -Infinity);
+    const high = Math.max(...ids);
+    const ties = ids.filter((q) => q === high).length;
+    for (let o = 0; o < k; o++) {
+      const i = cell * k + o;
+      selector[i] = ids[o] === high ? 1 / ties : 0;
+      active[i] = cell === goal ? 0 : selector[i] / (n - 1);
+      stop[i] = rule === "learned" ? beta[cell][o] : Number(rule === "each");
+      const total = policy[cell][o].reduce((a,b) => a + b, 0);
+      for (let d = 0; d < 4; d++) {
+        // Each unintended direction gets 1/9 of every other command.
+        movement[4 * i + d] = (1 + 5 * policy[cell][o][d] / total) / 9;
+        target[4 * i + d] = data.steps[cell][d] * k + o;
+      }
+    }
+  }
+  let success = 0, calls = 1, moves = 0;
+  for (let t = 1; t <= horizon; t++) {
+    arrival.fill(0);
+    for (let i = 0; i < size; i++) {
+      const p = active[i];
+      if (p === 0) continue;
+      moves += p;
+      for (let j = i * 4; j < i * 4 + 4; j++) arrival[target[j]] += p * movement[j];
+    }
+    for (let cell = 0; cell < n; cell++) {
+      const start = cell * k, end = start + k;
+      if (cell === goal) {
+        for (let i = start; i < end; i++) success += arrival[i];
+        arrival.fill(0, start, end);
+      } else if (t < horizon) {
+        let choose = 0;
+        for (let i = start; i < end; i++) choose += stop[i] * arrival[i];
+        calls += choose;
+        for (let i = start; i < end; i++) {
+          arrival[i] = (1 - stop[i]) * arrival[i] + choose * selector[i];
+        }
+      }
+    }
+    [active, arrival] = [arrival, active];
+  }
+  return { success: Math.min(1, success), calls, moves };
+}

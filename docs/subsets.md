@@ -44,6 +44,8 @@ The [forward evaluator](../options_lab/measure.py) starts with probability mass 
 
 ## Try a set
 
+[Pick a subset of the saved actor](https://yash03x.github.io/options/#trained) and change its stopping rule. The [JavaScript evaluator](../demo/engine.js) starts with equal mass on the 103 nonterminal squares, passes that mass through the learned action probabilities and slip model, then distributes the stopping mass among the highest-valued remaining options. It respects exact ties. Once a path reaches the goal it never makes another decision. I checked all 255 subsets under each of the three rules against the Python backward recursion.
+
 From the repository root with [the base requirements](../requirements.txt) installed, run
 
 ```sh

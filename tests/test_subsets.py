@@ -99,3 +99,37 @@ def test_all_100_fits_match_prior_experiment():
             assert p[item["best_mask"] - 1] == pytest.approx(
                 item["best_in_sample"], abs=1e-7
             )
+
+
+def test_browser_matches_backwards_for_all_masks_and_stopping_rules():
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("JavaScript comparison requires Node 18+")
+    if (
+        int(
+            subprocess.check_output([node, "--version"], text=True)
+            .lstrip("v")
+            .split(".")[0]
+        )
+        < 18
+    ):
+        pytest.skip("JavaScript comparison requires Node 18+")
+    helper = Path(__file__).with_name("frozen-actors.cjs")
+    js = json.loads(subprocess.check_output([node, str(helper)], text=True, timeout=90))
+    pool = OptionSet.load(RESULTS / "switch-8.npz")
+    for mode in ("learned", "each", "never"):
+        stops = pool.actor(stop=mode).beta
+        matrix = success_by_start(OptionSet(pool.values, pool.policy, stops), GOAL)
+        actual = [row["success"] for row in js[mode]]
+        expected = matrix[np.arange(N) != GOAL].mean(0)
+        np.testing.assert_allclose(actual, expected, rtol=0, atol=2e-12)
+        for mask in (1, 3, 11, 32, 69, 108, 254, 255):
+            actor = pool.actor(np.flatnonzero(masks_for(8)[:, mask - 1]), stop=mode)
+            reference = actor.score(GOAL)
+            for metric in ("success", "moves", "calls"):
+                assert js[mode][mask - 1][metric] == pytest.approx(
+                    reference[metric], abs=2e-9
+                )

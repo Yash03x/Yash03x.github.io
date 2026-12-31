@@ -39,7 +39,7 @@ Charging 2 per decision instead of 0 cut the median expected number of choices i
 
 ## Reproduce the maze experiments
 
-To rerun the planner, training comparison, gate controls and shared skills without overwriting the supplied results, run these commands from the repository root. The control comparison uses the sweep’s paired runs. The export step solves the planner for all goals and bundles the demo data. The Pinball and arcade panels use their supplied records. Pass the export command a separate `--games` folder containing `pinball-replay.json` and `sets.json` to replace them.
+To rerun the planner, training comparison, gate controls and shared skills without overwriting the supplied results, run these commands from the repository root. The control comparison uses the sweep’s paired runs. The export step solves the planner for all goals and bundles the demo data. The learned subset, Pinball and arcade panels use their supplied records. Pass the export command a separate `--games` folder containing `pinball-replay.json`, `switch-8.npz` and `sets.json` to replace them.
 
 ```sh
 python -m options_lab.learn --out tmp

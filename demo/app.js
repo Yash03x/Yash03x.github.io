@@ -542,6 +542,11 @@
       if (k !== [startA, startB][i])
         p.set(i ? "b" : "a", k === "Custom" ? "custom-" + masks[i] : k.toLowerCase());
     });
+    const extra = new URLSearchParams(location.search);
+    const skillMask = Number(extra.get("skills"));
+    if (Number.isInteger(skillMask) && skillMask > 0 && skillMask <= 255 && skillMask !== 69)
+      p.set("skills", skillMask);
+    if (["each", "never"].includes(extra.get("stop"))) p.set("stop", extra.get("stop"));
     const url = location.pathname + (p.size ? "?" + p : "") + location.hash;
     if (url !== location.pathname + location.search + location.hash)
       history.replaceState(null, "", url);
@@ -658,6 +663,15 @@
       row.querySelector("strong").textContent = value.toFixed(2);
       row.style.setProperty("--width", (100 * value / max) + "%");
     }
+    const cmd = "python -m options_lab.sets";
+    const main = view.main[0];
+    const ids = Array.from({length: 8}, (_, i) => i);
+    const base = cmd + " --game " + $("game").value + " --seed " + seed;
+    $("gameCommand").textContent = seed === "all" ? cmd + " --study --jobs 2" : [
+      base, base + " --keep " + main,
+      base + " --keep " + ids.filter((i) => i !== main).join(" "),
+      base + " --keep " + ids.filter((i) => i !== (main + 4) % 8).join(" "),
+    ].join("\n");
     const detail = seed === "all" ? "Busiest options by seed · " + view.main.join(", ")
                                   : "Busiest option · " + view.main[0];
     $("exposure").textContent = detail + ". " + (100 * view.share).toFixed(1) +
@@ -706,4 +720,53 @@
   slider.oninput = draw;
   replay();
   $("pinReplay").hidden = false;
+})();
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const rule = $("trainedStop");
+  const url = new URL(location.href);
+  const requested = Number(url.searchParams.get("skills"));
+  const start = Number.isInteger(requested) && requested > 0 && requested <= 255 ? requested : 69;
+  if (["each", "never"].includes(url.searchParams.get("stop"))) rule.value = url.searchParams.get("stop");
+  const choices = Array.from({ length: 8 }, (_, i) => {
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = Boolean(start & (1 << i));
+    box.setAttribute("aria-label", "Skill " + i);
+    const label = document.createElement("label");
+    label.append(box, String(i));
+    $("trainedBoxes").append(label);
+    return box;
+  });
+
+  function evaluate(update = true) {
+    const ids = choices.flatMap((box, i) => box.checked ? [i] : []);
+    const mask = ids.reduce((m, id) => m | (1 << id), 0);
+    choices.forEach((box) => { box.disabled = ids.length === 1 && box.checked; });
+    const score = scoreSkills(roomsData, mask, rule.value);
+    $("trainedSuccess").textContent = (score.success * 100).toFixed(2) + "%";
+    $("trainedCalls").textContent = score.calls.toFixed(2);
+    $("trainedCommand").textContent =
+      "python -m options_lab.frozen --skills 8 --keep " + ids.join(" ") + " --stop " + rule.value;
+    if (!update || !/^https?:$/.test(location.protocol)) return;
+    const link = new URL(location.href);
+    if (mask === 69) link.searchParams.delete("skills");
+    else link.searchParams.set("skills", mask);
+    if (rule.value === "learned") link.searchParams.delete("stop");
+    else link.searchParams.set("stop", rule.value);
+    link.hash = "trained";
+    history.replaceState(null, "", link);
+  }
+  rule.onchange = () => evaluate();
+  choices.forEach((box) => { box.onchange = () => evaluate(); });
+  for (const button of document.querySelectorAll("#trainedMenu [data-set]")) {
+    button.onclick = () => {
+      const mask = Number(button.dataset.set);
+      choices.forEach((box, i) => { box.checked = Boolean(mask & (1 << i)); });
+      evaluate();
+    };
+  }
+  $("trainedMenu").hidden = false;
+  evaluate(false);
 })();

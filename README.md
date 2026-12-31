@@ -8,13 +8,13 @@ I built these experiments while revisiting my BTech project on options in reinfo
 
 [![Two actors take 13 steps across four rooms. One chooses 13 times, the other twice.](demo/preview.png)](https://yash03x.github.io/options/)
 
-[Arcade scores](https://yash03x.github.io/options/#games) · [Pinball replay](https://yash03x.github.io/options/#pinball) · [Choose your own skills](https://yash03x.github.io/options/?a=custom-9) · [Move the goal](https://yash03x.github.io/options/?goal=corner) · [Compare trained actors](https://yash03x.github.io/options/?goal=corner&mode=learned&a=both&b=gated)
+[Arcade scores](https://yash03x.github.io/options/#games) · [Pinball replay](https://yash03x.github.io/options/#pinball) · [Test a learned set](https://yash03x.github.io/options/#trained) · [Move the goal](https://yash03x.github.io/options/?goal=corner) · [Compare trained actors](https://yash03x.github.io/options/?goal=corner&mode=learned&a=both&b=gated)
 
 ## What does an actor get to choose?
 
 An [option](https://ics.uci.edu/~dechter/courses/ics-295/winter-2018/papers/Sutton-Precup-Singh-AIJ99.pdf) specifies where it can start, what to do and when to stop. One actor can have a set of options. Each time an option ends, the actor can pick the same one again. That distinction matters when counting decisions and switches.
 
-In the maze above, you can give each actor any of **256 subsets** of eight directed doorway skills alongside its ordinary steps. Each runs in its own copy of the maze. The two actors get the same random draws for slips. The browser can plan with a known map or replay a policy learned from experience.
+In the maze above, you can give each actor any of **256 subsets** of eight directed doorway skills alongside its ordinary steps. [Two skills](https://yash03x.github.io/options/?a=custom-9) can handle the first trip. Each runs in its own copy of the maze. The two actors get the same random draws for slips. The browser can plan with a known map or replay a policy learned from experience.
 
 For the [Option-Critic](https://arxiv.org/abs/1609.05140) experiments I also let the agents learn the skills themselves. Here’s how to give two actors different subsets of the same trained policies.
 
@@ -29,6 +29,8 @@ for actor in (skills.actor(), skills.actor([0, 2, 6])):
 ```
 
 This [evaluator](options_lab/measure.py) sums probabilities over every possible move, slip, option selection and stop. For a single sampled path, use `actor.rollout(goal, seed=73)`.
+
+Try the same three skills [in the browser](https://yash03x.github.io/options/#trained). With 0, 2 and 6 the chance of finishing in 100 moves is **58.70%**. Switch to [0, 1 and 3](https://yash03x.github.io/options/?skills=11#trained) and it becomes **96.69%**. The page recomputes both the hit probability and the expected number of decisions directly from the trained tables.
 
 ## What changed across tasks?
 

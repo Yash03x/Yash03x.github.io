@@ -124,3 +124,15 @@ for (const run of data.pinball.runs) {
   }
 }
 console.log("Verified all seven games, 21 fits and four Pinball traces against the raw records.");
+
+const evaluateSkills = vm.runInNewContext(load("engine.js") + "\nscoreSkills");
+const fit = result("subsets").runs.find((r) => r.seed === 10000);
+for (let mask = 1; mask <= 255; mask++) {
+  const score = evaluateSkills(data, mask);
+  assert(Math.abs(score.success - fit.success_by_mask[mask - 1]) < 5.1e-9);
+  assert(score.calls >= 1 && score.calls < score.moves);
+}
+for (const mask of [0, 256, -1, 0.5]) assert.throws(() => evaluateSkills(data, mask));
+assert.throws(() => evaluateSkills(data, 1, "unknown"));
+assert.throws(() => evaluateSkills(data, 1, "learned", 0));
+console.log("All 255 learned subsets matched Python at the saved 100-move horizon.");

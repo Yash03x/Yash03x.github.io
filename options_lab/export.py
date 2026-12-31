@@ -8,11 +8,13 @@ from pathlib import Path
 import numpy as np
 
 from .actors import CHARGES
+from .frozen import OptionSet
 from .rooms import (
     ACTION,
     CELLS,
     GATES,
     GOALS,
+    INDEX,
     MENUS,
     N,
     OPTIONS,
@@ -55,7 +57,14 @@ def game_records(folder):
         records.sort(key=lambda r: r["seed"])
         if [r["seed"] for r in records] != [0, 1, 2]:
             raise ValueError("the score explorer expects seeds 0 through 2")
-    return {"pinball": pinball, "arcade": games}
+    pool = OptionSet.load(folder / "switch-8.npz")
+    frozen = {
+        "goal": INDEX[(6, 6)],
+        "values": pool.values.tolist(),
+        "policy": pool.policy.tolist(),
+        "beta": pool.beta.tolist(),
+    }
+    return {"pinball": pinball, "arcade": games, "frozen": frozen}
 
 
 def compile_data(folder, games=Path(__file__).resolve().parents[1] / "results"):
@@ -123,7 +132,7 @@ if __name__ == "__main__":
         "--games",
         type=Path,
         default=Path("results"),
-        help="folder with sets.json and pinball-replay.json",
+        help="folder with sets.json, pinball-replay.json and switch-8.npz",
     )
     parser.add_argument("--out", type=Path, default=Path("demo/data.js"))
     args = parser.parse_args()
