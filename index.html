@@ -86,7 +86,7 @@
         <div class="experiment-copy">
           <p class="eyebrow">PyTorch · CS 726 · IIT Bombay</p>
           <h3>3D diffusion models</h3>
-          <p>I built this viewer to compare two models our team trained. Both runs start with the same 2,048 random points. <span id="compare-hint" hidden>Select <strong>Compare</strong> and press play to follow all 100 steps.</span></p>
+          <p>I built this viewer to compare two models our team trained. Both runs start with the same 2,048 random points. <span id="compare-hint" hidden>Use <strong>Compare</strong> to watch all 100 steps side by side.</span></p>
         </div>
         <figure class="viewer" aria-label="Recorded diffusion samples">
           <div class="view-options" hidden>
@@ -123,23 +123,23 @@
           <figcaption class="sr-only" id="samples-note">The 2,048 samples start as Gaussian noise. By step 100 they form a helix or a rippled surface. Compare shows the helix on the left and the sine surface on the right, with the same camera and scale. Blue points have low z coordinates and pink points have high ones. The view zooms to keep all points visible.</figcaption>
         </figure>
         <div class="experiment-result">
-          <p>We tested five noise schedules. Negative log-likelihood barely changed, so we used Earth mover’s distance to compare the results. The quadratic schedule gave the closest match to the helix, and the linear schedule to the sine surface.</p>
+          <p>We tested five noise schedules. Negative log-likelihood barely changed, so we used Earth mover’s distance to compare the results. On the test set, a quadratic schedule matched the helix best and a linear schedule matched the sine surface best.</p>
           <div class="resources">
-            <a class="more" href="https://github.com/Yash03x/CS726_DDPM">Source code <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
-            <a class="more" href="https://github.com/Yash03x/CS726_DDPM/blob/main/report.pdf">Read report <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="more" href="https://github.com/Yash03x/3d-point-cloud-diffusion">Source code <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="more" href="https://github.com/Yash03x/3d-point-cloud-diffusion/blob/main/report.pdf">Read report <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
       </article>
       <div class="grid">
         <article class="project">
           <img loading="lazy" src="assets/spectral.webp" alt="" width="600" height="600">
-          <h3><a href="https://github.com/Yash03x/GNR602_Project">Land cover mapping <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <h3><a href="https://github.com/Yash03x/hyperspectral-land-cover">Land cover mapping <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
           <p>We reduced the Indian Pines hyperspectral data to 40 components with kernel PCA, then trained an SVM to classify pixels.</p>
           <ul aria-label="Course and tools"><li>GNR 602</li><li>scikit-learn</li></ul>
         </article>
         <article class="project">
           <img loading="lazy" src="assets/embeddings.webp" alt="" width="600" height="600">
-          <h3><a href="https://github.com/Yash03x/GNR638-Project">ArcFace <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <h3><a href="https://github.com/Yash03x/arcface-verification">ArcFace <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></h3>
           <p>We compared two ResNet backbones and tested thresholds for matching 512-dimensional face embeddings.</p>
           <ul aria-label="Course and tools"><li>GNR 638</li><li>TensorFlow</li><li>Flask</li></ul>
         </article>

@@ -12,7 +12,7 @@ The introduction and projects are in `index.html`. The images, typeface, and rec
 
 ## Diffusion demo
 
-The [CS726 project](https://github.com/Yash03x/CS726_DDPM) was a team effort. The viewer replays one sampling run from each of our saved checkpoints. Both runs start with the same Gaussian noise. The helix uses a quadratic noise schedule and the sine surface uses a linear schedule. See our [experiment report](https://github.com/Yash03x/CS726_DDPM/blob/main/report.pdf) for the comparison of all five schedules.
+The [CS726 project](https://github.com/Yash03x/3d-point-cloud-diffusion) was a team effort. The viewer replays one sampling run from each of our saved checkpoints. Both runs start with the same Gaussian noise. The helix uses a quadratic noise schedule and the sine surface uses a linear schedule. See our [experiment report](https://github.com/Yash03x/3d-point-cloud-diffusion/blob/main/report.pdf) for the comparison of all five schedules.
 
 Each file stores 101 frames of 2,048 points in XYZ order. Frame zero contains the starting noise and frame 100 contains the final model output. Each coordinate is a signed little-endian 16-bit integer divided by 4,096. The maximum rounding error is 1/8,192 in standardized coordinates.
 
@@ -21,11 +21,11 @@ Each file stores 101 frames of 2,048 points in XYZ order. Frame zero contains th
 The site already includes the samples. To recreate them, use Python 3.12 with NumPy, CPU PyTorch 2.8.0 and PyTorch Lightning 2.5.5. From the site root, run the following in a fresh virtual environment.
 
 ```sh
-git clone https://github.com/Yash03x/CS726_DDPM.git ../CS726_DDPM
-git -C ../CS726_DDPM checkout --detach f52a4c87f39c9156233be5ee44a4d934be24e007
+git clone https://github.com/Yash03x/3d-point-cloud-diffusion.git ../3d-point-cloud-diffusion
+git -C ../3d-point-cloud-diffusion checkout --detach f52a4c87f39c9156233be5ee44a4d934be24e007
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install numpy pytorch-lightning==2.5.5
-python tools/export_samples.py ../CS726_DDPM
+python tools/export_samples.py ../3d-point-cloud-diffusion
 ```
 
 The exporter calls the original model’s sampling method on CPU using seed 1618. It loads only the model weights and hyperparameters needed for inference. Small numerical differences are possible across platforms.
@@ -34,9 +34,9 @@ The exporter calls the original model’s sampling method on CPU using seed 1618
 
 One canvas draws all 2,048 points with an orthographic projection. It groups marks by height into 32 paths and caps pixel density at 2×. At 500 × 250 CSS pixels, the canvas uses about 2 MB for the backing store. It redraws on playback, resize, and interaction. The camera adjusts its scale gently to keep every point visible, so screen distance varies across steps.
 
-Use **Compare** to view both recordings at the same step. The panels share the same rotation and camera scale, using the larger radius of the two point clouds at each step. The two runs use different trained models and noise schedules, so the replay illustrates the shapes they generate. See the report for the controlled schedule comparison.
+Use **Compare** or [open both recordings directly](https://yash03x.github.io/?view=compare#diffusion) to view them at the same step. The panels share the same rotation and camera scale, using the larger radius of the two point clouds at each step. The two runs use different trained models and noise schedules, so the replay illustrates the shapes they generate. See the report for the controlled schedule comparison.
 
-The first sample file loads when the viewer enters the viewport and the second loads on request. Each file is about 1.2 MiB. Browsers that advertise data saver mode wait for a click. Native buttons and a range slider handle touch and keyboard input. Playback starts on request and pauses offscreen.
+By default the first file loads when the viewer enters the viewport and the second loads on request. The comparison link requests both when the viewer enters the viewport. Each file is about 1.2 MiB. Browsers that advertise data saver mode wait for a click. Native buttons and a range slider handle touch and keyboard input. Playback starts on request and pauses offscreen.
 
 ## Course archive
 

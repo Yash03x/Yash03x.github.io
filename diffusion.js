@@ -210,6 +210,8 @@ if (context && 'ResizeObserver' in window && 'IntersectionObserver' in window &&
   viewer.classList.add('waiting');
   new ResizeObserver(render).observe(canvas);
   window.addEventListener('resize', render);
+  const compare = new URLSearchParams(location.search).get('view') === 'compare';
+  const initialModel = compare ? 'both' : 'helix';
   let started = false;
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) pause();
@@ -218,11 +220,11 @@ if (context && 'ResizeObserver' in window && 'IntersectionObserver' in window &&
       if (navigator.connection?.saveData) {
         const load = document.createElement('button');
         load.type = 'button';
-        load.textContent = 'Load interactive samples (1.2 MB)';
-        load.addEventListener('click', () => selectModel('helix'));
+        load.textContent = compare ? 'Load both samples (2.5 MB)' : 'Load interactive samples (1.2 MB)';
+        load.addEventListener('click', () => selectModel(initialModel));
         message.append(load);
       } else {
-        selectModel('helix');
+        selectModel(initialModel);
       }
     }
   });

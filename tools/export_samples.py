@@ -1,6 +1,6 @@
 """Export deterministic denoising trajectories from the CS726 project.
 
-Pass the path to a local checkout of Yash03x/CS726_DDPM. See the README for the
+Pass the path to a local checkout of Yash03x/3d-point-cloud-diffusion. See the README for the
 source revision and dependencies. This script is only needed to rebuild the data.
 """
 import argparse
@@ -47,5 +47,5 @@ def export(project):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("project", type=Path, help="Local CS726_DDPM directory")
+    parser.add_argument("project", type=Path, help="Local 3d-point-cloud-diffusion directory")
     export(parser.parse_args().project.resolve())
